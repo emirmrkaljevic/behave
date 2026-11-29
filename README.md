@@ -51,7 +51,7 @@ cut vs ./uu/cut: 172/175 passed, 3 failed, 0 skipped  (differs in: exit 2, stdou
 
 The recording is a directory of YAML files you can read and commit. `behave.yaml` stores the version of the tool you recorded, and `run` / `diff` print it next to the version being replayed.
 
-The repo also ships ready-made specs under [examples/](examples/). `behave run examples/cut` is a small GNU `cut` suite; `behave diff examples/jq --impl gojq` checks gojq against jq 1.7. The full list, with case counts, is in [examples](docs/examples.md).
+The repo also ships ready-made specs under [examples/](examples/README.md). `behave run examples/cut` is a small GNU `cut` suite; `behave diff examples/jq --impl gojq` checks gojq against jq 1.7. The full list, with case counts, is in [examples](docs/examples.md).
 
 For tools that need a positional argument, pass samples with `--arg`:
 
@@ -83,14 +83,22 @@ Status: early (v0.1). The CLI works; feedback is welcome.
 
 A browsable copy of these pages is at [emirmrkaljevic.github.io/behave](https://emirmrkaljevic.github.io/behave/).
 
-- [Examples](docs/examples.md): ready-made recordings for GNU coreutils, findutils, procps-ng and jq
-- [Commands, spec format and CI notes](docs/usage.md): CLI reference, the YAML layout, and how to run the specs in CI
-- [MCP server](docs/mcp.md): the same probe, record and diff flow over stdio
-- [What it found upstream](docs/upstream-findings.md): bug reports and fix PRs in uutils coreutils, findutils, sed and procps
-- [Guides](docs/guides/): testing a rewrite, generating golden tests, and a uutils case study
-  - [Test a rewrite against the original](docs/guides/rewrite-compatibility.md): record the original CLI and diff a Rust or Go port
-  - [Golden tests from --help](docs/guides/golden-tests-cli.md): generate snapshot tests for stdout, stderr and exit codes
-  - [Case study: uutils coreutils](docs/guides/uutils-case-study.md): what behave found when comparing the Rust rewrite to GNU
+**Getting started**
+
+- [Examples](docs/examples.md)
+- [Commands, spec format and CI](docs/usage.md)
+- [MCP server](docs/mcp.md)
+
+**Guides**
+
+- [Guides](docs/guides/README.md)
+- [Test a rewrite against the original](docs/guides/rewrite-compatibility.md)
+- [Golden tests from --help](docs/guides/golden-tests-cli.md)
+- [Case study: uutils coreutils](docs/guides/uutils-case-study.md)
+
+**Results**
+
+- [What it found upstream](docs/upstream-findings.md)
 
 MCP Registry name: `io.github.emirmrkaljevic/behave`
 
