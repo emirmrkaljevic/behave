@@ -5,15 +5,15 @@ description: Bug reports and fix PRs found by recording GNU tools with behave an
 
 # Upstream findings
 
-This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools has led to 44 bug reports and 51 fix PRs, 34 of them merged, as of 15 Nov 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
+This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools has led to 45 bug reports and 53 fix PRs, 35 of them merged, as of 29 Nov 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
 
 | project | reports | fix PRs | merged |
 |---|---:|---:|---:|
-| [uutils/coreutils](https://github.com/uutils/coreutils) | 37 | 44 | 30 |
-| [uutils/findutils](https://github.com/uutils/findutils) | 3 | 3 | 1 |
+| [uutils/coreutils](https://github.com/uutils/coreutils) | 38 | 45 | 30 |
+| [uutils/findutils](https://github.com/uutils/findutils) | 3 | 4 | 2 |
 | [uutils/sed](https://github.com/uutils/sed) | 2 | 2 | 1 |
 | [uutils/procps](https://github.com/uutils/procps) | 2 | 2 | 2 |
-| total | 44 | 51 | 34 |
+| total | 45 | 53 | 35 |
 
 The extra coreutils PRs are follow-up fixes in other utilities for the same class of bug, for example numeric-looking file names after [tail #15533](https://github.com/uutils/coreutils/issues/15533).
 
@@ -82,13 +82,18 @@ Open (each has a fix PR):
 - `env -C` appends Rust's `(os error 2)` to the error when the directory can't be entered ([#16432](https://github.com/uutils/coreutils/issues/16432), [#16433](https://github.com/uutils/coreutils/pull/16433))
 - `dircolors` reports an unknown database keyword without the `file:line` prefix GNU prints ([#16462](https://github.com/uutils/coreutils/issues/16462), [#16463](https://github.com/uutils/coreutils/pull/16463))
 - `dircolors` rejects a directory operand with its own message and exit 2, GNU prints `read error: Is a directory` and exits 1 ([#16470](https://github.com/uutils/coreutils/issues/16470), [#16471](https://github.com/uutils/coreutils/pull/16471))
-- `date +%Q` printed the time zone name and `%f` fractional seconds, GNU prints unknown conversions unchanged ([#16519](https://github.com/uutils/coreutils/issues/16519), [#16520](https://github.com/uutils/coreutils/pull/16520))
+- `du -S -c` left subdirectories out of the total, and `du --time -c` printed no time on the `total` line (fix PR [#15455](https://github.com/uutils/coreutils/pull/15455), no separate issue)
+
+Closed without a fix:
+
+- `date +%Q` prints the time zone name and `%f` fractional seconds, where GNU prints these unknown conversions unchanged ([#16519](https://github.com/uutils/coreutils/issues/16519)). The fix PR [#16520](https://github.com/uutils/coreutils/pull/16520) was closed after review: the maintainers keep `%f` and `%Q` as documented extensions ([#14672](https://github.com/uutils/coreutils/pull/14672)).
 
 ## uutils findutils (`xargs`, GNU findutils 4.10)
 
 - `xargs -I`/`-i`/`--replace` with the default command printed the input items, where GNU prints a blank line per item ([#984](https://github.com/uutils/findutils/issues/984), fixed in [#986](https://github.com/uutils/findutils/pull/986))
 - `xargs -a -foo` (and `-n`/`-s`/`-L`/`-d`/`-P` with a value starting with a dash) rejected the hyphen-leading value ([#985](https://github.com/uutils/findutils/issues/985), fix in [#987](https://github.com/uutils/findutils/pull/987))
-- `xargs --eof` swallowed the next option as the EOF string ([#992](https://github.com/uutils/findutils/issues/992), fix in [#993](https://github.com/uutils/findutils/pull/993))
+- `xargs --eof` swallowed the next option as the EOF string ([#992](https://github.com/uutils/findutils/issues/992), fixed in [#993](https://github.com/uutils/findutils/pull/993))
+- `xargs -i_` failed because the attached replace string was read as more short options; follow-up to #993 that attaches short values for every option that requires one (fix PR [#1026](https://github.com/uutils/findutils/pull/1026))
 
 ## uutils sed
 
