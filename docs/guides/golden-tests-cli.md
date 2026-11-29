@@ -33,4 +33,4 @@ After a refactor, a dependency bump or a new argument parser, `behave run` tells
 
 The same recording can be replayed against a different binary with `behave diff --impl`. That is how the repo's [jq example](https://github.com/emirmrkaljevic/behave/tree/main/examples/jq) checks gojq against jq 1.7: 29 of 33 cases match and the 4 differences are error wording on stderr.
 
-[Guides](./) · [Back to behave](../) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
+[Guides](README.md) · [Back to behave](../index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

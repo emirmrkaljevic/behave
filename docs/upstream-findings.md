@@ -100,4 +100,4 @@ Open (each has a fix PR):
 - `sysctl -o` and `sysctl -x` swallowed the next key; those are BSD no-op flags ([#835](https://github.com/uutils/procps/issues/835), fixed in [#837](https://github.com/uutils/procps/pull/837))
 - `pmap -XX` was rejected as a repeated `-X`, where GNU uses `-XX` for the most detailed maps format ([#836](https://github.com/uutils/procps/issues/836), fixed in [#838](https://github.com/uutils/procps/pull/838))
 
-[Back to behave](./) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
+[Back to behave](index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

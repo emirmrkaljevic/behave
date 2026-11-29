@@ -66,4 +66,4 @@ Per-tool notes, including what each suite covers and how uutils or gojq compared
 
 CI runs most of these on Ubuntu with the runner's GNU tools. See [usage](usage.md#ci-notes) for the tags that are skipped there, and for the few specs that are not in the workflow yet.
 
-[Back to behave](./) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
+[Back to behave](index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

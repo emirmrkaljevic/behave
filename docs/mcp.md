@@ -25,4 +25,4 @@ The MCP Registry name is `io.github.emirmrkaljevic/behave`. The repo ships a mul
 | `behave_list_cases` | list cases, optionally by tag (`flag:--sort`, `manual`) |
 | `behave_diff` | replay against an implementation, return failing cases with diffs |
 
-[Back to behave](./) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
+[Back to behave](index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

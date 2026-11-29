@@ -90,4 +90,4 @@ A few cases depend on a newer GNU than the runner's GNU coreutils:
 
 The `cksum`, `md5sum` and `tail` example specs are in the repo but are not part of the CI workflow yet.
 
-[Back to behave](./) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
+[Back to behave](index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

@@ -30,4 +30,4 @@ Mostly the long tail: argument parsing of values that look like flags, error wor
 
 See [Test a Rust rewrite of a CLI against the original](rewrite-compatibility.md).
 
-[Guides](./) · [Back to behave](../) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
+[Guides](README.md) · [Back to behave](../index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

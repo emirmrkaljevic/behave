@@ -44,4 +44,4 @@ The recorded case directory is ordinary text. Commit it and run `behave run` or 
 
 Run against the Rust rewrites of GNU coreutils, findutils, sed and procps, it has led to 44 upstream bug reports and 51 fix PRs, 34 of them merged as of 15 Nov 2026. See the [full list](../upstream-findings.md) and the [uutils case study](uutils-case-study.md).
 
-[Guides](./) · [Back to behave](../) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
+[Guides](README.md) · [Back to behave](../index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

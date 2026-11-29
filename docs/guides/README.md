@@ -22,4 +22,4 @@ Generate snapshot tests for stdout, stderr and exit codes from the tool's own he
 
 What behave found when it recorded GNU coreutils 9.12 and replayed the cases against the Rust rewrite.
 
-[Back to behave](../) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
+[Back to behave](../index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
