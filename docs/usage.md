@@ -22,6 +22,14 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 
 `run` and `diff` exit with 1 when any case fails, so they drop straight into CI. Pass `--junit report.xml` to write a JUnit XML report for CI dashboards.
 
+For tools that need a positional argument, pass samples with `--arg`:
+
+```sh
+behave probe jq --arg . --arg '.a' --arg keys
+```
+
+`--skip-flag` and `--max` cut the set down when a tool is large or unsafe to probe in full.
+
 When the help text lists the values a flag accepts, `probe` adds one case per value next to the invalid-value cases. It understands GNU style (`WHEN can be: auto, always, never`), clap's `[possible values: ...]`, argparse's `{json,yaml}` and `<fast|safe>`. It only keeps plain lowercase lists it can tie to that flag. `--dry-run` shows what it found:
 
 ```
@@ -65,7 +73,7 @@ expect:
   stderr: ""
 ```
 
-Cases can also set `env`, `files` (created in a fresh temp dir), and `timeout_ms`. Add your own with `behave add behave-cut --stdin 'a,b' -- -d, -f2`.
+Cases can also set `env`, `files` (created in a fresh temp dir), and `timeout_ms`. Add your own with `behave add behave-cut --stdin 'a,b' -- -d, -f2`. `behave.yaml` stores the version of the tool you recorded (`recorded_from`), and `run` / `diff` print it next to the version being replayed.
 
 ## How recordings stay deterministic
 
@@ -89,5 +97,9 @@ A few cases depend on a newer GNU than the runner's GNU coreutils:
 `examples/sysctl` needs the sbin directories on `PATH`. There is also a small self-check: `behave run examples/behave`.
 
 The `cksum`, `md5sum` and `tail` example specs are in the repo but are not part of the CI workflow yet.
+
+## Guides
+
+A longer walk-through of the probe / run / diff flow, including how to keep the recording in CI, is in [Test a rewrite against the original](guides/rewrite-compatibility.md). If you want snapshot tests for a tool you already own, rather than a comparison against a second binary, the same recording is enough: see [Golden tests from --help](guides/golden-tests-cli.md).
 
 [Back to behave](index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

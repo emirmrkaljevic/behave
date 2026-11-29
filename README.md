@@ -1,12 +1,14 @@
 # behave
 
+[![ci](https://github.com/emirmrkaljevic/behave/actions/workflows/ci.yml/badge.svg)](https://github.com/emirmrkaljevic/behave/actions/workflows/ci.yml) ![license](https://img.shields.io/badge/license-MIT-blue) [![emirmrkaljevic/behave MCP server](https://glama.ai/mcp/servers/emirmrkaljevic/behave/badges/score.svg)](https://glama.ai/mcp/servers/emirmrkaljevic/behave)
+
 behave records how a command-line tool actually behaves, then replays those cases against another implementation. I built it for CLI compatibility testing: checking a Rust or Go port against the original, or catching a refactor that changed visible behaviour.
 
 It treats the tool as a black box. It reads `--help` and the man page, generates cases (flags, flag pairs, listed values, odd stdin, missing files, bad values), records stdout, stderr and the exit code, and diffs a second binary against that recording.
 
 ![behave recording GNU fmt and diffing the uutils fmt rewrite against it](docs/demo.gif)
 
-I have used it on the Rust rewrites of GNU coreutils, findutils, sed and procps. So far that has led to 45 upstream bug reports and 53 fix PRs, 35 of them merged (as of 29 Nov 2026). The full list is in [upstream findings](docs/upstream-findings.md).
+I have used it on the Rust rewrites of GNU coreutils, findutils, sed and procps. So far that has led to 45 upstream bug reports and 53 fix PRs, 35 of them merged. The full list is in [upstream findings](docs/upstream-findings.md).
 
 ## Install
 
@@ -46,27 +48,11 @@ flags fully compatible: 9 of 10
 cut vs ./uu/cut: 172/175 passed, 3 failed, 0 skipped  (differs in: exit 2, stdout 3)  [0.1s]
 ```
 
-The recording is a directory of YAML files you can read and commit. `behave.yaml` stores the version of the tool you recorded, and `run` / `diff` print it next to the version being replayed.
-
-The repo also ships ready-made specs under [examples/](examples/README.md). `behave run examples/cut` is a small GNU `cut` suite; `behave diff examples/jq --impl gojq` checks gojq against jq 1.7. The full list, with case counts, is in [examples](docs/examples.md).
-
-For tools that need a positional argument, pass samples with `--arg`:
-
-```sh
-behave probe jq --arg . --arg '.a' --arg keys
-```
-
-Add a hand-written case with `behave add behave-cut --stdin 'a,b' -- -d, -f2`. `behave coverage` shows which documented flags the spec does not exercise yet. `behave probe --dry-run` lists the flags and values it would cover, without running the tool; `--skip-flag` and `--max` cut the set down when a tool is large or unsafe to probe in full. The [commands and spec format](docs/usage.md) page covers the rest of the CLI, including JUnit output for CI.
-
-Each case runs in a fresh temp directory with a fixed environment (`LC_ALL=C.UTF-8`, `TZ=UTC`). Anything that changes between runs is marked flaky and skipped.
-
-A longer walk-through of this flow, including how to keep the recording in CI, is in [Test a rewrite against the original](docs/guides/rewrite-compatibility.md). If you want snapshot tests for a tool you already own, rather than a comparison against a second binary, the same recording is enough: see [Golden tests from --help](docs/guides/golden-tests-cli.md).
+The recording is a directory of YAML files you can read and commit; the [commands and spec format](docs/usage.md) page covers the rest of the CLI.
 
 ## MCP (optional)
 
 `behave mcp` exposes the same probe, record and diff flow over stdio, if you want to drive it from an editor. Setup and tools are in [MCP server](docs/mcp.md).
-
-[![emirmrkaljevic/behave MCP server](https://glama.ai/mcp/servers/emirmrkaljevic/behave/badges/score.svg)](https://glama.ai/mcp/servers/emirmrkaljevic/behave)
 
 ## Limitations
 
@@ -88,7 +74,6 @@ A browsable copy of these pages is at [emirmrkaljevic.github.io/behave](https://
 
 **Guides**
 
-- [Guides](docs/guides/README.md)
 - [Test a rewrite against the original](docs/guides/rewrite-compatibility.md)
 - [Golden tests from --help](docs/guides/golden-tests-cli.md)
 - [Case study: uutils coreutils](docs/guides/uutils-case-study.md)
