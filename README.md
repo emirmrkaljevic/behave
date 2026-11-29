@@ -7,7 +7,7 @@ behave records how a command-line tool actually behaves, then replays those case
 
 It treats the tool as a black box. It reads `--help` and the man page, generates cases (flags, flag pairs, listed values, odd stdin, missing files, bad values), records stdout, stderr and the exit code, and diffs a second binary against that recording.
 
-![behave recording jq and checking gojq against it](docs/demo.gif)
+![behave recording GNU fmt and diffing the uutils fmt rewrite against it](docs/demo.gif)
 
 I have used it on the Rust rewrites of GNU coreutils, findutils, sed and procps. So far that has led to 44 upstream bug reports and 51 fix PRs, 34 of them merged (as of 15 Nov 2026). The full list is in [upstream findings](docs/upstream-findings.md).
 
