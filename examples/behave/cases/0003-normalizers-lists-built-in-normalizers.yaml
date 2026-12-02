@@ -11,6 +11,7 @@ expect:
     duration   replace durations like $DURATION with $DURATION
     hexaddr    replace 0x… addresses with $ADDR
     pid        replace 'pid 1234' with pid $PID
+    quotes     turn curly quotes into ASCII ' and "
     timestamp  replace ISO dates, HH:MM:SS times and ls-style dates with $TIME
     workdir    replace the case's temp work dir with $WORKDIR
   stderr: ""
