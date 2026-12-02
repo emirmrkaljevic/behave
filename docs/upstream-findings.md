@@ -5,7 +5,7 @@ description: Bug reports and fix PRs found by recording GNU tools with behave an
 
 # Upstream findings
 
-This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools has led to 46 bug reports and 54 fix PRs, 36 of them merged, as of 30 Nov 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
+This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools has led to 46 bug reports and 54 fix PRs, 37 of them merged, as of 2 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
 
 | project | reports | fix PRs | merged |
 |---|---:|---:|---:|
@@ -67,6 +67,7 @@ Fixed:
 - `ptx` input and output file errors quoted names that GNU leaves bare ([#16362](https://github.com/uutils/coreutils/issues/16362), fixed in [#16363](https://github.com/uutils/coreutils/pull/16363))
 - `readlink -f/-e/-m ''` resolves to the current directory and exits 0 ([#16418](https://github.com/uutils/coreutils/issues/16418), fixed in [#16419](https://github.com/uutils/coreutils/pull/16419))
 - `du -S -c` left subdirectories out of the total, and `du --time -c` printed no time on the `total` line (fixed in [#15455](https://github.com/uutils/coreutils/pull/15455), no separate issue)
+- `dircolors` rejected a directory operand with its own message and exit 2, where GNU prints `read error: Is a directory` and exits 1 ([#16470](https://github.com/uutils/coreutils/issues/16470), fixed in [#16471](https://github.com/uutils/coreutils/pull/16471))
 
 Open (each has a fix PR):
 
@@ -82,7 +83,6 @@ Open (each has a fix PR):
 - `env` suggests `-S` for shebang lines after every missing program or option error, where GNU only does when the name contains whitespace ([#16423](https://github.com/uutils/coreutils/issues/16423), [#16424](https://github.com/uutils/coreutils/pull/16424))
 - `env -C` appends Rust's `(os error 2)` to the error when the directory can't be entered ([#16432](https://github.com/uutils/coreutils/issues/16432), [#16433](https://github.com/uutils/coreutils/pull/16433))
 - `dircolors` reports an unknown database keyword without the `file:line` prefix GNU prints ([#16462](https://github.com/uutils/coreutils/issues/16462), [#16463](https://github.com/uutils/coreutils/pull/16463))
-- `dircolors` rejects a directory operand with its own message and exit 2, GNU prints `read error: Is a directory` and exits 1 ([#16470](https://github.com/uutils/coreutils/issues/16470), [#16471](https://github.com/uutils/coreutils/pull/16471))
 - `du --exclude -x`, `du -X -list` and `du --files0-from -names` rejected a value starting with a dash, GNU takes it as the value ([#16989](https://github.com/uutils/coreutils/issues/16989), [#16990](https://github.com/uutils/coreutils/pull/16990))
 
 Closed without a fix:
