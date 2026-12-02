@@ -56,3 +56,12 @@ func TestANSIStripsOSC8BothTerminators(t *testing.T) {
 		}
 	}
 }
+
+func TestQuotes(t *testing.T) {
+	n, _ := New([]string{"quotes"}, nil)
+	in := "ls: cannot access \u2018nope\u2019: No such file or directory; \u201cx\u201d"
+	want := "ls: cannot access 'nope': No such file or directory; \"x\""
+	if got := string(n.Apply([]byte(in), Context{})); got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}

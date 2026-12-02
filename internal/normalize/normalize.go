@@ -32,6 +32,9 @@ var (
 	hexRe  = regexp.MustCompile(`\b0x[0-9a-fA-F]{6,16}\b`)
 	durRe  = regexp.MustCompile(`\b\d+(\.\d+)?\s?(ns|µs|us|ms|s)\b`)
 	pidRe  = regexp.MustCompile(`\bpid[ =:]?\d+\b`)
+	// quoteRep maps the curly quotes some tools print in UTF-8 locales
+	// (GNU coreutils writes ‘file’) to the ASCII ones printed under LC_ALL=C.
+	quoteRep = strings.NewReplacer("\u2018", "'", "\u2019", "'", "\u201c", "\"", "\u201d", "\"")
 )
 
 var builtins = map[string]builtin{
@@ -44,6 +47,7 @@ var builtins = map[string]builtin{
 	}},
 	"hexaddr":  {"replace 0x… addresses with $ADDR", func(b []byte, _ Context) []byte { return hexRe.ReplaceAll(b, []byte("$$ADDR")) }},
 	"duration": {"replace durations like 12ms with $DURATION", func(b []byte, _ Context) []byte { return durRe.ReplaceAll(b, []byte("$$DURATION")) }},
+	"quotes":   {"turn curly quotes into ASCII ' and \"", func(b []byte, _ Context) []byte { return []byte(quoteRep.Replace(string(b))) }},
 	"pid":      {"replace 'pid 1234' with pid $PID", func(b []byte, _ Context) []byte { return pidRe.ReplaceAll(b, []byte("pid $$PID")) }},
 }
 
