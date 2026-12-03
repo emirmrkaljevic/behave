@@ -16,7 +16,7 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 | `behave add <spec> -- ARGS` | add one hand-written case |
 | `behave run <spec>` | replay against the original |
 | `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--json`, `--junit file`, `-v`) |
-| `behave coverage <spec>` | which documented flags (from `--help`/man) the cases exercise (`--min PCT`, `--all`, `--json`) |
+| `behave coverage <spec>` | which documented flags (from `--help`/man) and listed flag values the cases exercise (`--min PCT`, `--all`, `--json`) |
 | `behave normalizers` | list built-in normalizers |
 | `behave mcp` | serve the same features over stdio (see [MCP](mcp.md)) |
 
@@ -45,6 +45,20 @@ $ behave coverage examples/cut
 cut: 27 cases exercise 7 of 12 documented flags (58%)
 not exercised (5): -n --zero-terminated --help --version -M
 used but not in help: --no-such-flag
+```
+
+When the help text lists the values a flag accepts, `coverage` also counts which of them the cases pass (exact or unique prefix, so `--round=near` counts as `nearest`). `--all` lists the fully covered flags too, and `--json` adds `values` and `missing_values` per flag:
+
+```
+$ behave coverage examples/numfmt
+numfmt: 41 cases exercise 14 of 17 documented flags (82%)
+not exercised (3): --debug --help --version
+listed values: 12 of 19 exercised (63%)
+  --from                       missing none
+  --invalid                    missing abort fail
+  --round                      missing up from-zero
+  --to                         missing none auto
+used but not in help: --bogus
 ```
 
 ## Spec format

@@ -565,21 +565,26 @@ func cmdCoverage(args []string) (int, error) {
 	pct := 100 * float64(cov.Covered()) / float64(len(flags))
 	if *asJSON {
 		type row struct {
-			Flag  string `json:"flag"`
-			Short string `json:"short,omitempty"`
-			Cases int    `json:"cases"`
+			Flag          string         `json:"flag"`
+			Short         string         `json:"short,omitempty"`
+			Cases         int            `json:"cases"`
+			Values        map[string]int `json:"values,omitempty"`
+			MissingValues []string       `json:"missing_values,omitempty"`
 		}
+		vc, vn := cov.ValuesCovered()
 		out := struct {
-			Command      string   `json:"command"`
-			Cases        int      `json:"cases"`
-			Flags        int      `json:"flags"`
-			Covered      int      `json:"covered"`
-			Percent      float64  `json:"percent"`
-			PerFlag      []row    `json:"per_flag"`
-			Undocumented []string `json:"undocumented,omitempty"`
-		}{sp.Meta.Command, len(sp.Cases), len(flags), cov.Covered(), pct, nil, cov.Unknown}
+			Command       string   `json:"command"`
+			Cases         int      `json:"cases"`
+			Flags         int      `json:"flags"`
+			Covered       int      `json:"covered"`
+			Percent       float64  `json:"percent"`
+			Values        int      `json:"values,omitempty"`
+			ValuesCovered int      `json:"values_covered,omitempty"`
+			PerFlag       []row    `json:"per_flag"`
+			Undocumented  []string `json:"undocumented,omitempty"`
+		}{sp.Meta.Command, len(sp.Cases), len(flags), cov.Covered(), pct, vn, vc, nil, cov.Unknown}
 		for _, u := range cov.Flags {
-			out.PerFlag = append(out.PerFlag, row{u.Flag.Name(), u.Flag.Short, u.Cases})
+			out.PerFlag = append(out.PerFlag, row{u.Flag.Name(), u.Flag.Short, u.Cases, u.ValueCases, u.MissingValues()})
 		}
 		b, _ := json.MarshalIndent(out, "", "  ")
 		fmt.Println(string(b))
@@ -595,6 +600,19 @@ func cmdCoverage(args []string) (int, error) {
 		}
 		if len(missing) > 0 {
 			fmt.Printf("not exercised (%d): %s\n", len(missing), strings.Join(missing, " "))
+		}
+		if vc, vn := cov.ValuesCovered(); vn > 0 {
+			fmt.Printf("listed values: %d of %d exercised (%.0f%%)\n", vc, vn, 100*float64(vc)/float64(vn))
+			for _, u := range cov.Flags {
+				if len(u.Flag.Values) == 0 {
+					continue
+				}
+				if m := u.MissingValues(); len(m) > 0 {
+					fmt.Printf("  %-28s missing %s\n", u.Flag.Name(), strings.Join(m, " "))
+				} else if *all {
+					fmt.Printf("  %-28s all %d values\n", u.Flag.Name(), len(u.Flag.Values))
+				}
+			}
 		}
 		if len(cov.Unknown) > 0 {
 			fmt.Printf("used but not in help: %s\n", strings.Join(cov.Unknown, " "))
