@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -270,6 +271,25 @@ func cmdAdd(args []string) error {
 	return nil
 }
 
+// selectCases keeps the cases whose name or file base name matches expr.
+// Matching no case is an error, so a typo doesn't look like a clean pass.
+func selectCases(cases []*spec.Case, expr string) ([]*spec.Case, error) {
+	re, err := regexp.Compile(expr)
+	if err != nil {
+		return nil, fmt.Errorf("--case: %w", err)
+	}
+	var keep []*spec.Case
+	for _, c := range cases {
+		if re.MatchString(c.Name) || (c.File != "" && re.MatchString(filepath.Base(c.File))) {
+			keep = append(keep, c)
+		}
+	}
+	if len(keep) == 0 {
+		return nil, fmt.Errorf("--case %q matches no case", expr)
+	}
+	return keep, nil
+}
+
 func cmdRun(args []string, needImpl bool) (int, error) {
 	fs := flag.NewFlagSet("diff", flag.ContinueOnError)
 	impl := fs.String("impl", "", "implementation to test (default: the recorded command)")
@@ -282,6 +302,7 @@ func cmdRun(args []string, needImpl bool) (int, error) {
 	var tags, skipTags multi
 	fs.Var(&tags, "tag", "only run cases with this tag, repeatable")
 	fs.Var(&skipTags, "skip-tag", "skip cases with this tag, repeatable (e.g. meta for --help/--version)")
+	caseRe := fs.String("case", "", "only run cases whose name or file name matches this regexp")
 	jobs := fs.Int("jobs", engine.Jobs, "parallel jobs")
 	pos, err := parse(fs, args)
 	if err != nil {
@@ -319,6 +340,12 @@ func cmdRun(args []string, needImpl bool) (int, error) {
 			}
 		}
 		s.Cases = keep
+	}
+	if *caseRe != "" {
+		s.Cases, err = selectCases(s.Cases, *caseRe)
+		if err != nil {
+			return 2, err
+		}
 	}
 	rep, err := engine.Replay(s, *impl, diff.Options{IgnoreStderr: *ignStderr, IgnoreExit: *ignExit})
 	if err != nil {
