@@ -204,6 +204,7 @@ type DiffIn struct {
 	IgnoreStderr bool     `json:"ignore_stderr,omitempty" jsonschema:"do not compare stderr"`
 	IgnoreExit   bool     `json:"ignore_exit,omitempty" jsonschema:"do not compare exit codes"`
 	SkipTags     []string `json:"skip_tags,omitempty" jsonschema:"skip cases with these tags, e.g. meta"`
+	Case         string   `json:"case,omitempty" jsonschema:"only cases whose name or file name matches this regexp, e.g. ^0051-"`
 	MaxFailures  int      `json:"max_failures,omitempty" jsonschema:"failing cases to include in detail (default 10)"`
 }
 
@@ -241,6 +242,11 @@ func diffTool(_ context.Context, _ *mcp.CallToolRequest, in DiffIn) (*mcp.CallTo
 			}
 		}
 		s.Cases = keep
+	}
+	if in.Case != "" {
+		if s.Cases, err = spec.SelectCases(s.Cases, in.Case); err != nil {
+			return nil, DiffOut{}, err
+		}
 	}
 	rep, err := engine.Replay(s, in.Impl, diff.Options{IgnoreStderr: in.IgnoreStderr, IgnoreExit: in.IgnoreExit})
 	if err != nil {

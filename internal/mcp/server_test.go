@@ -71,6 +71,10 @@ func TestServer(t *testing.T) {
 	if d.Fail != 0 || d.Pass != 41 {
 		t.Fatalf("diff self: %+v", d)
 	}
+	call(t, cs, "behave_diff", map[string]any{"dir": dir, "case": "^0041-"}, &d)
+	if d.Fail != 0 || d.Pass != 1 {
+		t.Fatalf("diff one case: %+v", d)
+	}
 	call(t, cs, "behave_diff", map[string]any{"dir": dir, "impl": "cat"}, &d)
 	if d.Fail == 0 || len(d.Failures) == 0 || d.Failures[0].Diff == "" {
 		t.Fatalf("diff cat: %+v", d)
