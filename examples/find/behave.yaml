@@ -1,0 +1,9 @@
+command: find
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+  - sortlines
+recorded_from: find (GNU findutils) 4.10.0

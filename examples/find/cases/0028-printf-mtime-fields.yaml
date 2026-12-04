@@ -1,0 +1,23 @@
+name: printf mtime fields
+args:
+  - .
+  - -name
+  - f1.txt
+  - -printf
+  - '%TY-%Tm-%Td %TH:%TM %Tj %Ta %Tb\n'
+files:
+  a/b/e.log: ""
+  a/f1.txt: |
+    hello
+  c/big.bin: "0123456789012345678901234567890123456789"
+  c/notes.TXT: |
+    x
+  d.txt: |
+    dd
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    2024-03-01 13:00 061 Fri Mar
+  stderr: ""

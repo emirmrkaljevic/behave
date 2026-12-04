@@ -1,0 +1,27 @@
+name: printf path and name
+args:
+  - .
+  - -type
+  - f
+  - -printf
+  - '%p %P %f %h %d %y\n'
+files:
+  a/b/e.log: ""
+  a/f1.txt: |
+    hello
+  c/big.bin: "0123456789012345678901234567890123456789"
+  c/notes.TXT: |
+    x
+  d.txt: |
+    dd
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ./a/b/e.log a/b/e.log e.log ./a/b 3 f
+    ./a/f1.txt a/f1.txt f1.txt ./a 2 f
+    ./c/big.bin c/big.bin big.bin ./c 2 f
+    ./c/notes.TXT c/notes.TXT notes.TXT ./c 2 f
+    ./d.txt d.txt d.txt . 1 f
+  stderr: ""

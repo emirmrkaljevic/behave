@@ -1,0 +1,23 @@
+name: printf width flags
+args:
+  - .
+  - -name
+  - f1.txt
+  - -printf
+  - '[%10f][%-10f]\n'
+files:
+  a/b/e.log: ""
+  a/f1.txt: |
+    hello
+  c/big.bin: "0123456789012345678901234567890123456789"
+  c/notes.TXT: |
+    x
+  d.txt: |
+    dd
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    [    f1.txt][f1.txt    ]
+  stderr: ""

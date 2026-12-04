@@ -1,0 +1,21 @@
+name: type unknown letter
+args:
+  - .
+  - -type
+  - q
+files:
+  a/b/e.log: ""
+  a/f1.txt: |
+    hello
+  c/big.bin: "0123456789012345678901234567890123456789"
+  c/notes.TXT: |
+    x
+  d.txt: |
+    dd
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: Unknown argument to -type: q

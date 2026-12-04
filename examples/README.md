@@ -1007,6 +1007,35 @@ behave run examples/xargs
 # xargs vs xargs: 48/48 passed, 0 failed, 0 skipped
 ```
 
+## `find/`: 44 recorded cases for GNU `find`
+
+Name, path and regex tests (`-name`, `-iname`, `-path`, `-regex`, `-iregex`,
+`-regextype posix-extended`), `-type` with a list, `-empty`, `-size` in bytes and with
+`+`/`-`, `-maxdepth`/`-mindepth`, `-depth`, `-prune`, `!`, parentheses, the comma
+operator, `-quit`, `-print0`, `-printf` (path parts, mode, size, width flags, escapes,
+mtime fields including `%TS`, `%TT`, `%T+`, `%T@`, `%TX` and `%t`), `-newer`,
+`-newermt`, `-mmin`, and `-exec`/`-execdir` with `;` and `+`. Error paths: a missing
+start path, a missing argument, an unknown predicate, an unbalanced parenthesis, a bad
+`-size` unit and a bad `-maxdepth`. Each case creates the same small tree with fixed
+file times, and the spec uses the `sortlines` normalizer because the order in which
+`find` lists a directory is not specified. `-printf` directives that depend on the file
+system (`%k`, `%b`, directory sizes) are left out. Recorded with GNU findutils 4.10.0.
+
+```sh
+behave run examples/find
+# find vs find: 44/44 passed, 0 failed, 0 skipped
+```
+
+Against [bfs](https://github.com/tavianator/bfs) 4.1.7: 34/44. Eight differences are
+error wording. `-regex '.*\.[a-z]+'` matches nothing in bfs because its default regex
+type is POSIX basic, where GNU defaults to Emacs syntax; bfs documents that. The last one
+is `%TX`: GNU prints the seconds with a fractional part (`13:00:00.0000000000`, as its
+manual describes for `X`), bfs prints `13:00:00`.
+
+```sh
+behave diff examples/find --impl bfs
+```
+
 
 ## `sysctl/`: 31 recorded cases for procps-ng `sysctl`
 

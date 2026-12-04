@@ -1,0 +1,25 @@
+name: mindepth 2
+args:
+  - .
+  - -mindepth
+  - "2"
+files:
+  a/b/e.log: ""
+  a/f1.txt: |
+    hello
+  c/big.bin: "0123456789012345678901234567890123456789"
+  c/notes.TXT: |
+    x
+  d.txt: |
+    dd
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ./a/b
+    ./a/b/e.log
+    ./a/f1.txt
+    ./c/big.bin
+    ./c/notes.TXT
+  stderr: ""

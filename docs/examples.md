@@ -5,7 +5,7 @@ description: Ready-made behave recordings for GNU coreutils, findutils, procps-n
 
 # Example specs
 
-This page lists the example specs shipped with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). The [examples/](https://github.com/emirmrkaljevic/behave/tree/main/examples) directory holds committed recordings you can run without probing anything first. Most were recorded against GNU coreutils 9.12. A few early ones (`cut`, `paste`, `join`, `nl`, `fold`, `jq`) were recorded by hand against 9.7 or jq 1.7. `xargs` is GNU findutils 4.10, and `sysctl` is procps-ng 4.0.4.
+This page lists the example specs shipped with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). The [examples/](https://github.com/emirmrkaljevic/behave/tree/main/examples) directory holds committed recordings you can run without probing anything first. Most were recorded against GNU coreutils 9.12. A few early ones (`cut`, `paste`, `join`, `nl`, `fold`, `jq`) were recorded by hand against 9.7 or jq 1.7. `xargs` and `find` are GNU findutils 4.10, and `sysctl` is procps-ng 4.0.4.
 
 ```sh
 behave run examples/cut
@@ -60,6 +60,7 @@ Per-tool notes, including what each suite covers and how uutils or gojq compared
 | [env](https://github.com/emirmrkaljevic/behave/tree/main/examples/env) | 55 | GNU coreutils 9.12 |
 | [dircolors](https://github.com/emirmrkaljevic/behave/tree/main/examples/dircolors) | 46 | GNU coreutils 9.12 |
 | [xargs](https://github.com/emirmrkaljevic/behave/tree/main/examples/xargs) | 48 | GNU findutils 4.10 |
+| [find](https://github.com/emirmrkaljevic/behave/tree/main/examples/find) | 44 | GNU findutils 4.10 |
 | [sysctl](https://github.com/emirmrkaljevic/behave/tree/main/examples/sysctl) | 31 | procps-ng 4.0.4 |
 | [jq](https://github.com/emirmrkaljevic/behave/tree/main/examples/jq) | 33 | jq 1.7 (hand-written) |
 | [behave](https://github.com/emirmrkaljevic/behave/tree/main/examples/behave) | 7 | behave itself |

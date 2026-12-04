@@ -89,6 +89,7 @@ jobs:
           # date: --debug wording and the multiple-formats error are GNU 9.12, --resolution 9.6
           ./behave run examples/date --skip-tag gnu-9.12 --skip-tag gnu-9.6
           ./behave run examples/xargs
+          ./behave run examples/find
           PATH="/usr/sbin:/sbin:$PATH" ./behave run examples/sysctl
           # examples/jq was recorded from jq 1.7; ubuntu-latest now ships a
           # newer jq that words two error messages differently

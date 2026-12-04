@@ -1,0 +1,23 @@
+name: printf mtime seconds
+args:
+  - .
+  - -name
+  - f1.txt
+  - -printf
+  - '%TS|%TT|%T+|%T@\n'
+files:
+  a/b/e.log: ""
+  a/f1.txt: |
+    hello
+  c/big.bin: "0123456789012345678901234567890123456789"
+  c/notes.TXT: |
+    x
+  d.txt: |
+    dd
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    00.0000000000|13:00:00.0000000000|2024-03-01+13:00:00.0000000000|1709298000.0000000000
+  stderr: ""
