@@ -65,3 +65,17 @@ func TestQuotes(t *testing.T) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 }
+
+func TestSortLines(t *testing.T) {
+	n, _ := New([]string{"sortlines"}, nil)
+	for in, want := range map[string]string{
+		"t\nt/c\nt/a\nt/a/b\n": "t\nt/a\nt/a/b\nt/c\n",
+		"b\na":                 "a\nb",
+		"":                     "",
+		"x\n":                  "x\n",
+	} {
+		if got := string(n.Apply([]byte(in), Context{})); got != want {
+			t.Errorf("%q -> %q, want %q", in, got, want)
+		}
+	}
+}

@@ -45,10 +45,11 @@ var builtins = map[string]builtin{
 		b = monRe.ReplaceAll(isoRe.ReplaceAll(b, []byte("$$TIME")), []byte("$$TIME"))
 		return timeRe.ReplaceAll(b, []byte("$$TIME"))
 	}},
-	"hexaddr":  {"replace 0x… addresses with $ADDR", func(b []byte, _ Context) []byte { return hexRe.ReplaceAll(b, []byte("$$ADDR")) }},
-	"duration": {"replace durations like 12ms with $DURATION", func(b []byte, _ Context) []byte { return durRe.ReplaceAll(b, []byte("$$DURATION")) }},
-	"quotes":   {"turn curly quotes into ASCII ' and \"", func(b []byte, _ Context) []byte { return []byte(quoteRep.Replace(string(b))) }},
-	"pid":      {"replace 'pid 1234' with pid $PID", func(b []byte, _ Context) []byte { return pidRe.ReplaceAll(b, []byte("pid $$PID")) }},
+	"hexaddr":   {"replace 0x… addresses with $ADDR", func(b []byte, _ Context) []byte { return hexRe.ReplaceAll(b, []byte("$$ADDR")) }},
+	"duration":  {"replace durations like 12ms with $DURATION", func(b []byte, _ Context) []byte { return durRe.ReplaceAll(b, []byte("$$DURATION")) }},
+	"quotes":    {"turn curly quotes into ASCII ' and \"", func(b []byte, _ Context) []byte { return []byte(quoteRep.Replace(string(b))) }},
+	"pid":       {"replace 'pid 1234' with pid $PID", func(b []byte, _ Context) []byte { return pidRe.ReplaceAll(b, []byte("pid $$PID")) }},
+	"sortlines": {"sort output lines, for tools whose output order is unspecified", sortLines},
 }
 
 // Default is the normalizer set used for new specs.
@@ -129,4 +130,22 @@ func cmdName(b []byte, ctx Context) []byte {
 	base := filepath.Base(ctx.Command)
 	re := regexp.MustCompile(`(^|[\s'"(\[/])` + regexp.QuoteMeta(base) + `\b`)
 	return re.ReplaceAll([]byte(s), []byte("${1}$$CMD"))
+}
+
+// sortLines sorts the lines of b, for tools that print the same set of lines
+// in a different order (find vs bfs, which walks breadth-first). A missing
+// final newline stays missing.
+func sortLines(b []byte, _ Context) []byte {
+	if len(b) == 0 {
+		return b
+	}
+	s := string(b)
+	nl := strings.HasSuffix(s, "\n")
+	lines := strings.Split(strings.TrimSuffix(s, "\n"), "\n")
+	sort.Strings(lines)
+	out := strings.Join(lines, "\n")
+	if nl {
+		out += "\n"
+	}
+	return []byte(out)
 }

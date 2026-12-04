@@ -12,6 +12,7 @@ expect:
     hexaddr    replace 0x… addresses with $ADDR
     pid        replace 'pid 1234' with pid $PID
     quotes     turn curly quotes into ASCII ' and "
+    sortlines  sort output lines, for tools whose output order is unspecified
     timestamp  replace ISO dates, HH:MM:SS times and ls-style dates with $TIME
     workdir    replace the case's temp work dir with $WORKDIR
   stderr: ""
