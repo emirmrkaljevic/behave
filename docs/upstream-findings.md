@@ -1,11 +1,11 @@
 ---
 title: "Upstream findings: bugs behave found in CLI rewrites"
-description: Bug reports and fix PRs found by recording GNU tools with behave and replaying the cases against Rust rewrites.
+description: Bug reports and fix PRs found by recording GNU and POSIX tools with behave and replaying the cases against other implementations.
 ---
 
 # Upstream findings
 
-This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools has led to 46 bug reports and 54 fix PRs, 38 of them merged, as of 4 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
+This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools, and against bfs and GoAWK, has led to 48 bug reports and 54 fix PRs, 38 of them merged, as of 4 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
 
 | project | reports | fix PRs | merged |
 |---|---:|---:|---:|
@@ -13,7 +13,9 @@ This is the list of upstream bug reports found with [behave](https://github.com/
 | [uutils/findutils](https://github.com/uutils/findutils) | 3 | 4 | 2 |
 | [uutils/sed](https://github.com/uutils/sed) | 2 | 2 | 1 |
 | [uutils/procps](https://github.com/uutils/procps) | 2 | 2 | 2 |
-| total | 46 | 54 | 38 |
+| [tavianator/bfs](https://github.com/tavianator/bfs) | 1 | 0 | 0 |
+| [benhoyt/goawk](https://github.com/benhoyt/goawk) | 1 | 0 | 0 |
+| total | 48 | 54 | 38 |
 
 The extra coreutils PRs are follow-up fixes in other utilities for the same class of bug, for example numeric-looking file names after [tail #15533](https://github.com/uutils/coreutils/issues/15533).
 
@@ -105,5 +107,10 @@ Closed without a fix:
 
 - `sysctl -o` and `sysctl -x` swallowed the next key; those are BSD no-op flags ([#835](https://github.com/uutils/procps/issues/835), fixed in [#837](https://github.com/uutils/procps/pull/837))
 - `pmap -XX` was rejected as a repeated `-X`, where GNU uses `-XX` for the most detailed maps format ([#836](https://github.com/uutils/procps/issues/836), fixed in [#838](https://github.com/uutils/procps/pull/838))
+
+## Other implementations
+
+- bfs: `-printf` `%TX`, `%AX` and `%CX` print the seconds without the fractional part that GNU find prints ([tavianator/bfs#277](https://github.com/tavianator/bfs/issues/277)), found with [examples/find](https://github.com/emirmrkaljevic/behave/tree/main/examples/find)
+- GoAWK: `printf "%u", 1e19` prints `9223372036854775808`, and `%d` turns large positive values and infinity into `-9223372036854775808` ([benhoyt/goawk#318](https://github.com/benhoyt/goawk/issues/318)), found with [examples/awk](https://github.com/emirmrkaljevic/behave/tree/main/examples/awk)
 
 [Back to behave](index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
