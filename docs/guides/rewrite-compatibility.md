@@ -42,6 +42,6 @@ The recorded case directory is ordinary text. Commit it and run `behave run` or 
 
 ## Does this find real bugs?
 
-Run against the Rust rewrites of GNU coreutils, findutils, sed and procps, it has led to 46 upstream bug reports and 54 fix PRs, 37 of them merged as of 2 Dec 2026. See the [full list](../upstream-findings.md) and the [uutils case study](uutils-case-study.md).
+Run against the Rust rewrites of GNU coreutils, findutils, sed and procps, it has led to 46 upstream bug reports and 54 fix PRs, 38 of them merged as of 4 Dec 2026. See the [full list](../upstream-findings.md) and the [uutils case study](uutils-case-study.md).
 
 [Guides](README.md) · [Back to behave](../index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)

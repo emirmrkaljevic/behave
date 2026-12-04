@@ -5,15 +5,15 @@ description: Bug reports and fix PRs found by recording GNU tools with behave an
 
 # Upstream findings
 
-This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools has led to 46 bug reports and 54 fix PRs, 37 of them merged, as of 2 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
+This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools has led to 46 bug reports and 54 fix PRs, 38 of them merged, as of 4 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
 
 | project | reports | fix PRs | merged |
 |---|---:|---:|---:|
-| [uutils/coreutils](https://github.com/uutils/coreutils) | 39 | 46 | 31 |
+| [uutils/coreutils](https://github.com/uutils/coreutils) | 39 | 46 | 33 |
 | [uutils/findutils](https://github.com/uutils/findutils) | 3 | 4 | 2 |
 | [uutils/sed](https://github.com/uutils/sed) | 2 | 2 | 1 |
 | [uutils/procps](https://github.com/uutils/procps) | 2 | 2 | 2 |
-| total | 46 | 54 | 36 |
+| total | 46 | 54 | 38 |
 
 The extra coreutils PRs are follow-up fixes in other utilities for the same class of bug, for example numeric-looking file names after [tail #15533](https://github.com/uutils/coreutils/issues/15533).
 
@@ -68,6 +68,7 @@ Fixed:
 - `readlink -f/-e/-m ''` resolves to the current directory and exits 0 ([#16418](https://github.com/uutils/coreutils/issues/16418), fixed in [#16419](https://github.com/uutils/coreutils/pull/16419))
 - `du -S -c` left subdirectories out of the total, and `du --time -c` printed no time on the `total` line (fixed in [#15455](https://github.com/uutils/coreutils/pull/15455), no separate issue)
 - `dircolors` rejected a directory operand with its own message and exit 2, where GNU prints `read error: Is a directory` and exits 1 ([#16470](https://github.com/uutils/coreutils/issues/16470), fixed in [#16471](https://github.com/uutils/coreutils/pull/16471))
+- `du --exclude -x`, `du -X -list` and `du --files0-from -names` rejected a value starting with a dash, where GNU takes it as the value ([#16989](https://github.com/uutils/coreutils/issues/16989), fixed in [#16990](https://github.com/uutils/coreutils/pull/16990))
 
 Open (each has a fix PR):
 
@@ -83,7 +84,6 @@ Open (each has a fix PR):
 - `env` suggests `-S` for shebang lines after every missing program or option error, where GNU only does when the name contains whitespace ([#16423](https://github.com/uutils/coreutils/issues/16423), [#16424](https://github.com/uutils/coreutils/pull/16424))
 - `env -C` appends Rust's `(os error 2)` to the error when the directory can't be entered ([#16432](https://github.com/uutils/coreutils/issues/16432), [#16433](https://github.com/uutils/coreutils/pull/16433))
 - `dircolors` reports an unknown database keyword without the `file:line` prefix GNU prints ([#16462](https://github.com/uutils/coreutils/issues/16462), [#16463](https://github.com/uutils/coreutils/pull/16463))
-- `du --exclude -x`, `du -X -list` and `du --files0-from -names` rejected a value starting with a dash, GNU takes it as the value ([#16989](https://github.com/uutils/coreutils/issues/16989), [#16990](https://github.com/uutils/coreutils/pull/16990))
 
 Closed without a fix:
 
