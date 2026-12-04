@@ -1,0 +1,10 @@
+name: 'printf: %d of a numeric string prefix'
+args:
+  - BEGIN{printf "%d %d\n", "12abc", " 7 "}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    12 7
+  stderr: ""

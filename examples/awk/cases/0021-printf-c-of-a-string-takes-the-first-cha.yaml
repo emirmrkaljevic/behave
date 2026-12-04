@@ -1,0 +1,10 @@
+name: 'printf: %c of a string takes the first char'
+args:
+  - BEGIN{printf "%c\n", "hello"}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    h
+  stderr: ""

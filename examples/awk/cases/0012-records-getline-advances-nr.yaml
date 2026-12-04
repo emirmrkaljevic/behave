@@ -1,0 +1,16 @@
+name: 'records: getline advances NR'
+args:
+  - NR==1{getline; print "got", $0} {print NR, $0}
+stdin: |
+  a
+  b
+  c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    got b
+    2 b
+    3 c
+  stderr: ""

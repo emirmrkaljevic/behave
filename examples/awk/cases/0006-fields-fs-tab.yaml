@@ -1,0 +1,11 @@
+name: 'fields: FS tab'
+args:
+  - BEGIN{FS="\t"}{print $2}
+stdin: "a\tb c\n"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    b c
+  stderr: ""

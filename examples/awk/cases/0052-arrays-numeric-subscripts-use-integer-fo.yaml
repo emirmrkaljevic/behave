@@ -1,0 +1,10 @@
+name: 'arrays: numeric subscripts use integer form'
+args:
+  - BEGIN{a[01]=1; a[0.1+0.2]=1; print (1 in a), ("01" in a)}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1 0
+  stderr: ""

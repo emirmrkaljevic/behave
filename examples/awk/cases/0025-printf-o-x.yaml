@@ -1,0 +1,10 @@
+name: 'printf: %#o %#x'
+args:
+  - BEGIN{printf "%#o %#x\n", 8, 255}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    010 0xff
+  stderr: ""

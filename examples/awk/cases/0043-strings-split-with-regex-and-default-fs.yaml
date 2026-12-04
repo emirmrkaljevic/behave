@@ -1,0 +1,11 @@
+name: 'strings: split with regex and default FS'
+args:
+  - BEGIN{n=split("a1b22c", a, /[0-9]+/); print n, a[3]; n=split("  a  b  ", b); print n, b[1]}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    3 c
+    2 a
+  stderr: ""

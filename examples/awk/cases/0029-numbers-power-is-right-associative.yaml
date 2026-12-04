@@ -1,0 +1,10 @@
+name: 'numbers: power is right associative'
+args:
+  - BEGIN{print 2^3^2, -2^2}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    512 -4
+  stderr: ""

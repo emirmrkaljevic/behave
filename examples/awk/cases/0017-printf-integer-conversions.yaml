@@ -1,0 +1,10 @@
+name: 'printf: integer conversions'
+args:
+  - BEGIN{printf "%d %i %o %x %X %u %c %%\n", 42, 42, 42, 255, 255, 42, 65}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    42 42 52 ff FF 42 A %
+  stderr: ""

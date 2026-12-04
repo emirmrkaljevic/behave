@@ -1,0 +1,13 @@
+name: 'fields: emptied field still counts'
+args:
+  - '{$2=""; print; print NF}'
+stdin: |
+  a b c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a  c
+    3
+  stderr: ""

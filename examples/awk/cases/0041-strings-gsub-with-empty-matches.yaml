@@ -1,0 +1,10 @@
+name: 'strings: gsub with empty matches'
+args:
+  - BEGIN{s="abc"; n=gsub(/x*/, "-", s); print n, s}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    4 -a-b-c-
+  stderr: ""

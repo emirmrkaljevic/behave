@@ -1,0 +1,9 @@
+name: 'printf: star width and precision'
+args:
+  - BEGIN{printf "%*d|%-*d|%.*f\n", 5, 1, 4, 2, 2, 3.14159}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "    1|2   |3.14\n"
+  stderr: ""

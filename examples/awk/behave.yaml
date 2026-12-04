@@ -1,0 +1,7 @@
+command: awk
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+recorded_from: awk version 20261106

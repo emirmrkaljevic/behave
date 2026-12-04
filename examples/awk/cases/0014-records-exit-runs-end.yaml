@@ -1,0 +1,14 @@
+name: 'records: exit runs END'
+args:
+  - '{print; exit} END{print "end", NR}'
+stdin: |
+  a
+  b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    end 1
+  stderr: ""

@@ -1,0 +1,11 @@
+name: 'fields: FS single space is default splitting'
+args:
+  - BEGIN{FS=" "}{print $2, NF}
+stdin: "  a   b  \n"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    b 2
+  stderr: ""

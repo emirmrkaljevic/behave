@@ -1,0 +1,13 @@
+name: 'records: single char RS'
+args:
+  - BEGIN{RS=";"}{print NR"["$0"]"}
+stdin: "a,b;c;d"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1[a,b]
+    2[c]
+    3[d]
+  stderr: ""

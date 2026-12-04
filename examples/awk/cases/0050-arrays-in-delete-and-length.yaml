@@ -1,0 +1,11 @@
+name: 'arrays: in, delete and length'
+args:
+  - BEGIN{a["x"]; if ("x" in a) print "yes"; delete a["x"]; print length(a), ("x" in a)}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    yes
+    0 0
+  stderr: ""

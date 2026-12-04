@@ -1,0 +1,9 @@
+name: 'printf: width precision and flags'
+args:
+  - BEGIN{printf "%5.2s|%-5d|%+d|% d|%05d|%.3d\n", "abc", 3, 3, 3, 3, 5}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "   ab|3    |+3| 3|00003|005\n"
+  stderr: ""

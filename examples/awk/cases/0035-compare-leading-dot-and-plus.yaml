@@ -1,0 +1,12 @@
+name: 'compare: leading dot and plus'
+args:
+  - '{print ($1==$2), ($3==$4)}'
+stdin: |
+  .5 0.5 +1 1
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1 1
+  stderr: ""

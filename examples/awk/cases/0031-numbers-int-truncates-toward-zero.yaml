@@ -1,0 +1,10 @@
+name: 'numbers: int truncates toward zero'
+args:
+  - BEGIN{print int(-3.7), int("3abc"), int("")}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    -3 3 0
+  stderr: ""

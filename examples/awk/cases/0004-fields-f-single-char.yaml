@@ -1,0 +1,13 @@
+name: 'fields: -F single char'
+args:
+  - '-F:'
+  - '{print $2}'
+stdin: |
+  a:b:c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    b
+  stderr: ""

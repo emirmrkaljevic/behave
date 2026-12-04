@@ -1,0 +1,16 @@
+name: 'io: read a file operand'
+args:
+  - '{print FILENAME ": " NR, $0}'
+  - in.txt
+files:
+  in.txt: |
+    one
+    two
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    in.txt: 1 one
+    in.txt: 2 two
+  stderr: ""

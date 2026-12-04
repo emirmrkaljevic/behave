@@ -1063,3 +1063,31 @@ bugs; the other three are error wording on a missing key and GNU rejecting an ab
 ```sh
 PATH="/usr/sbin:$PATH" behave diff examples/sysctl --impl ./uutils/sysctl
 ```
+
+
+## `awk/`: 59 recorded cases for POSIX `awk`
+
+Field splitting (`-F`, `FS` as a single space, a tab, assigning past `NF`, shrinking
+`NF`, `OFS` after `$1=$1`), record handling (paragraph mode with `RS=""`, a single
+character `RS`, `getline`, `next`, `exit` and its status), `printf` conversions with
+widths, flags and `*`, number output (`OFMT`, `CONVFMT`, integral values), numeric
+string comparisons on input fields, `substr`, `index`, `match`, `gsub` with `&`,
+`split`, regex bracket expressions and intervals, arrays with `SUBSEP`, functions,
+pipes, `system()` and `getline` from a missing file. Everything is plain POSIX awk with
+ASCII input, so the cases mean the same thing in every implementation. Recorded with the
+one true awk (version 20261106).
+
+```sh
+behave diff examples/awk --impl gawk
+# awk vs gawk: 59/59 passed, 0 failed, 0 skipped
+```
+
+mawk 1.3.4 passes 58/59: `substr("hello", -1, 3)` gives `hell` where the others give
+`hel`. `gawk --posix` passes 56/59, because POSIX mode rejects `length()` of an array and
+returns the raw wait status from `system()` (768 for `exit 3`).
+Against [GoAWK](https://github.com/benhoyt/goawk) 1.32.0: 58/59. `printf "%u", 1e19`
+prints `9223372036854775808` instead of `10000000000000000000`.
+
+```sh
+behave diff examples/awk --impl goawk
+```

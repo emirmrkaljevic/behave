@@ -1,0 +1,10 @@
+name: 'io: getline from a missing file'
+args:
+  - BEGIN{r=(getline line < "/nonexistent/file"); print r}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    -1
+  stderr: ""

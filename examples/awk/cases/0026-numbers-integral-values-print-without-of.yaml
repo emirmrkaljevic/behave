@@ -1,0 +1,10 @@
+name: 'numbers: integral values print without OFMT'
+args:
+  - BEGIN{OFMT="%.2f"; x=3.14159; print x, 17, 2^31}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    3.14 17 2147483648
+  stderr: ""

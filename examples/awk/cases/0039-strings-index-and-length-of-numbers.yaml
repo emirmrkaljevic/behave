@@ -1,0 +1,10 @@
+name: 'strings: index and length of numbers'
+args:
+  - BEGIN{print index(12345, 34), length(12345), length(1/4)}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    3 5 4
+  stderr: ""

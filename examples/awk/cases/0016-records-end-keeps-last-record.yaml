@@ -1,0 +1,13 @@
+name: 'records: END keeps last record'
+args:
+  - END{print $0, NF}
+stdin: |
+  a b
+  c d e
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    c d e 3
+  stderr: ""

@@ -1,0 +1,10 @@
+name: 'regex: dynamic regex from string'
+args:
+  - BEGIN{r="^a.c$"; print ("abc" ~ r), ("abbc" ~ r)}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1 0
+  stderr: ""

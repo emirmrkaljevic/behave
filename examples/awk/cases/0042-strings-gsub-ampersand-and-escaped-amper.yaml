@@ -1,0 +1,11 @@
+name: 'strings: gsub ampersand and escaped ampersand'
+args:
+  - BEGIN{s="hello"; gsub(/l/, "[&]", s); print s; t="hello"; gsub(/l/, "[\\&]", t); print t}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    he[l][l]o
+    he[&][&]o
+  stderr: ""

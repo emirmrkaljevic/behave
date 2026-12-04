@@ -1,0 +1,10 @@
+name: 'printf: %d of 2^53'
+args:
+  - BEGIN{printf "%d %d\n", 2^53, -2^53}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    9007199254740992 -9007199254740992
+  stderr: ""

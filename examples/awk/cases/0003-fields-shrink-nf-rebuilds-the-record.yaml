@@ -1,0 +1,13 @@
+name: 'fields: shrink NF rebuilds the record'
+args:
+  - '{NF=2; print; print NF}'
+stdin: |
+  a b c d
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a b
+    2
+  stderr: ""

@@ -91,6 +91,9 @@ jobs:
           ./behave run examples/xargs
           ./behave run examples/find
           PATH="/usr/sbin:/sbin:$PATH" ./behave run examples/sysctl
+          # examples/awk was recorded with the one true awk; gawk gives the same output
+          command -v gawk >/dev/null || sudo apt-get install -y -qq gawk
+          ./behave diff examples/awk --impl gawk
           # examples/jq was recorded from jq 1.7; ubuntu-latest now ships a
           # newer jq that words two error messages differently
           jq17="${RUNNER_TEMP}/jq-1.7"

@@ -1,0 +1,12 @@
+name: 'records: exit code from BEGIN'
+args:
+  - BEGIN{exit 3} END{print "end"}
+stdin: |
+  a
+tags:
+  - manual
+expect:
+  exit: 3
+  stdout: |
+    end
+  stderr: ""

@@ -1,0 +1,10 @@
+name: 'numbers: modulus sign follows dividend'
+args:
+  - BEGIN{print 7%3, -7%3, 7%-3, 5.5%2}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1 -1 1 1.5
+  stderr: ""

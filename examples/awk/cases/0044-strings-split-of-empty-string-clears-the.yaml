@@ -1,0 +1,10 @@
+name: 'strings: split of empty string clears the array'
+args:
+  - BEGIN{a[1]=1; n=split("", a); print n, length(a)}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0 0
+  stderr: ""

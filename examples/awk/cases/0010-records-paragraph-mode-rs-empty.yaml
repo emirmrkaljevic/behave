@@ -1,0 +1,17 @@
+name: 'records: paragraph mode RS empty'
+args:
+  - 'BEGIN{RS=""}{print NR": "$1, NF}'
+stdin: |
+  a
+  b
+
+  c
+  d
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1: a 2
+    2: c 2
+  stderr: ""

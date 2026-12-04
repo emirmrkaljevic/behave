@@ -1,0 +1,10 @@
+name: 'io: system exit status'
+args:
+  - BEGIN{r=system("exit 3"); print r}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    3
+  stderr: ""

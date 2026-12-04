@@ -1,0 +1,10 @@
+name: 'strings: toupper and tolower'
+args:
+  - BEGIN{print toupper("abc1"), tolower("ABC")}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ABC1 abc
+  stderr: ""

@@ -1,0 +1,10 @@
+name: 'functions: recursion'
+args:
+  - 'function f(n) { return n<=1 ? 1 : n*f(n-1) } BEGIN{print f(10)}'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    3628800
+  stderr: ""

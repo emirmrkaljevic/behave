@@ -1,0 +1,9 @@
+name: 'strings: escape sequences'
+args:
+  - BEGIN{print "a\tb", "\101\102", "x\\y"}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "a\tb AB x\\y\n"
+  stderr: ""

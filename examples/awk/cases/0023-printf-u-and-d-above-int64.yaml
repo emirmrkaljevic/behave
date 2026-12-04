@@ -1,0 +1,10 @@
+name: 'printf: %u and %d above int64'
+args:
+  - BEGIN{printf "%u\n", 1e19}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    10000000000000000000
+  stderr: ""

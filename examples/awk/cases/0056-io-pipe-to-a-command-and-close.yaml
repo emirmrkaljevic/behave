@@ -1,0 +1,12 @@
+name: 'io: pipe to a command and close'
+args:
+  - BEGIN{print "b\na" | "sort"; close("sort"); print "done"}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    b
+    done
+  stderr: ""

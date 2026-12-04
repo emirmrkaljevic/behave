@@ -1,0 +1,10 @@
+name: 'printf: float conversions'
+args:
+  - BEGIN{printf "%e %f %g %.2f %G\n", 1.5, 1.5, 1.5, 3.14159, 1e-10}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1.500000e+00 1.500000 1.5 3.14 1E-10
+  stderr: ""

@@ -1,0 +1,13 @@
+name: 'fields: assign past NF extends the record'
+args:
+  - '{$5="x"; print; print NF}'
+stdin: |
+  a b c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a b c  x
+    5
+  stderr: ""

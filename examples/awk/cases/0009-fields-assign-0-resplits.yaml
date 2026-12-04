@@ -1,0 +1,12 @@
+name: 'fields: assign $0 resplits'
+args:
+  - '{$0="x y z"; print NF, $3}'
+stdin: |
+  a b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    3 z
+  stderr: ""

@@ -1,0 +1,12 @@
+name: 'compare: numeric strings from input'
+args:
+  - '{print ($1<$2), ($1"" < $2"")}'
+stdin: |
+  10 9
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0 1
+  stderr: ""

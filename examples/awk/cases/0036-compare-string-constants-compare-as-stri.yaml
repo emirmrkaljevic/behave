@@ -1,0 +1,10 @@
+name: 'compare: string constants compare as strings'
+args:
+  - BEGIN{print ("10" < "9"), (10 < 9), ("a" < "b")}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1 0 1
+  stderr: ""

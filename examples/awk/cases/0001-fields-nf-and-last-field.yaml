@@ -1,0 +1,12 @@
+name: 'fields: NF and last field'
+args:
+  - '{print NF, $NF}'
+stdin: |
+  a b c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    3 c
+  stderr: ""

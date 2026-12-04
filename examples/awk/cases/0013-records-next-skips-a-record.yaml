@@ -1,0 +1,15 @@
+name: 'records: next skips a record'
+args:
+  - NR==2{next} {print}
+stdin: |
+  a
+  b
+  c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    c
+  stderr: ""

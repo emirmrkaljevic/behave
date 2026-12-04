@@ -1,0 +1,11 @@
+name: 'strings: match sets RSTART and RLENGTH'
+args:
+  - BEGIN{print match("xaab", /a+/), RSTART, RLENGTH; print match("xyz", /a/), RSTART, RLENGTH}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    2 2 2
+    0 0 -1
+  stderr: ""

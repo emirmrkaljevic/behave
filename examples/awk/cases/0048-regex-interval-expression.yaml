@@ -1,0 +1,10 @@
+name: 'regex: interval expression'
+args:
+  - BEGIN{print ("aa" ~ /^a{2}$/), ("aaa" ~ /^a{2}$/)}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1 0
+  stderr: ""

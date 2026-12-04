@@ -1,0 +1,10 @@
+name: 'numbers: CONVFMT for concatenation'
+args:
+  - BEGIN{CONVFMT="%.2f"; x=3.14159; y = x ""; print y}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    3.14
+  stderr: ""

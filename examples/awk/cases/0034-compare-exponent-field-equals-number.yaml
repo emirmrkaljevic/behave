@@ -1,0 +1,12 @@
+name: 'compare: exponent field equals number'
+args:
+  - '{print ($1==$2)}'
+stdin: |
+  1e1 10
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1
+  stderr: ""

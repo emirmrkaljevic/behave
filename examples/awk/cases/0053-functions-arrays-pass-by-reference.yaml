@@ -1,0 +1,10 @@
+name: 'functions: arrays pass by reference'
+args:
+  - function f(a) { a[1]=5 } BEGIN{f(b); print b[1]}
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    5
+  stderr: ""
