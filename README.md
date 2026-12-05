@@ -8,7 +8,7 @@ It treats the tool as a black box. It reads `--help` and the man page, generates
 
 ![behave recording GNU fmt and diffing the uutils fmt rewrite against it](docs/demo.gif)
 
-I have used it on the Rust rewrites of GNU coreutils, findutils, sed and procps, and on bfs and GoAWK. So far that has led to 48 upstream bug reports and 54 fix PRs, 38 of them merged. The full list is in [upstream findings](docs/upstream-findings.md).
+I have used it on the Rust rewrites of GNU coreutils, findutils, sed and procps, and on bfs, GoAWK and choose. So far that has led to 49 upstream bug reports and 54 fix PRs, 38 of them merged. The full list is in [upstream findings](docs/upstream-findings.md).
 
 ## Install
 

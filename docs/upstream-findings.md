@@ -5,7 +5,7 @@ description: Bug reports and fix PRs found by recording GNU and POSIX tools with
 
 # Upstream findings
 
-This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools, and against bfs and GoAWK, has led to 48 bug reports and 54 fix PRs, 38 of them merged, as of 4 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
+This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools, and against bfs, GoAWK and choose, has led to 49 bug reports and 54 fix PRs, 38 of them merged, as of 5 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
 
 | project | reports | fix PRs | merged |
 |---|---:|---:|---:|
@@ -15,7 +15,8 @@ This is the list of upstream bug reports found with [behave](https://github.com/
 | [uutils/procps](https://github.com/uutils/procps) | 2 | 2 | 2 |
 | [tavianator/bfs](https://github.com/tavianator/bfs) | 1 | 0 | 0 |
 | [benhoyt/goawk](https://github.com/benhoyt/goawk) | 1 | 0 | 0 |
-| total | 48 | 54 | 38 |
+| [theryangeary/choose](https://github.com/theryangeary/choose) | 1 | 0 | 0 |
+| total | 49 | 54 | 38 |
 
 The extra coreutils PRs are follow-up fixes in other utilities for the same class of bug, for example numeric-looking file names after [tail #15533](https://github.com/uutils/coreutils/issues/15533).
 
@@ -112,5 +113,6 @@ Closed without a fix:
 
 - bfs: `-printf` `%TX`, `%AX` and `%CX` print the seconds without the fractional part that GNU find prints ([tavianator/bfs#277](https://github.com/tavianator/bfs/issues/277)), found with [examples/find](https://github.com/emirmrkaljevic/behave/tree/main/examples/find)
 - GoAWK: `printf "%u", 1e19` prints `9223372036854775808`, and `%d` turns large positive values and infinity into `-9223372036854775808` ([benhoyt/goawk#318](https://github.com/benhoyt/goawk/issues/318)), found with [examples/awk](https://github.com/emirmrkaljevic/behave/tree/main/examples/awk)
+- choose: reversed ranges with one negative end go wrong. With input `a b c d e`, `choose 3:-4` prints nothing while `choose 3:1` prints `d c b`, and `choose -1..0` prints only `e` ([theryangeary/choose#80](https://github.com/theryangeary/choose/issues/80)), found with a `behave probe` run
 
 [Back to behave](index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
