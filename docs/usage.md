@@ -24,6 +24,15 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 
 `--markdown file` appends the summary and the failing cases (each in a collapsed block with its command and diff) as Markdown. On GitHub Actions, `--markdown "$GITHUB_STEP_SUMMARY"` puts it on the run's summary page. `--max-failures` limits how many cases it lists, `-v` lists all of them.
 
+`--impl` also takes a program with leading arguments, split on spaces, for multi-call binaries and scripts run by an interpreter:
+
+```sh
+behave diff examples/sed --impl "busybox sed"
+behave diff examples/cut --impl "python3 ./mycut.py"
+```
+
+A path that exists as written, spaces included, is run as one program. The same applies to the command in `behave.yaml` and to `impl` in the MCP `behave_diff` tool.
+
 For tools that need a positional argument, pass samples with `--arg`:
 
 ```sh

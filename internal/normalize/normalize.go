@@ -122,12 +122,21 @@ func cmdName(b []byte, ctx Context) []byte {
 	if ctx.Command == "" {
 		return b
 	}
-	// Replace full path first, then the base name as a whole word.
+	// Replace full path first, then the base name as a whole word. For a
+	// command with arguments ("busybox sed") the last word is the name the
+	// tool reports itself under.
 	s := string(b)
 	if strings.Contains(ctx.Command, "/") {
 		s = strings.ReplaceAll(s, ctx.Command, "$CMD")
 	}
-	base := filepath.Base(ctx.Command)
+	name := ctx.Command
+	if f := strings.Fields(name); len(f) > 1 {
+		name = f[len(f)-1]
+		if strings.Contains(name, "/") {
+			s = strings.ReplaceAll(s, name, "$CMD")
+		}
+	}
+	base := filepath.Base(name)
 	re := regexp.MustCompile(`(^|[\s'"(\[/])` + regexp.QuoteMeta(base) + `\b`)
 	return re.ReplaceAll([]byte(s), []byte("${1}$$CMD"))
 }

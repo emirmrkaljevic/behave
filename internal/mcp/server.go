@@ -200,7 +200,7 @@ func listTool(_ context.Context, _ *mcp.CallToolRequest, in ListIn) (*mcp.CallTo
 
 type DiffIn struct {
 	Dir          string   `json:"dir" jsonschema:"spec directory"`
-	Impl         string   `json:"impl,omitempty" jsonschema:"implementation to test; empty replays the recorded command"`
+	Impl         string   `json:"impl,omitempty" jsonschema:"implementation to test, optionally with leading arguments (e.g. busybox sed); empty replays the recorded command"`
 	IgnoreStderr bool     `json:"ignore_stderr,omitempty" jsonschema:"do not compare stderr"`
 	IgnoreExit   bool     `json:"ignore_exit,omitempty" jsonschema:"do not compare exit codes"`
 	SkipTags     []string `json:"skip_tags,omitempty" jsonschema:"skip cases with these tags, e.g. meta"`

@@ -1130,10 +1130,8 @@ file exits 1 instead of 2. The output differences:
 BusyBox 1.37.0 `sed` passes 49/78. It rejects `first~step`, `addr,~N`, the `I` address
 flag, the `M` flag, `Q`, `z`, `F`, `l 10`, `-s`, `-z` and `-l`, copies `\U` and `\u`
 as letters, exits 1 for `2q5`, and `s/o/0/2g` replaces from the
-first match (POSIX leaves a number combined with `g` unspecified). `--impl` takes one
-program, so point it at a `sed` symlink to busybox:
+first match (POSIX leaves a number combined with `g` unspecified).
 
 ```sh
-ln -s "$(command -v busybox)" /tmp/sed
-behave diff examples/sed --impl /tmp/sed
+behave diff examples/sed --impl "busybox sed"
 ```

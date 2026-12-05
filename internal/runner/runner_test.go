@@ -23,6 +23,57 @@ func TestRunBasics(t *testing.T) {
 	}
 }
 
+func TestRunCommandWithArguments(t *testing.T) {
+	c := &spec.Case{Args: []string{"two"}}
+	o, err := Run("echo one", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "one two\n" {
+		t.Fatalf("%q", got)
+	}
+}
+
+func TestRunRelativeScriptArgument(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "tool.sh"), []byte("echo from-script \"$@\"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(dir)
+	o, err := Run("sh ./tool.sh", &spec.Case{Args: []string{"x"}}, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "from-script x\n" {
+		t.Fatalf("%q", got)
+	}
+}
+
+func TestSplitCommand(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "my tools")
+	if err := os.Mkdir(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	spaced := filepath.Join(dir, "prog")
+	if err := os.WriteFile(spaced, []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		in, prog string
+		pre      []string
+	}{
+		{"sed", "sed", nil},
+		{"busybox sed", "busybox", []string{"sed"}},
+		{"  python3   tool.py ", "python3", []string{"tool.py"}},
+		{spaced, spaced, nil},
+	} {
+		prog, pre := SplitCommand(tc.in)
+		if prog != tc.prog || fmt.Sprint(pre) != fmt.Sprint(tc.pre) {
+			t.Errorf("SplitCommand(%q) = %q %q", tc.in, prog, pre)
+		}
+	}
+}
+
 func TestTimeout(t *testing.T) {
 	c := &spec.Case{Args: []string{"-c", "sleep 5 & sleep 5"}, TimeoutMS: 200}
 	start := time.Now()

@@ -31,11 +31,22 @@ type Output struct {
 
 // Run executes command with the case's args/stdin/env/files.
 func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error) {
+	command, pre := SplitCommand(command)
 	// The case runs in its own work dir, so a relative path like ./mytool
 	// has to be pinned to the caller's directory first.
 	if strings.ContainsRune(command, filepath.Separator) && !filepath.IsAbs(command) {
 		if abs, err := filepath.Abs(command); err == nil {
 			command = abs
+		}
+	}
+	// Same for a script handed to an interpreter ("python3 ./tool.py").
+	for i, a := range pre {
+		if strings.ContainsRune(a, filepath.Separator) && !filepath.IsAbs(a) {
+			if _, err := os.Stat(a); err == nil {
+				if abs, err := filepath.Abs(a); err == nil {
+					pre[i] = abs
+				}
+			}
 		}
 	}
 	// The work dir sits inside a private parent so "ls -a" sees a ".." that
@@ -67,7 +78,7 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, command, c.Args...)
+	cmd := exec.CommandContext(ctx, command, append(pre, c.Args...)...)
 	cmd.Dir = wd
 	cmd.Env = baseEnv(wd)
 	for k, v := range c.Env {
@@ -100,6 +111,22 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 		return nil, err // could not start: missing binary etc.
 	}
 	return out, nil
+}
+
+// SplitCommand splits a command like "busybox sed" or "python3 tool.py" into
+// the program and the arguments that go before each case's own arguments.
+// A command that names an existing program, even one with spaces in its
+// path, is returned unchanged. There is no shell quoting: words are split
+// on white space.
+func SplitCommand(command string) (string, []string) {
+	f := strings.Fields(command)
+	if len(f) < 2 {
+		return command, nil
+	}
+	if _, err := exec.LookPath(command); err == nil {
+		return command, nil
+	}
+	return f[0], f[1:]
 }
 
 // baseEnv is a small, deterministic environment.

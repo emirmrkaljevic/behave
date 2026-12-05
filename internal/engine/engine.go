@@ -32,7 +32,8 @@ func Exec(s *spec.Spec, n *normalize.Normalizer, command string, c *spec.Case) (
 
 // Resolve checks that a command can be executed.
 func Resolve(command string) (string, error) {
-	p, err := exec.LookPath(command)
+	prog, _ := runner.SplitCommand(command)
+	p, err := exec.LookPath(prog)
 	if err != nil {
 		return "", fmt.Errorf("cannot find %q: %w", command, err)
 	}
@@ -133,9 +134,10 @@ func VersionLine(command string) string {
 	if err != nil {
 		return ""
 	}
+	_, pre := runner.SplitCommand(command)
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, path, "--version")
+	cmd := exec.CommandContext(ctx, path, append(pre, "--version")...)
 	out, err := cmd.Output()
 	if err != nil {
 		return ""

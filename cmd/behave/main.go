@@ -273,7 +273,7 @@ func cmdAdd(args []string) error {
 
 func cmdRun(args []string, needImpl bool) (int, error) {
 	fs := flag.NewFlagSet("diff", flag.ContinueOnError)
-	impl := fs.String("impl", "", "implementation to test (default: the recorded command)")
+	impl := fs.String("impl", "", "implementation to test, may include leading arguments like \"busybox sed\" (default: the recorded command)")
 	ignStderr := fs.Bool("ignore-stderr", false, "do not compare stderr (error message wording)")
 	ignExit := fs.Bool("ignore-exit", false, "do not compare exit codes")
 	verbose := fs.Bool("v", false, "show every failing case")

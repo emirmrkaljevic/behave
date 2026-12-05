@@ -43,6 +43,18 @@ func TestCmdBareName(t *testing.T) {
 	}
 }
 
+func TestCmdWithArguments(t *testing.T) {
+	n, _ := New([]string{"cmd"}, nil)
+	ctx := Context{Command: "busybox sed"}
+	if got := string(n.Apply([]byte("sed: unsupported command F"), ctx)); got != "$CMD: unsupported command F" {
+		t.Fatal(got)
+	}
+	ctx = Context{Command: "python3 ./bin/tool.py"}
+	if got := string(n.Apply([]byte("usage: ./bin/tool.py [-h]"), ctx)); got != "usage: $CMD [-h]" {
+		t.Fatal(got)
+	}
+}
+
 func TestANSIStripsOSC8BothTerminators(t *testing.T) {
 	n, err := New([]string{"ansi"}, nil)
 	if err != nil {
