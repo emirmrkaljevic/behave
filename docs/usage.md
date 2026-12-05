@@ -15,12 +15,14 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 | `behave record <spec>` | re-record expectations from the original |
 | `behave add <spec> -- ARGS` | add one hand-written case |
 | `behave run <spec>` | replay against the original (takes the same filters as `diff`) |
-| `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--case regexp`, `--json`, `--junit file`, `-v`) |
+| `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--case regexp`, `--json`, `--junit file`, `--markdown file`, `-v`) |
 | `behave coverage <spec>` | which documented flags (from `--help`/man) and listed flag values the cases exercise (`--min PCT`, `--all`, `--json`) |
 | `behave normalizers` | list built-in normalizers |
 | `behave mcp` | serve the same features over stdio (see [MCP](mcp.md)) |
 
 `run` and `diff` exit with 1 when any case fails, so they drop straight into CI. Pass `--junit report.xml` to write a JUnit XML report for CI dashboards.
+
+`--markdown file` appends the summary and the failing cases (each in a collapsed block with its command and diff) as Markdown. On GitHub Actions, `--markdown "$GITHUB_STEP_SUMMARY"` puts it on the run's summary page. `--max-failures` limits how many cases it lists, `-v` lists all of them.
 
 For tools that need a positional argument, pass samples with `--arg`:
 

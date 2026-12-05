@@ -16,6 +16,7 @@ import (
 	"github.com/emirmrkaljevic/behave/internal/diff"
 	"github.com/emirmrkaljevic/behave/internal/engine"
 	"github.com/emirmrkaljevic/behave/internal/junit"
+	"github.com/emirmrkaljevic/behave/internal/markdown"
 	behavemcp "github.com/emirmrkaljevic/behave/internal/mcp"
 	"github.com/emirmrkaljevic/behave/internal/normalize"
 	"github.com/emirmrkaljevic/behave/internal/probe"
@@ -279,6 +280,7 @@ func cmdRun(args []string, needImpl bool) (int, error) {
 	maxFail := fs.Int("max-failures", 10, "failing cases to show in detail")
 	asJSON := fs.Bool("json", false, "print a JSON report")
 	junitPath := fs.String("junit", "", "write a JUnit XML report to this file")
+	mdPath := fs.String("markdown", "", "append a Markdown report to this file (e.g. $GITHUB_STEP_SUMMARY)")
 	var tags, skipTags multi
 	fs.Var(&tags, "tag", "only run cases with this tag, repeatable")
 	fs.Var(&skipTags, "skip-tag", "skip cases with this tag, repeatable (e.g. meta for --help/--version)")
@@ -350,6 +352,24 @@ func cmdRun(args []string, needImpl bool) (int, error) {
 			return 2, closeErr
 		}
 	}
+	if *mdPath != "" {
+		f, err := os.OpenFile(*mdPath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+		if err != nil {
+			return 2, err
+		}
+		limit := *maxFail
+		if *verbose {
+			limit = 0
+		}
+		err = markdown.Write(f, rep, s.Meta.Command, limit)
+		closeErr := f.Close()
+		if err != nil {
+			return 2, err
+		}
+		if closeErr != nil {
+			return 2, closeErr
+		}
+	}
 	if rep.Fail+rep.Error > 0 {
 		return 1, nil
 	}
@@ -387,7 +407,7 @@ func printReport(s *spec.Spec, rep *engine.Report, verbose bool, maxFail int) {
 		}
 		shown++
 		fmt.Printf("%s %s  %s\n", color("31", "✗"), r.Case.Name, color("2", filepath.Base(r.Case.File)))
-		fmt.Printf("  %s %s\n", color("2", "$ "+filepath.Base(rep.Command)), quoteArgs(r.Case.Args))
+		fmt.Printf("  %s %s\n", color("2", "$ "+filepath.Base(rep.Command)), spec.QuoteArgs(r.Case.Args))
 		if r.Err != nil {
 			fmt.Printf("  error: %v\n", r.Err)
 		}
@@ -439,17 +459,6 @@ func printVersions(s *spec.Spec, rep *engine.Report) {
 		fmt.Println(color("33", "note: the original is now a different version than the one recorded;"+
 			" differences may come from that upgrade (re-record with 'behave record' to accept them)"))
 	}
-}
-
-func quoteArgs(args []string) string {
-	var out []string
-	for _, a := range args {
-		if a == "" || strings.ContainsAny(a, " \t\n'\"$\\|&;<>()*?[]{}!#~") {
-			a = "'" + strings.ReplaceAll(a, "'", `'\''`) + "'"
-		}
-		out = append(out, a)
-	}
-	return strings.Join(out, " ")
 }
 
 func printJSON(rep *engine.Report) {
