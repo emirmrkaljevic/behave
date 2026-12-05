@@ -1,0 +1,16 @@
+name: 'opt: -l sets the l wrap length'
+args:
+  - -n
+  - -l
+  - "8"
+  - l
+stdin: |
+  abcdefghijkl
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    abcdefg\
+    hijkl$
+  stderr: ""

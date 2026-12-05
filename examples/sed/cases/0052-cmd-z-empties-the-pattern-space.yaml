@@ -1,0 +1,16 @@
+name: 'cmd: z empties the pattern space'
+args:
+  - 2z
+stdin: |
+  a
+  b
+  c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+
+    c
+  stderr: ""

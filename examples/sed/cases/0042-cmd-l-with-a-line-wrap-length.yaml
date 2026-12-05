@@ -1,0 +1,15 @@
+name: 'cmd: l with a line-wrap length'
+args:
+  - -n
+  - l 10
+stdin: |
+  abcdefghijklmnopqrstuvwxyz
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    abcdefghi\
+    jklmnopqr\
+    stuvwxyz$
+  stderr: ""

@@ -1,0 +1,14 @@
+name: 's: ampersand inserts the match'
+args:
+  - s/[a-z]*/<&>/
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    <hello> world
+    <foo> bar
+  stderr: ""

@@ -1,0 +1,22 @@
+name: 'cmd: P and D sliding window'
+args:
+  - $!N;P;D
+stdin: |
+  a
+  a
+  b
+  b
+  b
+  c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    a
+    b
+    b
+    b
+    c
+  stderr: ""

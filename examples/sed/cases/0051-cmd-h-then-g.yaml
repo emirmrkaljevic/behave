@@ -1,0 +1,13 @@
+name: 'cmd: H then g'
+args:
+  - -n
+  - H;${g;p}
+stdin: |
+  a
+  b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "\na\nb\n"
+  stderr: ""

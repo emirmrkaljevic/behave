@@ -1,0 +1,12 @@
+name: 'err: y strings of different lengths'
+args:
+  - y/abc/xy/
+stdin: |
+  a
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: -e expression #1, char 9: strings for `y' command are different lengths

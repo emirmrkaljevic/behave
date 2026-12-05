@@ -1,0 +1,19 @@
+name: 'cmd: c changes a range to one line'
+args:
+  - 2,3c changed
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    one
+    changed
+    four
+    five
+  stderr: ""

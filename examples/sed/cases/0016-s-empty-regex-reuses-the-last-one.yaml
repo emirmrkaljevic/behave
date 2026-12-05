@@ -1,0 +1,14 @@
+name: 's: empty regex reuses the last one'
+args:
+  - /o/s//0/g
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hell0 w0rld
+    f00 bar
+  stderr: ""

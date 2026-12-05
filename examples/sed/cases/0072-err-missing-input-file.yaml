@@ -1,0 +1,11 @@
+name: 'err: missing input file'
+args:
+  - p
+  - missing.txt
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: can't read missing.txt: No such file or directory

@@ -1,0 +1,12 @@
+name: 's: numeric flag replaces the Nth match'
+args:
+  - s/o/0/2
+stdin: |
+  foo boo
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    fo0 boo
+  stderr: ""

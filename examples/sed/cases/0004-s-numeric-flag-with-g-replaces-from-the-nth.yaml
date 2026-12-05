@@ -1,0 +1,12 @@
+name: 's: numeric flag with g replaces from the Nth on'
+args:
+  - s/o/0/2g
+stdin: |
+  foooo
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    fo000
+  stderr: ""

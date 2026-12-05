@@ -1,0 +1,13 @@
+name: 's: interval in ERE'
+args:
+  - -E
+  - s/o{2}/00/
+stdin: |
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    f00 bar
+  stderr: ""

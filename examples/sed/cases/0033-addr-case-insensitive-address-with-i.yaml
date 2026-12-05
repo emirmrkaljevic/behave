@@ -1,0 +1,17 @@
+name: 'addr: case-insensitive address with I'
+args:
+  - -n
+  - /ONE/Ip
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    one
+  stderr: ""

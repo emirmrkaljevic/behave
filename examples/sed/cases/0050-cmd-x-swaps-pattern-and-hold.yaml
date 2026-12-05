@@ -1,0 +1,16 @@
+name: 'cmd: x swaps pattern and hold'
+args:
+  - x;1d;${p;x}
+stdin: |
+  a
+  b
+  c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    b
+    c
+  stderr: ""

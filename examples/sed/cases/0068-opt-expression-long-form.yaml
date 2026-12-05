@@ -1,0 +1,12 @@
+name: 'opt: --expression long form'
+args:
+  - --expression=s/a/b/
+stdin: |
+  a
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    b
+  stderr: ""

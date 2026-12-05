@@ -1,0 +1,13 @@
+name: 'err: unmatched brace'
+args:
+  - -n
+  - /a/{p
+stdin: |
+  a
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: -e expression #1, char 0: unmatched `{'

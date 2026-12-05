@@ -1,0 +1,13 @@
+name: 'cmd: y with escaped newline'
+args:
+  - N;y/\n/ /
+stdin: |
+  a
+  b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a b
+  stderr: ""

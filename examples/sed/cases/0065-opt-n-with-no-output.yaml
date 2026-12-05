@@ -1,0 +1,12 @@
+name: 'opt: -n with no output'
+args:
+  - -n
+  - s/a/b/
+stdin: |
+  a
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,14 @@
+name: 's: \U and \E case conversion'
+args:
+  - s/\(o\+\)/\U\1\E!/
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hellO! world
+    fOO! bar
+  stderr: ""

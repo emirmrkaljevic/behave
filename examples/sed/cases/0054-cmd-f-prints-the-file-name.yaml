@@ -1,0 +1,15 @@
+name: 'cmd: F prints the file name'
+args:
+  - -n
+  - 1F
+  - in.txt
+files:
+  in.txt: |
+    x
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    in.txt
+  stderr: ""

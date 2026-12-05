@@ -1,0 +1,19 @@
+name: 'addr: addr,~N up to a multiple of N'
+args:
+  - -n
+  - 2,~4p
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    two
+    three
+    four
+  stderr: ""

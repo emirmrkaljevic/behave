@@ -1,0 +1,15 @@
+name: 'cmd: i inserts text'
+args:
+  - 1i first
+stdin: |
+  a
+  b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    first
+    a
+    b
+  stderr: ""

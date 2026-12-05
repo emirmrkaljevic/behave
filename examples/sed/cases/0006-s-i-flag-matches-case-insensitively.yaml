@@ -1,0 +1,14 @@
+name: 's: I flag matches case-insensitively'
+args:
+  - s/HELLO/hi/I
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hi world
+    foo bar
+  stderr: ""

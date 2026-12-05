@@ -1,0 +1,19 @@
+name: 'cmd: d'
+args:
+  - 1d
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    two
+    three
+    four
+    five
+  stderr: ""

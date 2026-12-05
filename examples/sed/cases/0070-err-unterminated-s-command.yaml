@@ -1,0 +1,12 @@
+name: 'err: unterminated s command'
+args:
+  - s/a/b
+stdin: |
+  a
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: -e expression #1, char 5: unterminated `s' command

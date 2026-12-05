@@ -1,0 +1,12 @@
+name: 's: alternate delimiter'
+args:
+  - s|/usr|/opt|
+stdin: |
+  /usr/bin
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    /opt/bin
+  stderr: ""

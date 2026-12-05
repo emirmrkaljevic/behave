@@ -1,0 +1,19 @@
+name: 'addr: first~step'
+args:
+  - -n
+  - 1~2p
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    one
+    three
+    five
+  stderr: ""

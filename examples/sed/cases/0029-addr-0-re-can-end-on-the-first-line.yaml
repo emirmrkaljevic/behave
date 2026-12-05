@@ -1,0 +1,19 @@
+name: 'addr: 0,/re/ can end on the first line'
+args:
+  - 0,/one/d
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    two
+    three
+    four
+    five
+  stderr: ""

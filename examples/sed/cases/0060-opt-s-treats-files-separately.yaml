@@ -1,0 +1,22 @@
+name: 'opt: -s treats files separately'
+args:
+  - -s
+  - -n
+  - $p
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    a1
+    a2
+  b.txt: |
+    b1
+    b2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a2
+    b2
+  stderr: ""

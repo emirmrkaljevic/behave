@@ -1,0 +1,14 @@
+name: 's: back-references in BRE'
+args:
+  - s/\(h[a-z]*\) \(w[a-z]*\)/\2 \1/
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    world hello
+    foo bar
+  stderr: ""

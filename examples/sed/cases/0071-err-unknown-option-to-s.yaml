@@ -1,0 +1,12 @@
+name: 'err: unknown option to s'
+args:
+  - s/a/b/k
+stdin: |
+  a
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: -e expression #1, char 7: unknown option to `s'

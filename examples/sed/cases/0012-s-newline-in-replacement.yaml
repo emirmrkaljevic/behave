@@ -1,0 +1,16 @@
+name: 's: newline in replacement'
+args:
+  - s/ /\n/
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hello
+    world
+    foo
+    bar
+  stderr: ""

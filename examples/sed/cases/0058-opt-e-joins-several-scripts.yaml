@@ -1,0 +1,15 @@
+name: 'opt: -e joins several scripts'
+args:
+  - -e
+  - s/a/A/
+  - -e
+  - s/b/B/
+stdin: |
+  ab
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    AB
+  stderr: ""

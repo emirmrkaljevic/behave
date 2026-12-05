@@ -1,0 +1,13 @@
+name: 'opt: -E extended regex alternation'
+args:
+  - -E
+  - s/(cat|dog)s?/pet/g
+stdin: |
+  cats and dogs
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    pet and pet
+  stderr: ""

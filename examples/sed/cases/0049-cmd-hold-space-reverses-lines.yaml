@@ -1,0 +1,21 @@
+name: 'cmd: hold space reverses lines'
+args:
+  - -n
+  - 1!G;h;$p
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    five
+    four
+    three
+    two
+    one
+  stderr: ""

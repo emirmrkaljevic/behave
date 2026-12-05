@@ -1,0 +1,15 @@
+name: 's: back-references in ERE with -E'
+args:
+  - -E
+  - s/(h\w+) (w\w+)/\2 \1/
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    world hello
+    foo bar
+  stderr: ""

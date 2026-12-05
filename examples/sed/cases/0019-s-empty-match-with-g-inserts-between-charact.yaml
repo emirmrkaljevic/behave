@@ -1,0 +1,12 @@
+name: 's: empty match with g inserts between characters'
+args:
+  - s/x*/-/g
+stdin: |
+  abc
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    -a-b-c-
+  stderr: ""

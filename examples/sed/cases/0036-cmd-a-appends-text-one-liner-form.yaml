@@ -1,0 +1,17 @@
+name: 'cmd: a appends text (one-liner form)'
+args:
+  - 2a added
+stdin: |
+  a
+  b
+  c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    b
+    added
+    c
+  stderr: ""

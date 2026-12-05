@@ -1,0 +1,18 @@
+name: 'opt: -f reads the script from a file'
+args:
+  - -f
+  - script.sed
+stdin: |
+  ab
+files:
+  script.sed: |
+    s/a/A/
+    # comment
+    s/b/B/
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    AB
+  stderr: ""

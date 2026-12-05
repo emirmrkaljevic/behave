@@ -1,0 +1,18 @@
+name: 'cmd: r reads a file after the line'
+args:
+  - 1r ins.txt
+stdin: |
+  a
+  b
+files:
+  ins.txt: |
+    INSERTED
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    INSERTED
+    b
+  stderr: ""

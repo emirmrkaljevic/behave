@@ -1,0 +1,13 @@
+name: 'opt: -z uses NUL-separated lines'
+args:
+  - -z
+  - s/^/>/
+stdin:
+  base64: YQBiAA==
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout:
+    base64: PmEAPmIA
+  stderr: ""

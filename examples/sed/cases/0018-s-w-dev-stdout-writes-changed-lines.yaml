@@ -1,0 +1,15 @@
+name: 's: w /dev/stdout writes changed lines'
+args:
+  - s/foo/FOO/w /dev/stdout
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hello world
+    FOO bar
+    FOO bar
+  stderr: ""

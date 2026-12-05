@@ -1,0 +1,16 @@
+name: 'opt: -i edits a file in place'
+args:
+  - -i
+  - s/a/A/w /dev/stdout
+  - f.txt
+files:
+  f.txt: |
+    abc
+    xyz
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Abc
+  stderr: ""

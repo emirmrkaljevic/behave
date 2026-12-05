@@ -1,0 +1,14 @@
+name: 's: escaped ampersand is literal'
+args:
+  - s/foo/\&/
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hello world
+    & bar
+  stderr: ""

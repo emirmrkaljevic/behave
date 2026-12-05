@@ -1,0 +1,17 @@
+name: 'addr: range whose end is before the start matches one line'
+args:
+  - -n
+  - 4,2p
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    four
+  stderr: ""

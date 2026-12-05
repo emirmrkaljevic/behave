@@ -1,0 +1,16 @@
+name: 'addr: negation with !'
+args:
+  - -n
+  - 2!p
+stdin: |
+  a
+  b
+  c
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    c
+  stderr: ""

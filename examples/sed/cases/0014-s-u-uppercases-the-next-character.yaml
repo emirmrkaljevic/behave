@@ -1,0 +1,14 @@
+name: 's: \u uppercases the next character'
+args:
+  - s/\w\+/\u&/g
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Hello World
+    Foo Bar
+  stderr: ""

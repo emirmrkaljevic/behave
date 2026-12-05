@@ -1091,3 +1091,49 @@ prints `9223372036854775808` instead of `10000000000000000000`.
 ```sh
 behave diff examples/awk --impl goawk
 ```
+
+
+## `sed/`: 78 recorded cases for GNU `sed`
+
+The `s` command (`g`, a numeric flag, `Ng`, `p`, `I`, `M`, `w /dev/stdout`, `&`,
+back-references in BRE and ERE, a newline in the replacement, `\U`, `\u`, `\L`, an empty
+regex that reuses the last one), addresses (line numbers, `$`, regex ranges, `first~step`,
+`addr,+N`, `addr,~N`, `0,/re/`, `!`, braces), the editing commands (`a`, `i`, `c`, `y`,
+`=`, `l`, `q` and `Q` with exit codes, `n`/`N`/`P`/`D`, hold space, `z`, `r`, `F`, labels
+with `t` and `T`), the options `-e`, `-f`, `-s`, `-z`, `-i`, `-E`, `-l` and error
+messages. Recorded with GNU sed 4.9.
+
+```sh
+behave run examples/sed
+# sed vs sed: 78/78 passed, 0 failed, 0 skipped
+```
+
+Against [uutils/sed](https://github.com/uutils/sed) 0.3.0 (main at ccbcb5b): 63/78, or
+70/78 with `--ignore-stderr`. Error messages use another format, and a missing input
+file exits 1 instead of 2. The output differences:
+
+- `\U`, `\u` and `\L` in the replacement are copied as letters: `s/\w\+/\u&/g` turns
+  `hello world` into `uhello uworld`.
+- `2,3c changed` deletes the range but never prints `changed`; a one-address `2c` works.
+- `-z 's/^/>/'` on `a\0b\0` gives `>a\0b\0`, so the input is read as one record.
+- `sed` with no script prints the full help instead of a usage error.
+
+```
+✗ cmd: c changes a range to one line  0038-cmd-c-changes-a-range-to-one-line.yaml
+  $ sed '2,3c changed'
+  stdout:
+      one
+    - changed
+      four
+```
+
+BusyBox 1.37.0 `sed` passes 49/78. It rejects `first~step`, `addr,~N`, the `I` address
+flag, the `M` flag, `Q`, `z`, `F`, `l 10`, `-s`, `-z` and `-l`, copies `\U` and `\u`
+as letters, exits 1 for `2q5`, and `s/o/0/2g` replaces from the
+first match (POSIX leaves a number combined with `g` unspecified). `--impl` takes one
+program, so point it at a `sed` symlink to busybox:
+
+```sh
+ln -s "$(command -v busybox)" /tmp/sed
+behave diff examples/sed --impl /tmp/sed
+```

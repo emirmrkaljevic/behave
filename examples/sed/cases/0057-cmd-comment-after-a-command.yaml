@@ -1,0 +1,13 @@
+name: 'cmd: comment after a command'
+args:
+  - 'p # print twice'
+stdin: |
+  a
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a
+    a
+  stderr: ""

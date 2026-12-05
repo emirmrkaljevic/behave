@@ -1,0 +1,17 @@
+name: 'err: missing file between good files'
+args:
+  - -n
+  - p
+  - a.txt
+  - missing.txt
+files:
+  a.txt: |
+    a
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: |
+    a
+  stderr: |
+    $CMD: can't read missing.txt: No such file or directory

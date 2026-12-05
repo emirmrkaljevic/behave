@@ -1,0 +1,12 @@
+name: 'cmd: b and labels loop'
+args:
+  - :a;s/^.\{1,4\}$/ &/;ta
+stdin: |
+  ab
+  abcd
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "   ab\n abcd\n"
+  stderr: ""

@@ -1,0 +1,14 @@
+name: 'opt: last line without trailing newline'
+args:
+  - s/b/B/
+stdin: |-
+  a
+  b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |-
+    a
+    B
+  stderr: ""

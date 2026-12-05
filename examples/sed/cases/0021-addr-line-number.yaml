@@ -1,0 +1,17 @@
+name: 'addr: line number'
+args:
+  - -n
+  - 3p
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    three
+  stderr: ""

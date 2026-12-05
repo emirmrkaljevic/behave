@@ -1,0 +1,19 @@
+name: 'addr: regex to regex range'
+args:
+  - -n
+  - /two/,/four/p
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    two
+    three
+    four
+  stderr: ""

@@ -1,0 +1,12 @@
+name: 'cmd: l shows non-printing characters'
+args:
+  - -n
+  - l
+stdin: "tab\there\x01\n"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    tab\there\001$
+  stderr: ""

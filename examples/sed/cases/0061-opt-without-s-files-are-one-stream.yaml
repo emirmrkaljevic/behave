@@ -1,0 +1,20 @@
+name: 'opt: without -s files are one stream'
+args:
+  - -n
+  - $p
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    a1
+    a2
+  b.txt: |
+    b1
+    b2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    b2
+  stderr: ""

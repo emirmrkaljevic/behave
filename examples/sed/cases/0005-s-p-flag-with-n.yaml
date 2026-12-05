@@ -1,0 +1,14 @@
+name: 's: p flag with -n'
+args:
+  - -n
+  - s/bar/BAR/p
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    foo BAR
+  stderr: ""

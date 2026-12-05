@@ -1,0 +1,14 @@
+name: 's: M flag makes ^ match after embedded newlines'
+args:
+  - N;s/^/> /Mg
+stdin: |
+  hello world
+  foo bar
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    > hello world
+    > foo bar
+  stderr: ""

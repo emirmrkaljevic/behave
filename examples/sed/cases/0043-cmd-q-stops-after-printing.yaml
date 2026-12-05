@@ -1,0 +1,17 @@
+name: 'cmd: q stops after printing'
+args:
+  - 2q
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    one
+    two
+  stderr: ""

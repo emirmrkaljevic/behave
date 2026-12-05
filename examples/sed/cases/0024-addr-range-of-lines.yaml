@@ -1,0 +1,17 @@
+name: 'addr: range of lines'
+args:
+  - 2,4d
+stdin: |
+  one
+  two
+  three
+  four
+  five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    one
+    five
+  stderr: ""

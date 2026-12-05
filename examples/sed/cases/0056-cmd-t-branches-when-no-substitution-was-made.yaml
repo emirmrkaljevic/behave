@@ -1,0 +1,14 @@
+name: 'cmd: T branches when no substitution was made'
+args:
+  - s/x/X/;T;s/$/ !/
+stdin: |
+  x
+  y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    X !
+    y
+  stderr: ""
