@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"sync"
@@ -141,6 +142,12 @@ func VersionLine(command string) string {
 	}
 	for _, l := range strings.Split(string(out), "\n") {
 		if l = strings.TrimSpace(l); l != "" {
+			// Some tools (GNU sed, for one) print argv[0] here, which is the
+			// resolved path; keep only the program name so the spec does not
+			// carry a path from the recording machine.
+			if rest, ok := strings.CutPrefix(l, path); ok {
+				l = filepath.Base(path) + rest
+			}
 			if len(l) > 120 {
 				l = l[:120]
 			}

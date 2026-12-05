@@ -74,6 +74,10 @@ func TestRecordStoresVersionLine(t *testing.T) {
 	if got := VersionLine(v1); got != "tool (demo) 1.2" {
 		t.Fatalf("VersionLine = %q", got)
 	}
+	argv0 := script(t, dir, "argv0", `if [ "$1" = "--version" ]; then echo "$0 (demo) 2.0"; exit 0; fi; cat`+"\n")
+	if got := VersionLine(argv0); got != "argv0 (demo) 2.0" {
+		t.Fatalf("argv[0] path should be cut to the name, got %q", got)
+	}
 	if got := VersionLine(none); got != "" {
 		t.Fatalf("no --version should give empty, got %q", got)
 	}
