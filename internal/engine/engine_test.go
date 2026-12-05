@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -97,5 +98,25 @@ func TestRecordStoresVersionLine(t *testing.T) {
 	rep, err := Replay(s, v2, diff.Options{})
 	if err != nil || rep.RecordedFrom != "tool (demo) 1.2" || rep.Version != "tool (rewrite) 0.1" || rep.Pass != 1 {
 		t.Fatalf("%+v %v", rep, err)
+	}
+}
+
+// A command that changes its output only on the 4th run looks stable with
+// the default 3 runs and is caught with more.
+func TestRecordRunsCatchesRareFlakes(t *testing.T) {
+	dir := t.TempDir()
+	counter := filepath.Join(dir, "n")
+	cmd := script(t, dir, "rare", "n=$(cat "+counter+" 2>/dev/null || echo 0); n=$((n+1)); echo $n >"+counter+"; if [ $n -eq 4 ]; then echo other; else echo same; fi\n")
+	defer func(n int) { RecordRuns = n }(RecordRuns)
+	for _, tc := range []struct{ runs, flaky int }{{3, 0}, {5, 1}, {1, 0}} {
+		os.Remove(counter)
+		RecordRuns = tc.runs
+		s := &spec.Spec{Dir: filepath.Join(dir, fmt.Sprint("spec", tc.runs)), Meta: spec.Meta{Command: cmd, Normalize: normalize.Default}}
+		s.SaveMeta()
+		s.SaveCase(&spec.Case{Name: "rare", Args: []string{}})
+		st, err := Record(s, false)
+		if err != nil || st.Flaky != tc.flaky {
+			t.Fatalf("runs %d: %+v %v", tc.runs, st, err)
+		}
 	}
 }

@@ -11,8 +11,8 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 
 | command | what it does |
 |---|---|
-| `behave probe <cmd>` | discover flags, generate and record cases (`--arg`, `--inputs text\|json\|both`, `--max`, `--skip-flag`, `--sample-files`, `--dry-run`) |
-| `behave record <spec>` | re-record expectations from the original |
+| `behave probe <cmd>` | discover flags, generate and record cases (`--arg`, `--inputs text\|json\|both`, `--max`, `--skip-flag`, `--sample-files`, `--runs`, `--dry-run`) |
+| `behave record <spec>` | re-record expectations from the original (`--missing`, `--runs`) |
 | `behave add <spec> -- ARGS` | add one hand-written case |
 | `behave run <spec>` | replay against the original (takes the same filters as `diff`) |
 | `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--case regexp`, `--json`, `--junit file`, `--markdown file`, `-v`) |
@@ -104,7 +104,7 @@ Cases can also set `env`, `files` (created in a fresh temp dir), and `timeout_ms
 
 - every case runs in a new temp directory with a fixed environment (`LC_ALL=C.UTF-8`, `TZ=UTC`, `NO_COLOR=1`, `HOME`=temp dir)
 - input files get fixed modification times, and tools that read the current directory (`ls`, `du`, `rg`; help text mentions "current directory" or recursion) get a small sample tree (`--sample-files auto|on|off`) whose names, sizes and extensions sort differently, so `ls --sort=size`, `ls -t`, `du --time` and `du -S` produce output worth comparing
-- each case is recorded 3 times; anything that changes between runs is marked `flaky` and skipped (for example `sort --random-sort`)
+- each case is recorded 3 times; anything that changes between runs is marked `flaky` and skipped (for example `sort --random-sort`). Output that only changes now and then, like `shuf` on two lines, can pass 3 runs by luck; `--runs 10` on `probe` or `record` makes that unlikely, and `--runs 1` turns the check off
 - normalizers remove noise before comparing: `ansi`, `workdir`, `cmd` (`jq:` vs `gojq:`), `timestamp`, `hexaddr`, `duration`, `pid`, `quotes` (curly ‘x’ vs plain 'x'), `sortlines` (for tools that print the same lines in another order, like `find` and `bfs`), plus your own regex rules in `behave.yaml`
 - timeouts kill the whole process group
 
