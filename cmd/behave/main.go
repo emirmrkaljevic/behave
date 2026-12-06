@@ -246,12 +246,16 @@ func cmdAdd(args []string) error {
 	stdin := fs.String("stdin", "", "stdin content")
 	var files multi
 	fs.Var(&files, "file", "input file NAME=CONTENT, repeatable")
+	runs := fs.Int("runs", engine.DefaultRuns, "run the case this many times; any difference marks it flaky")
 	rest, err := parse(fs, args)
 	if err != nil {
 		return err
 	}
 	if len(rest) < 1 || rest[0] == "--" {
-		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] -- ARGS...")
+		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--runs N] -- ARGS...")
+	}
+	if err := checkRuns(*runs); err != nil {
+		return err
 	}
 	s, err := spec.Load(rest[0])
 	if err != nil {
@@ -281,10 +285,14 @@ func cmdAdd(args []string) error {
 	if err := s.SaveCase(c); err != nil {
 		return err
 	}
-	if _, err := engine.Record(s, engine.RecordOptions{OnlyMissing: true}); err != nil {
+	if _, err := engine.Record(s, engine.RecordOptions{OnlyMissing: true, Runs: *runs}); err != nil {
 		return err
 	}
-	fmt.Printf("added %s (exit %d)\n", c.File, c.Expect.Exit)
+	flaky := ""
+	if c.Flaky {
+		flaky = ", flaky"
+	}
+	fmt.Printf("added %s (exit %d%s)\n", c.File, c.Expect.Exit, flaky)
 	return nil
 }
 
