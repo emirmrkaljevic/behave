@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 
 	"github.com/emirmrkaljevic/behave/internal/diff"
@@ -38,7 +39,7 @@ func TestRecordAndDiff(t *testing.T) {
 	} {
 		s.SaveCase(c)
 	}
-	if st, err := Record(s, false); err != nil || st.Recorded != 2 || st.Flaky != 0 {
+	if st, err := Record(s, RecordOptions{}); err != nil || st.Recorded != 2 || st.Flaky != 0 {
 		t.Fatalf("%+v %v", st, err)
 	}
 	s, _ = spec.Load(s.Dir)
@@ -58,7 +59,7 @@ func TestRecordAndDiff(t *testing.T) {
 	s2 := &spec.Spec{Dir: filepath.Join(dir, "spec2"), Meta: spec.Meta{Command: orig, Normalize: normalize.Default}}
 	s2.SaveMeta()
 	s2.SaveCase(&spec.Case{Name: "time", Args: []string{}})
-	if st, _ := Record(s2, false); st.Flaky != 1 {
+	if st, _ := Record(s2, RecordOptions{}); st.Flaky != 1 {
 		t.Fatalf("flaky not detected: %+v", st)
 	}
 	if rep, _ := Replay(s2, "", diff.Options{}); rep.Skip != 1 {
@@ -88,7 +89,7 @@ func TestRecordStoresVersionLine(t *testing.T) {
 		t.Fatal(err)
 	}
 	s.SaveCase(&spec.Case{Name: "echo", Args: []string{}, Stdin: spec.NewBlob([]byte("x\n"))})
-	if _, err := Record(s, false); err != nil {
+	if _, err := Record(s, RecordOptions{}); err != nil {
 		t.Fatal(err)
 	}
 	s, _ = spec.Load(s.Dir)
@@ -107,16 +108,54 @@ func TestRecordRunsCatchesRareFlakes(t *testing.T) {
 	dir := t.TempDir()
 	counter := filepath.Join(dir, "n")
 	cmd := script(t, dir, "rare", "n=$(cat "+counter+" 2>/dev/null || echo 0); n=$((n+1)); echo $n >"+counter+"; if [ $n -eq 4 ]; then echo other; else echo same; fi\n")
-	defer func(n int) { RecordRuns = n }(RecordRuns)
-	for _, tc := range []struct{ runs, flaky int }{{3, 0}, {5, 1}, {1, 0}} {
+	for _, tc := range []struct{ runs, flaky int }{{0, 0}, {3, 0}, {5, 1}, {1, 0}} {
 		os.Remove(counter)
-		RecordRuns = tc.runs
 		s := &spec.Spec{Dir: filepath.Join(dir, fmt.Sprint("spec", tc.runs)), Meta: spec.Meta{Command: cmd, Normalize: normalize.Default}}
 		s.SaveMeta()
 		s.SaveCase(&spec.Case{Name: "rare", Args: []string{}})
-		st, err := Record(s, false)
+		st, err := Record(s, RecordOptions{Runs: tc.runs})
 		if err != nil || st.Flaky != tc.flaky {
 			t.Fatalf("runs %d: %+v %v", tc.runs, st, err)
 		}
 	}
+}
+
+func TestRecordRejectsBadRuns(t *testing.T) {
+	dir := t.TempDir()
+	s := &spec.Spec{Dir: filepath.Join(dir, "spec"), Meta: spec.Meta{Command: "cat", Normalize: normalize.Default}}
+	s.SaveMeta()
+	s.SaveCase(&spec.Case{Name: "c", Args: []string{}})
+	for _, n := range []int{-1, MaxRuns + 1} {
+		if _, err := Record(s, RecordOptions{Runs: n}); err == nil {
+			t.Fatalf("runs %d accepted", n)
+		}
+	}
+	if _, _, err := Create(filepath.Join(dir, "new"), "cat", 1000, "test", nil, -2); err == nil {
+		t.Fatal("Create accepted runs -2")
+	}
+}
+
+// Two records with different run counts in parallel each keep their own
+// count, which a shared setting could not guarantee.
+func TestRecordRunsPerCall(t *testing.T) {
+	dir := t.TempDir()
+	var wg sync.WaitGroup
+	for _, tc := range []struct{ runs, flaky int }{{1, 0}, {6, 1}, {2, 0}, {8, 1}} {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			sub := filepath.Join(dir, fmt.Sprint("r", tc.runs))
+			os.MkdirAll(sub, 0o755)
+			counter := filepath.Join(sub, "n")
+			cmd := script(t, sub, "rare", "n=$(cat "+counter+" 2>/dev/null || echo 0); n=$((n+1)); echo $n >"+counter+"; if [ $n -eq 4 ]; then echo other; else echo same; fi\n")
+			s := &spec.Spec{Dir: filepath.Join(sub, "spec"), Meta: spec.Meta{Command: cmd, Normalize: normalize.Default}}
+			s.SaveMeta()
+			s.SaveCase(&spec.Case{Name: "rare", Args: []string{}})
+			st, err := Record(s, RecordOptions{Runs: tc.runs})
+			if err != nil || st.Flaky != tc.flaky {
+				t.Errorf("runs %d: %+v %v", tc.runs, st, err)
+			}
+		}()
+	}
+	wg.Wait()
 }

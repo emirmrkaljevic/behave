@@ -86,6 +86,7 @@ type ProbeIn struct {
 	SkipFlags []string `json:"skip_flags,omitempty" jsonschema:"flags never to use"`
 	Max       int      `json:"max,omitempty" jsonschema:"maximum number of cases (default 500)"`
 	Sample    string   `json:"sample_files,omitempty" jsonschema:"create a small sample directory tree in each work dir: auto (default; on when help mentions the current directory or recursion), on, off"`
+	Runs      *int     `json:"runs,omitempty" jsonschema:"run each case this many times while recording, 1 to 50 (default 3); any difference marks the case flaky, 1 turns the check off"`
 }
 
 type ProbeOut struct {
@@ -101,6 +102,10 @@ func probeTool(version string) mcp.ToolHandlerFor[ProbeIn, ProbeOut] {
 		if in.Command == "" || in.Dir == "" {
 			return nil, ProbeOut{}, errors.New("command and dir are required")
 		}
+		runs, err := runsArg(in.Runs)
+		if err != nil {
+			return nil, ProbeOut{}, err
+		}
 		if _, err := engine.Resolve(in.Command); err != nil {
 			return nil, ProbeOut{}, err
 		}
@@ -115,7 +120,7 @@ func probeTool(version string) mcp.ToolHandlerFor[ProbeIn, ProbeOut] {
 			opts.SampleFiles = probe.SampleDir
 		}
 		cases := probe.Generate(flags, opts)
-		sp, st, err := engine.Create(in.Dir, in.Command, 5000, "behave "+version, cases)
+		sp, st, err := engine.Create(in.Dir, in.Command, 5000, "behave "+version, cases, runs)
 		if err != nil {
 			return nil, ProbeOut{}, err
 		}
@@ -133,6 +138,7 @@ type AddIn struct {
 	Args  []string          `json:"args" jsonschema:"arguments"`
 	Stdin string            `json:"stdin,omitempty" jsonschema:"standard input"`
 	Files map[string]string `json:"files,omitempty" jsonschema:"input files, name to content"`
+	Runs  *int              `json:"runs,omitempty" jsonschema:"run the case this many times while recording, 1 to 50 (default 3); any difference marks it flaky, 1 turns the check off"`
 }
 
 type CaseOut struct {
@@ -146,6 +152,10 @@ type CaseOut struct {
 }
 
 func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallToolResult, CaseOut, error) {
+	runs, err := runsArg(in.Runs)
+	if err != nil {
+		return nil, CaseOut{}, err
+	}
 	s, err := spec.Load(in.Dir)
 	if err != nil {
 		return nil, CaseOut{}, err
@@ -160,7 +170,7 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 	if err := s.SaveCase(c); err != nil {
 		return nil, CaseOut{}, err
 	}
-	if _, err := engine.Record(s, true); err != nil {
+	if _, err := engine.Record(s, engine.RecordOptions{OnlyMissing: true, Runs: runs}); err != nil {
 		return nil, CaseOut{}, err
 	}
 	return nil, CaseOut{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Exit: c.Expect.Exit, Flaky: c.Flaky,
@@ -275,6 +285,14 @@ func diffTool(_ context.Context, _ *mcp.CallToolRequest, in DiffIn) (*mcp.CallTo
 	}
 	out.Summary = fmt.Sprintf("%d/%d passed, %d failed, %d skipped in %s", rep.Pass, len(rep.Results), rep.Fail, rep.Skip, rep.Elapsed.Round(time.Millisecond))
 	return nil, out, nil
+}
+
+// runsArg validates the optional runs argument; nil means the default.
+func runsArg(p *int) (int, error) {
+	if p == nil {
+		return engine.DefaultRuns, nil
+	}
+	return *p, engine.CheckRuns(*p)
 }
 
 func has(xs []string, x string) bool {

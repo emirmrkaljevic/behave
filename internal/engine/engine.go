@@ -60,17 +60,46 @@ func each(cases []*spec.Case, f func(int, *spec.Case)) {
 	wg.Wait()
 }
 
-// RecordRuns is how many times each case runs while recording; any
-// difference between runs marks the case flaky (excluded from diffs).
-var RecordRuns = 3
+// DefaultRuns is how many times each case runs while recording unless
+// RecordOptions.Runs says otherwise; any difference between runs marks the
+// case flaky (excluded from diffs). MaxRuns caps the count.
+const (
+	DefaultRuns = 3
+	MaxRuns     = 50
+)
+
+// CheckRuns reports whether n is a usable run count.
+func CheckRuns(n int) error {
+	if n < 1 || n > MaxRuns {
+		return fmt.Errorf("runs must be between 1 and %d, got %d", MaxRuns, n)
+	}
+	return nil
+}
+
+// RecordOptions control a record pass.
+type RecordOptions struct {
+	// OnlyMissing records only cases that have no expectation yet.
+	OnlyMissing bool
+	// Runs is how many times each case runs; 0 means DefaultRuns and 1
+	// turns flaky detection off.
+	Runs int
+}
 
 // RecordStats summarizes a record pass.
 type RecordStats struct{ Recorded, Flaky, TimedOut int }
 
-// Record runs every case RecordRuns times against the spec's command and stores the
-// normalized result; cases whose two runs differ are marked flaky.
-func Record(s *spec.Spec, onlyMissing bool) (RecordStats, error) {
+// Record runs every case o.Runs times against the spec's command and stores the
+// normalized result; cases whose runs differ are marked flaky.
+func Record(s *spec.Spec, o RecordOptions) (RecordStats, error) {
 	var st RecordStats
+	runs := o.Runs
+	if runs == 0 {
+		runs = DefaultRuns
+	}
+	if err := CheckRuns(runs); err != nil {
+		return st, err
+	}
+	onlyMissing := o.OnlyMissing
 	n, err := normalize.New(s.Meta.Normalize, s.Meta.Replace)
 	if err != nil {
 		return st, err
@@ -86,7 +115,7 @@ func Record(s *spec.Spec, onlyMissing bool) (RecordStats, error) {
 		}
 		r1, _, err := Exec(s, n, s.Meta.Command, c)
 		flaky := false
-		for k := 1; k < RecordRuns && err == nil && !flaky; k++ {
+		for k := 1; k < runs && err == nil && !flaky; k++ {
 			var r2 *spec.Result
 			if r2, _, err = Exec(s, n, s.Meta.Command, c); err == nil {
 				flaky = diff.Compare(r1, r2, diff.Options{}) != nil

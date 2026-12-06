@@ -20,8 +20,8 @@ The MCP Registry name is `io.github.emirmrkaljevic/behave`. The repo ships a mul
 | tool | what it does |
 |---|---|
 | `behave_exec` | run a command once in a temp dir, return exit/stdout/stderr (exploration) |
-| `behave_probe` | generate and record a spec from `--help` |
-| `behave_add_case` | add a case and record the original's behavior |
+| `behave_probe` | generate and record a spec from `--help` (`runs` sets how many times each case is recorded, 1 to 50, default 3) |
+| `behave_add_case` | add a case and record the original's behavior (takes the same `runs`) |
 | `behave_list_cases` | list cases, optionally by tag (`flag:--sort`, `manual`) |
 | `behave_diff` | replay against an implementation, return failing cases with diffs (`skip_tags` and a `case` regexp narrow the run) |
 

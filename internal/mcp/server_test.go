@@ -3,7 +3,10 @@ package mcp
 import (
 	"context"
 	"encoding/json"
+	"fmt"
+	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -78,5 +81,89 @@ func TestServer(t *testing.T) {
 	call(t, cs, "behave_diff", map[string]any{"dir": dir, "impl": "cat"}, &d)
 	if d.Fail == 0 || len(d.Failures) == 0 || d.Failures[0].Diff == "" {
 		t.Fatalf("diff cat: %+v", d)
+	}
+}
+
+func TestRunsArg(t *testing.T) {
+	ctx := context.Background()
+	st, ct := mcp.NewInMemoryTransports()
+	if _, err := NewServer("test").Connect(ctx, st, nil); err != nil {
+		t.Fatal(err)
+	}
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "t", Version: "0"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cs.Close()
+
+	tools, err := cs.ListTools(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tl := range tools.Tools {
+		if tl.Name != "behave_probe" && tl.Name != "behave_add_case" {
+			continue
+		}
+		b, _ := json.Marshal(tl.InputSchema)
+		var sch struct {
+			Properties map[string]struct {
+				Type  any `json:"type"`
+				Types any `json:"types"`
+			} `json:"properties"`
+			Required []string `json:"required"`
+		}
+		json.Unmarshal(b, &sch)
+		p, ok := sch.Properties["runs"]
+		if !ok || !strings.Contains(fmt.Sprint(p.Type, p.Types), "integer") {
+			t.Fatalf("%s: runs not an integer argument: %s", tl.Name, b)
+		}
+		for _, r := range sch.Required {
+			if r == "runs" {
+				t.Fatalf("%s: runs should be optional", tl.Name)
+			}
+		}
+	}
+
+	// A command whose output changes only on its 5th call. Probe reads
+	// --help once before recording, so the default 3 runs (calls 2-4) miss
+	// it and runs 5 (calls 2-6) catches it.
+	tmp := t.TempDir()
+	counter := filepath.Join(tmp, "n")
+	cmd := filepath.Join(tmp, "rare")
+	os.WriteFile(cmd, []byte("#!/bin/sh\ncase \"$1\" in -h|--version) exit 1;; esac\nn=$(cat "+counter+" 2>/dev/null || echo 0); n=$((n+1)); echo $n >"+counter+"; if [ $n -eq 5 ]; then echo other; else echo same; fi\n"), 0o755)
+	for i, tc := range []struct {
+		runs  any
+		flaky int
+	}{{nil, 0}, {5, 1}, {1, 0}} {
+		os.Remove(counter)
+		args := map[string]any{"command": cmd, "dir": filepath.Join(tmp, fmt.Sprint("spec", i)), "max": 1, "inputs": "text"}
+		if tc.runs != nil {
+			args["runs"] = tc.runs
+		}
+		var pr ProbeOut
+		call(t, cs, "behave_probe", args, &pr)
+		if pr.Cases != 1 || pr.Flaky != tc.flaky {
+			t.Fatalf("probe runs %v: %+v", tc.runs, pr)
+		}
+	}
+
+	os.Remove(counter)
+	var add CaseOut
+	call(t, cs, "behave_add_case", map[string]any{"dir": filepath.Join(tmp, "spec0"), "args": []string{"x"}, "runs": 5}, &add)
+	if !add.Flaky {
+		t.Fatalf("add with runs 5 should be flaky: %+v", add)
+	}
+
+	for _, bad := range []any{0, -1, 51} {
+		for _, name := range []string{"behave_probe", "behave_add_case"} {
+			args := map[string]any{"command": cmd, "dir": filepath.Join(tmp, "bad"), "args": []string{}, "runs": bad}
+			res, err := cs.CallTool(ctx, &mcp.CallToolParams{Name: name, Arguments: args})
+			if err == nil && !res.IsError {
+				t.Fatalf("%s accepted runs %v", name, bad)
+			}
+		}
+	}
+	if _, err := os.Stat(filepath.Join(tmp, "bad")); err == nil {
+		t.Fatal("a rejected probe still wrote a spec")
 	}
 }

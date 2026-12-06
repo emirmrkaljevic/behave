@@ -144,7 +144,7 @@ func cmdProbe(args []string) error {
 	noFile := fs.Bool("no-file-input", false, "do not pass samples as file arguments")
 	sample := fs.String("sample-files", "auto", "create a small sample directory tree in each case's work dir: auto, on, off")
 	dry := fs.Bool("dry-run", false, "print discovered flags and case count, write nothing")
-	runs := fs.Int("runs", engine.RecordRuns, "run each case this many times while recording; any difference marks it flaky")
+	runs := fs.Int("runs", engine.DefaultRuns, "run each case this many times while recording; any difference marks it flaky")
 	pos, err := parse(fs, args)
 	if err != nil {
 		return err
@@ -152,7 +152,7 @@ func cmdProbe(args []string) error {
 	if len(pos) != 1 {
 		return errors.New("usage: behave probe <cmd> [flags]")
 	}
-	if err := setRuns(*runs); err != nil {
+	if err := checkRuns(*runs); err != nil {
 		return err
 	}
 	command := pos[0]
@@ -197,7 +197,7 @@ func cmdProbe(args []string) error {
 	if dir == "" {
 		dir = "behave-" + spec.Slug(filepath.Base(command))
 	}
-	sp, st, err := engine.Create(dir, command, *timeout, "behave "+version, cases)
+	sp, st, err := engine.Create(dir, command, *timeout, "behave "+version, cases, *runs)
 	if err != nil {
 		return err
 	}
@@ -208,12 +208,12 @@ func cmdProbe(args []string) error {
 func cmdRecord(args []string) error {
 	fs := flag.NewFlagSet("record", flag.ContinueOnError)
 	missing := fs.Bool("missing", false, "only record cases without expectations")
-	runs := fs.Int("runs", engine.RecordRuns, "run each case this many times; any difference marks it flaky")
+	runs := fs.Int("runs", engine.DefaultRuns, "run each case this many times; any difference marks it flaky")
 	pos, err := parse(fs, args)
 	if err != nil {
 		return err
 	}
-	if err := setRuns(*runs); err != nil {
+	if err := checkRuns(*runs); err != nil {
 		return err
 	}
 	if len(pos) != 1 {
@@ -223,7 +223,7 @@ func cmdRecord(args []string) error {
 	if err != nil {
 		return err
 	}
-	st, err := engine.Record(s, *missing)
+	st, err := engine.Record(s, engine.RecordOptions{OnlyMissing: *missing, Runs: *runs})
 	if err != nil {
 		return err
 	}
@@ -231,13 +231,12 @@ func cmdRecord(args []string) error {
 	return nil
 }
 
-// setRuns sets how many times record runs each case. One run turns flaky
-// detection off; more runs catch output that only changes now and then.
-func setRuns(n int) error {
-	if n < 1 {
-		return fmt.Errorf("--runs must be at least 1, got %d", n)
+// checkRuns validates --runs. One run turns flaky detection off; more runs
+// catch output that only changes now and then.
+func checkRuns(n int) error {
+	if err := engine.CheckRuns(n); err != nil {
+		return fmt.Errorf("--%w", err)
 	}
-	engine.RecordRuns = n
 	return nil
 }
 
@@ -282,7 +281,7 @@ func cmdAdd(args []string) error {
 	if err := s.SaveCase(c); err != nil {
 		return err
 	}
-	if _, err := engine.Record(s, true); err != nil {
+	if _, err := engine.Record(s, engine.RecordOptions{OnlyMissing: true}); err != nil {
 		return err
 	}
 	fmt.Printf("added %s (exit %d)\n", c.File, c.Expect.Exit)
