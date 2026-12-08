@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"text/tabwriter"
 
 	"github.com/emirmrkaljevic/behave/internal/diff"
 	"github.com/emirmrkaljevic/behave/internal/engine"
@@ -33,6 +34,7 @@ Usage:
   behave record <spec-dir>              (re)record expectations from the original
   behave run <spec-dir>                 replay against the original (regression check)
   behave diff <spec-dir> --impl <bin>   replay against another implementation
+  behave list <spec-dir>                list the cases in a spec (file, exit, name)
   behave coverage <spec-dir>            which documented flags the cases exercise
   behave mcp                            serve the MCP tools over stdio
   behave normalizers                    list built-in output normalizers
@@ -65,6 +67,8 @@ func main() {
 		code, err = cmdRun(args, false)
 	case "diff":
 		code, err = cmdRun(args, true)
+	case "list":
+		err = cmdList(args)
 	case "coverage":
 		code, err = cmdCoverage(args)
 	case "mcp":
@@ -323,31 +327,7 @@ func cmdRun(args []string, needImpl bool) (int, error) {
 	if err != nil {
 		return 2, err
 	}
-	if len(skipTags) > 0 {
-		var keep []*spec.Case
-		for _, c := range s.Cases {
-			hit := false
-			for _, t := range c.Tags {
-				hit = hit || contains(skipTags, t)
-			}
-			if !hit {
-				keep = append(keep, c)
-			}
-		}
-		s.Cases = keep
-	}
-	if len(tags) > 0 {
-		var keep []*spec.Case
-		for _, c := range s.Cases {
-			for _, t := range c.Tags {
-				if contains(tags, t) {
-					keep = append(keep, c)
-					break
-				}
-			}
-		}
-		s.Cases = keep
-	}
+	s.Cases = filterCases(s.Cases, tags, skipTags)
 	if *caseRe != "" {
 		s.Cases, err = spec.SelectCases(s.Cases, *caseRe)
 		if err != nil {
@@ -666,4 +646,111 @@ func cmdCoverage(args []string) (int, error) {
 		return 1, nil
 	}
 	return 0, nil
+}
+
+// cmdList prints the cases in a spec without running anything, the same
+// information the MCP behave_list_cases tool returns.
+func cmdList(args []string) error {
+	fs := flag.NewFlagSet("list", flag.ContinueOnError)
+	var tags, skipTags multi
+	fs.Var(&tags, "tag", "only list cases with this tag, repeatable")
+	fs.Var(&skipTags, "skip-tag", "skip cases with this tag, repeatable")
+	caseRe := fs.String("case", "", "only list cases whose name or file name matches this regexp")
+	asJSON := fs.Bool("json", false, "print the list as JSON")
+	pos, err := parse(fs, args)
+	if err != nil {
+		return err
+	}
+	if len(pos) != 1 {
+		return errors.New("usage: behave list <spec-dir> [--tag T] [--skip-tag T] [--case regexp] [--json]")
+	}
+	s, err := spec.Load(pos[0])
+	if err != nil {
+		return err
+	}
+	cases := filterCases(s.Cases, tags, skipTags)
+	if *caseRe != "" {
+		cases, err = spec.SelectCases(cases, *caseRe)
+		if err != nil {
+			return err
+		}
+	}
+	type row struct {
+		File  string   `json:"file"`
+		Name  string   `json:"name"`
+		Args  []string `json:"args"`
+		Exit  *int     `json:"exit"`
+		Flaky bool     `json:"flaky,omitempty"`
+		Tags  []string `json:"tags,omitempty"`
+	}
+	rows := make([]row, 0, len(cases))
+	for _, c := range cases {
+		r := row{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Flaky: c.Flaky, Tags: c.Tags}
+		if r.Args == nil {
+			r.Args = []string{}
+		}
+		if c.Expect != nil {
+			exit := c.Expect.Exit
+			r.Exit = &exit
+		}
+		rows = append(rows, r)
+	}
+	if *asJSON {
+		b, _ := json.MarshalIndent(struct {
+			Command string `json:"command"`
+			Total   int    `json:"total"`
+			Cases   []row  `json:"cases"`
+		}{s.Meta.Command, len(rows), rows}, "", "  ")
+		fmt.Println(string(b))
+		return nil
+	}
+	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
+	fmt.Fprintln(w, "FILE\tEXIT\tNAME\tCOMMAND")
+	flaky := 0
+	for _, r := range rows {
+		exit := "-"
+		if r.Exit != nil {
+			exit = fmt.Sprint(*r.Exit)
+		}
+		name := r.Name
+		if r.Flaky {
+			name += " (flaky)"
+			flaky++
+		}
+		cmd := strings.TrimSpace(s.Meta.Command + " " + spec.QuoteArgs(r.Args))
+		fmt.Fprintf(w, "%s\t%s\t%s\t$ %s\n", r.File, exit, name, cmd)
+	}
+	w.Flush()
+	if flaky > 0 {
+		fmt.Printf("%d cases (%d flaky)\n", len(rows), flaky)
+	} else {
+		fmt.Printf("%d cases\n", len(rows))
+	}
+	return nil
+}
+
+// filterCases drops cases carrying a skip tag and, when tags is set, keeps
+// only cases carrying one of them.
+func filterCases(cases []*spec.Case, tags, skipTags []string) []*spec.Case {
+	var keep []*spec.Case
+	for _, c := range cases {
+		skip := false
+		for _, t := range c.Tags {
+			skip = skip || contains(skipTags, t)
+		}
+		if skip {
+			continue
+		}
+		if len(tags) > 0 {
+			hit := false
+			for _, t := range c.Tags {
+				hit = hit || contains(tags, t)
+			}
+			if !hit {
+				continue
+			}
+		}
+		keep = append(keep, c)
+	}
+	return keep
 }

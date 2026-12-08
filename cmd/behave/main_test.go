@@ -1,10 +1,13 @@
 package main
 
 import (
+	"encoding/json"
 	"flag"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/emirmrkaljevic/behave/internal/spec"
@@ -83,4 +86,101 @@ func TestAddRuns(t *testing.T) {
 			t.Fatalf("runs %s: %d cases, flaky %v", runs, len(s.Cases), s.Cases[i].Flaky)
 		}
 	}
+}
+
+func TestListCases(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "spec")
+	s := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "cat", TimeoutMS: 5000}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	write := func(file, name string, args, tags []string, exit *int, flaky bool) {
+		c := &spec.Case{Name: name, Args: args, Tags: tags, Flaky: flaky, File: filepath.Join(dir, "cases", file)}
+		if exit != nil {
+			c.Expect = &spec.Result{Exit: *exit}
+		}
+		if err := s.SaveCase(c); err != nil {
+			t.Fatal(err)
+		}
+	}
+	zero, one := 0, 1
+	write("0001-plain.yaml", "plain", nil, nil, &zero, false)
+	write("0002-spaces.yaml", "spaces in arg", []string{"a b"}, []string{"manual"}, &one, false)
+	write("0003-random.yaml", "random", []string{"--random"}, []string{"manual"}, &zero, true)
+	write("0004-unrecorded.yaml", "unrecorded", []string{"-u"}, nil, nil, false)
+
+	got, err := captureStdout(t, func() error { return cmdList([]string{dir}) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{
+		"FILE|EXIT|NAME|COMMAND",
+		"0001-plain.yaml|0|plain|$ cat",
+		"0002-spaces.yaml|1|spaces in arg|$ cat 'a b'",
+		"0003-random.yaml|0|random (flaky)|$ cat --random",
+		"0004-unrecorded.yaml|-|unrecorded|$ cat -u",
+		"4 cases (1 flaky)",
+	}
+	if g := columns(got); !reflect.DeepEqual(g, want) {
+		t.Fatalf("list columns:\n%q\nwant:\n%q", g, want)
+	}
+
+	got, err = captureStdout(t, func() error { return cmdList([]string{dir, "--tag", "manual", "--case", "random"}) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(got, "0003-random.yaml") || strings.Contains(got, "0002-spaces.yaml") || !strings.HasSuffix(got, "1 cases (1 flaky)\n") {
+		t.Fatalf("filtered list:\n%s", got)
+	}
+
+	got, err = captureStdout(t, func() error { return cmdList([]string{dir, "--skip-tag", "manual", "--json"}) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out struct {
+		Total int `json:"total"`
+		Cases []struct {
+			File string `json:"file"`
+			Exit *int   `json:"exit"`
+		} `json:"cases"`
+	}
+	if err := json.Unmarshal([]byte(got), &out); err != nil {
+		t.Fatal(err)
+	}
+	if out.Total != 2 || out.Cases[1].File != "0004-unrecorded.yaml" || out.Cases[1].Exit != nil {
+		t.Fatalf("json list: %s", got)
+	}
+}
+
+func captureStdout(t *testing.T, f func() error) (string, error) {
+	t.Helper()
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	old := os.Stdout
+	os.Stdout = w
+	ferr := f()
+	w.Close()
+	os.Stdout = old
+	b, err := io.ReadAll(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b), ferr
+}
+
+// columns splits tabwriter output into rows of cells, ignoring padding.
+func columns(s string) []string {
+	var rows []string
+	for _, line := range strings.Split(strings.TrimRight(s, "\n"), "\n") {
+		var cells []string
+		for _, c := range strings.Split(line, "  ") {
+			if c = strings.TrimSpace(c); c != "" {
+				cells = append(cells, c)
+			}
+		}
+		rows = append(rows, strings.Join(cells, "|"))
+	}
+	return rows
 }

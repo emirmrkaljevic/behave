@@ -1,0 +1,30 @@
+name: 'list: lists the cases in a spec'
+args:
+  - list
+  - spec
+files:
+  spec/behave.yaml: |
+    command: echo
+  spec/cases/0001-hi.yaml: |
+    name: hi
+    args: [hi]
+    expect:
+      exit: 0
+      stdout: |
+        hi
+      stderr: ""
+  spec/cases/0002-unknown-flag.yaml: |
+    name: unknown flag
+    args: [--nope]
+    expect:
+      exit: 1
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    FILE                    EXIT  NAME          COMMAND
+    0001-hi.yaml            0     hi            $ echo hi
+    0002-unknown-flag.yaml  1     unknown flag  $ echo --nope
+    2 cases
+  stderr: ""

@@ -14,6 +14,7 @@ expect:
       $CMD record <spec-dir>              (re)record expectations from the original
       $CMD run <spec-dir>                 replay against the original (regression check)
       $CMD diff <spec-dir> --impl <bin>   replay against another implementation
+      $CMD list <spec-dir>                list the cases in a spec (file, exit, name)
       $CMD coverage <spec-dir>            which documented flags the cases exercise
       $CMD mcp                            serve the MCP tools over stdio
       $CMD normalizers                    list built-in output normalizers
