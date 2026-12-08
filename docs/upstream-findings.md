@@ -112,7 +112,7 @@ Closed without a fix:
 ## Other implementations
 
 - bfs: `-printf` `%TX`, `%AX` and `%CX` print the seconds without the fractional part that GNU find prints ([tavianator/bfs#277](https://github.com/tavianator/bfs/issues/277)), found with [examples/find](https://github.com/emirmrkaljevic/behave/tree/main/examples/find)
-- GoAWK: `printf "%u", 1e19` prints `9223372036854775808`, and `%d` turns large positive values and infinity into `-9223372036854775808` ([benhoyt/goawk#318](https://github.com/benhoyt/goawk/issues/318)), found with [examples/awk](https://github.com/emirmrkaljevic/behave/tree/main/examples/awk)
+- GoAWK: `printf "%u", 1e19` prints `9223372036854775808`, and `%d` turns large positive values and infinity into `-9223372036854775808` ([benhoyt/goawk#318](https://github.com/benhoyt/goawk/issues/318)), found with [examples/awk](https://github.com/emirmrkaljevic/behave/tree/main/examples/awk). The maintainer fixed it on 07.12 in 6ac3a4f, which prints these values exactly.
 - choose: reversed ranges with one negative end go wrong. With input `a b c d e`, `choose 3:-4` prints nothing while `choose 3:1` prints `d c b`, and `choose -1..0` prints only `e` ([theryangeary/choose#80](https://github.com/theryangeary/choose/issues/80)), found with a `behave probe` run
 
 [Back to behave](index.md) · [Source on GitHub](https://github.com/emirmrkaljevic/behave)
