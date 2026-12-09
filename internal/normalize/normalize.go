@@ -27,11 +27,12 @@ var (
 	ansiRe = regexp.MustCompile(`\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)`)
 	isoRe  = regexp.MustCompile(`\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?`)
 	// ls -l / du --time style: "Oct 17 08:18", "Oct  7  2025"
-	monRe  = regexp.MustCompile(`\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [ \d]\d (\d{2}:\d{2}|\s?\d{4})\b`)
-	timeRe = regexp.MustCompile(`\b\d{2}:\d{2}:\d{2}(\.\d+)?\b`)
-	hexRe  = regexp.MustCompile(`\b0x[0-9a-fA-F]{6,16}\b`)
-	durRe  = regexp.MustCompile(`\b\d+(\.\d+)?\s?(ns|µs|us|ms|s)\b`)
-	pidRe  = regexp.MustCompile(`\bpid[ =:]?\d+\b`)
+	monRe   = regexp.MustCompile(`\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [ \d]\d (\d{2}:\d{2}|\s?\d{4})\b`)
+	timeRe  = regexp.MustCompile(`\b\d{2}:\d{2}:\d{2}(\.\d+)?\b`)
+	hexRe   = regexp.MustCompile(`\b0x[0-9a-fA-F]{6,16}\b`)
+	durRe   = regexp.MustCompile(`\b\d+(\.\d+)?\s?(ns|µs|us|ms|s)\b`)
+	pidRe   = regexp.MustCompile(`\bpid[ =:]?\d+\b`)
+	trailRe = regexp.MustCompile(`(?m)[ \t]+(\r?)$`)
 	// quoteRep maps the curly quotes some tools print in UTF-8 locales
 	// (GNU coreutils writes ‘file’) to the ASCII ones printed under LC_ALL=C.
 	quoteRep = strings.NewReplacer("\u2018", "'", "\u2019", "'", "\u201c", "\"", "\u201d", "\"")
@@ -45,11 +46,12 @@ var builtins = map[string]builtin{
 		b = monRe.ReplaceAll(isoRe.ReplaceAll(b, []byte("$$TIME")), []byte("$$TIME"))
 		return timeRe.ReplaceAll(b, []byte("$$TIME"))
 	}},
-	"hexaddr":   {"replace 0x… addresses with $ADDR", func(b []byte, _ Context) []byte { return hexRe.ReplaceAll(b, []byte("$$ADDR")) }},
-	"duration":  {"replace durations like 12ms with $DURATION", func(b []byte, _ Context) []byte { return durRe.ReplaceAll(b, []byte("$$DURATION")) }},
-	"quotes":    {"turn curly quotes into ASCII ' and \"", func(b []byte, _ Context) []byte { return []byte(quoteRep.Replace(string(b))) }},
-	"pid":       {"replace 'pid 1234' with pid $PID", func(b []byte, _ Context) []byte { return pidRe.ReplaceAll(b, []byte("pid $$PID")) }},
-	"sortlines": {"sort output lines, for tools whose output order is unspecified", sortLines},
+	"hexaddr":    {"replace 0x… addresses with $ADDR", func(b []byte, _ Context) []byte { return hexRe.ReplaceAll(b, []byte("$$ADDR")) }},
+	"duration":   {"replace durations like 12ms with $DURATION", func(b []byte, _ Context) []byte { return durRe.ReplaceAll(b, []byte("$$DURATION")) }},
+	"quotes":     {"turn curly quotes into ASCII ' and \"", func(b []byte, _ Context) []byte { return []byte(quoteRep.Replace(string(b))) }},
+	"pid":        {"replace 'pid 1234' with pid $PID", func(b []byte, _ Context) []byte { return pidRe.ReplaceAll(b, []byte("pid $$PID")) }},
+	"sortlines":  {"sort output lines, for tools whose output order is unspecified", sortLines},
+	"trailspace": {"drop spaces and tabs at the end of each line (column padding)", func(b []byte, _ Context) []byte { return trailRe.ReplaceAll(b, []byte("$1")) }},
 }
 
 // Default is the normalizer set used for new specs.

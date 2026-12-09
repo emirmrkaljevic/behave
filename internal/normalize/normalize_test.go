@@ -91,3 +91,15 @@ func TestSortLines(t *testing.T) {
 		}
 	}
 }
+
+func TestTrailSpace(t *testing.T) {
+	n, err := New([]string{"trailspace"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	in := "a  b   \nc\t\n  \nd \r\n\ne  "
+	want := "a  b\nc\n\nd\r\n\ne"
+	if got := string(n.Apply([]byte(in), Context{})); got != want {
+		t.Fatalf("got %q want %q", got, want)
+	}
+}
