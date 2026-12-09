@@ -301,7 +301,11 @@ func cmdAdd(args []string) error {
 }
 
 func cmdRun(args []string, needImpl bool) (int, error) {
-	fs := flag.NewFlagSet("diff", flag.ContinueOnError)
+	name, usage := "run", "usage: behave run <spec-dir> [flags]"
+	if needImpl {
+		name, usage = "diff", "usage: behave diff <spec-dir> --impl <bin> [flags]"
+	}
+	fs := flag.NewFlagSet(name, flag.ContinueOnError)
 	impl := fs.String("impl", "", "implementation to test, may include leading arguments like \"busybox sed\" (default: the recorded command)")
 	ignStderr := fs.Bool("ignore-stderr", false, "do not compare stderr (error message wording)")
 	ignExit := fs.Bool("ignore-exit", false, "do not compare exit codes")
@@ -320,7 +324,7 @@ func cmdRun(args []string, needImpl bool) (int, error) {
 		return 2, err
 	}
 	if len(pos) != 1 || (needImpl && *impl == "") {
-		return 2, errors.New("usage: behave diff <spec-dir> --impl <bin>  |  behave run <spec-dir>")
+		return 2, errors.New(usage)
 	}
 	engine.Jobs = *jobs
 	s, err := spec.Load(pos[0])

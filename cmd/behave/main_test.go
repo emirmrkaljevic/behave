@@ -184,3 +184,14 @@ func columns(s string) []string {
 	}
 	return rows
 }
+
+func TestRunAndDiffUsage(t *testing.T) {
+	_, err := cmdRun(nil, false)
+	if err == nil || !strings.HasPrefix(err.Error(), "usage: behave run ") {
+		t.Fatalf("run usage: %v", err)
+	}
+	_, err = cmdRun([]string{"spec"}, true)
+	if err == nil || !strings.HasPrefix(err.Error(), "usage: behave diff ") || !strings.Contains(err.Error(), "--impl") {
+		t.Fatalf("diff usage: %v", err)
+	}
+}
