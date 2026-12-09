@@ -1,0 +1,9 @@
+name: plain name
+args:
+  - foo
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

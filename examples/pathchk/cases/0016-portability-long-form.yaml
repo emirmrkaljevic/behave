@@ -1,0 +1,11 @@
+name: --portability long form
+args:
+  - --portability
+  - a b
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: non-portable character ‘ ’ in file name 'a b'

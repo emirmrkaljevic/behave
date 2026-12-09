@@ -1,0 +1,12 @@
+name: leading hyphen with -P
+args:
+  - -P
+  - --
+  - -foo
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: leading '-' in a component of file name '-foo'

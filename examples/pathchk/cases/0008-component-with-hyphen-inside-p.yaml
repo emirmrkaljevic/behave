@@ -1,0 +1,11 @@
+name: component with hyphen inside -P
+args:
+  - -P
+  - a/-b
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: leading '-' in a component of file name 'a/-b'

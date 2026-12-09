@@ -1,0 +1,13 @@
+name: one bad name among good ones
+args:
+  - -p
+  - ok
+  - bad name
+  - ok2
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: non-portable character ‘ ’ in file name 'bad name'

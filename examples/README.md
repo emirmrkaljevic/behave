@@ -1135,3 +1135,31 @@ first match (POSIX leaves a number combined with `g` unspecified).
 ```sh
 behave diff examples/sed --impl "busybox sed"
 ```
+
+## `pathchk/`: 24 recorded cases for GNU `pathchk`
+
+Plain, absolute and several names, the empty name (with and without `-P`), a leading `-` in
+the first or a later component under `-P`, `-p` with portable characters, a space, a
+non-ASCII letter, a 15-byte component and a path over 256 bytes, the default limits (a
+256-byte component, a path over 4096 bytes), `-p -P` together, one bad name among good
+ones, a name under a regular file, `.` and `..`, a trailing slash, `a//b`, and the usage
+errors. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/pathchk
+# pathchk vs pathchk: 24/24 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 12/24 match, and all 24 match with `-ignore-stderr`: every
+exit code and stdout agrees. The 12 differences are wording. uutils says `leading hyphen in
+file name component '-b'` where GNU names the whole path, `nonportable` where GNU writes
+`non-portable`, uses ASCII quotes, prints clap's usage errors, and for `-p` on a long path
+reports `limit 256` where GNU reports `limit 255`.
+
+```sh
+behave diff examples/pathchk --impl ./uutils/pathchk
+# 12/24 (stderr 12)
+behave diff examples/pathchk --impl ./uutils/pathchk -ignore-stderr
+# 24/24
+```
+

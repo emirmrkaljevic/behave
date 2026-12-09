@@ -1,0 +1,9 @@
+name: absolute path
+args:
+  - /tmp/foo
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

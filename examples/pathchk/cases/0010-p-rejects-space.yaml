@@ -1,0 +1,11 @@
+name: -p rejects space
+args:
+  - -p
+  - a b
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: non-portable character ‘ ’ in file name 'a b'

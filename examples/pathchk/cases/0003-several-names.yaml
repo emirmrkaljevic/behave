@@ -1,0 +1,11 @@
+name: several names
+args:
+  - a
+  - b/c
+  - /x/y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

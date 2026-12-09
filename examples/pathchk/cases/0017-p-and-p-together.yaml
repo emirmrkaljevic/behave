@@ -1,0 +1,13 @@
+name: -p and -P together
+args:
+  - -p
+  - -P
+  - -x
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'x'
+    Try '$CMD --help' for more information.

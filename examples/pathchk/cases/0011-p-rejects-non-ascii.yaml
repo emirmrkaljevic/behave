@@ -1,0 +1,11 @@
+name: -p rejects non-ascii
+args:
+  - -p
+  - café
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: non-portable character ‘é’ in file name 'café'

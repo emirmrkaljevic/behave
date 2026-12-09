@@ -1,0 +1,11 @@
+name: existing file
+args:
+  - f
+files:
+  f: hi
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

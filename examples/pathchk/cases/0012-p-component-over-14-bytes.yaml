@@ -1,0 +1,11 @@
+name: -p component over 14 bytes
+args:
+  - -p
+  - bbbbbbbbbbbbbbb
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: limit 14 exceeded by length 15 of file name component ‘bbbbbbbbbbbbbbb’

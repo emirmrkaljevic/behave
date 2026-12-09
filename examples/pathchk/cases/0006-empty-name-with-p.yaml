@@ -1,0 +1,11 @@
+name: empty name with -P
+args:
+  - -P
+  - ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: empty file name

@@ -1,0 +1,10 @@
+name: dot and dotdot
+args:
+  - .
+  - ..
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

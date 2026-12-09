@@ -1,0 +1,10 @@
+name: -P double slash
+args:
+  - -P
+  - a//b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
