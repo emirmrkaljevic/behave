@@ -8,4 +8,4 @@ expect:
   exit: 1
   stdout: ""
   stderr: |
-    $CMD: usage: $CMD diff <spec-dir> --impl <bin>  |  $CMD run <spec-dir>
+    $CMD: usage: $CMD diff <spec-dir> --impl <bin> [flags]
