@@ -33,6 +33,7 @@ var (
 	durRe   = regexp.MustCompile(`\b\d+(\.\d+)?\s?(ns|µs|us|ms|s)\b`)
 	pidRe   = regexp.MustCompile(`\bpid[ =:]?\d+\b`)
 	trailRe = regexp.MustCompile(`(?m)[ \t]+(\r?)$`)
+	crlfRe  = regexp.MustCompile(`\r+\n`)
 	// quoteRep maps the curly quotes some tools print in UTF-8 locales
 	// (GNU coreutils writes ‘file’) to the ASCII ones printed under LC_ALL=C.
 	quoteRep = strings.NewReplacer("\u2018", "'", "\u2019", "'", "\u201c", "\"", "\u201d", "\"")
@@ -52,6 +53,7 @@ var builtins = map[string]builtin{
 	"pid":        {"replace 'pid 1234' with pid $PID", func(b []byte, _ Context) []byte { return pidRe.ReplaceAll(b, []byte("pid $$PID")) }},
 	"sortlines":  {"sort output lines, for tools whose output order is unspecified", sortLines},
 	"trailspace": {"drop spaces and tabs at the end of each line (column padding)", func(b []byte, _ Context) []byte { return trailRe.ReplaceAll(b, []byte("$1")) }},
+	"crlf":       {"turn CRLF line endings into LF (tools built for or run on Windows)", func(b []byte, _ Context) []byte { return crlfRe.ReplaceAll(b, []byte("\n")) }},
 }
 
 // Default is the normalizer set used for new specs.

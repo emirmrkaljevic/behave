@@ -103,3 +103,15 @@ func TestTrailSpace(t *testing.T) {
 		t.Fatalf("got %q want %q", got, want)
 	}
 }
+
+func TestCRLF(t *testing.T) {
+	n, err := New([]string{"crlf"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	in := "a\r\nb\n\r\nc\r\r\nd\re"
+	want := "a\nb\n\nc\nd\re"
+	if got := string(n.Apply([]byte(in), Context{})); got != want {
+		t.Fatalf("got %q want %q", got, want)
+	}
+}
