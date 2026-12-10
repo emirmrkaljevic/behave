@@ -206,6 +206,7 @@ func cmdProbe(args []string) error {
 		return err
 	}
 	fmt.Printf("recorded %d cases from %s into %s (%d flaky, %d timed out)\n", st.Recorded, command, sp.Dir, st.Flaky, st.TimedOut)
+	printFixes(st.Fixes)
 	return nil
 }
 
@@ -232,7 +233,20 @@ func cmdRecord(args []string) error {
 		return err
 	}
 	fmt.Printf("recorded %d cases (%d flaky, %d timed out)\n", st.Recorded, st.Flaky, st.TimedOut)
+	printFixes(st.Fixes)
 	return nil
+}
+
+// printFixes names built-in normalizers that would make flaky cases stable.
+func printFixes(fixes map[string]int) {
+	names := make([]string, 0, len(fixes))
+	for k := range fixes {
+		names = append(names, k)
+	}
+	sort.Strings(names)
+	for _, k := range names {
+		fmt.Printf("  %d flaky case(s) would be stable with the %q normalizer (add it to normalize: in behave.yaml and run behave record)\n", fixes[k], k)
+	}
 }
 
 // checkRuns validates --runs. One run turns flaky detection off; more runs

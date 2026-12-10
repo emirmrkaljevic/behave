@@ -95,6 +95,9 @@ type ProbeOut struct {
 	Cases    int      `json:"cases"`
 	Flaky    int      `json:"flaky"`
 	TimedOut int      `json:"timed_out"`
+	// FlakyFixes maps a built-in normalizer to the number of flaky cases it
+	// would make stable if added to the spec.
+	FlakyFixes map[string]int `json:"flaky_fixes,omitempty"`
 }
 
 func probeTool(version string) mcp.ToolHandlerFor[ProbeIn, ProbeOut] {
@@ -124,7 +127,7 @@ func probeTool(version string) mcp.ToolHandlerFor[ProbeIn, ProbeOut] {
 		if err != nil {
 			return nil, ProbeOut{}, err
 		}
-		out := ProbeOut{Dir: sp.Dir, Cases: len(sp.Cases), Flaky: st.Flaky, TimedOut: st.TimedOut, Flags: []string{}}
+		out := ProbeOut{Dir: sp.Dir, Cases: len(sp.Cases), Flaky: st.Flaky, TimedOut: st.TimedOut, FlakyFixes: st.Fixes, Flags: []string{}}
 		for _, f := range flags {
 			out.Flags = append(out.Flags, f.Name())
 		}

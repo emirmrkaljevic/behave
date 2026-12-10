@@ -159,3 +159,27 @@ func TestRecordRunsPerCall(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+// When runs differ only in something a built-in normalizer handles, Record
+// says which one would make the case stable.
+func TestRecordSuggestsNormalizerForFlaky(t *testing.T) {
+	dir := t.TempDir()
+	counter := filepath.Join(dir, "n")
+	for _, tc := range []struct {
+		name, body string
+		fixes      map[string]int
+	}{
+		{"pwd", "pwd\n", map[string]int{"workdir": 1}},
+		{"took", "n=$(cat " + counter + " 2>/dev/null || echo 0); n=$((n+1)); echo $n >" + counter + "; echo took $((n))ms\n", map[string]int{"duration": 1}},
+		{"nanos", "date +%s%N\n", nil},
+	} {
+		cmd := script(t, dir, tc.name, tc.body)
+		s := &spec.Spec{Dir: filepath.Join(dir, "spec-"+tc.name), Meta: spec.Meta{Command: cmd, Normalize: []string{"ansi"}}}
+		s.SaveMeta()
+		s.SaveCase(&spec.Case{Name: tc.name, Args: []string{}})
+		st, err := Record(s, RecordOptions{})
+		if err != nil || st.Flaky != 1 || fmt.Sprint(st.Fixes) != fmt.Sprint(tc.fixes) {
+			t.Fatalf("%s: %+v %v", tc.name, st, err)
+		}
+	}
+}

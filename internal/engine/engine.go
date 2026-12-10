@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -22,12 +23,37 @@ var Jobs = runtime.NumCPU()
 
 // Exec runs a case and returns the normalized result.
 func Exec(s *spec.Spec, n *normalize.Normalizer, command string, c *spec.Case) (*spec.Result, time.Duration, error) {
+	r, _, d, err := execCtx(s, n, command, c)
+	return r, d, err
+}
+
+func execCtx(s *spec.Spec, n *normalize.Normalizer, command string, c *spec.Case) (*spec.Result, normalize.Context, time.Duration, error) {
 	o, err := runner.Run(command, c, time.Duration(s.Meta.TimeoutMS)*time.Millisecond)
 	if err != nil {
-		return nil, 0, err
+		return nil, normalize.Context{}, 0, err
 	}
-	n.Result(&o.Result, normalize.Context{WorkDir: o.WorkDir, Command: command})
-	return &o.Result, o.Elapsed, nil
+	ctx := normalize.Context{WorkDir: o.WorkDir, Command: command}
+	n.Result(&o.Result, ctx)
+	return &o.Result, ctx, o.Elapsed, nil
+}
+
+// fixers returns the built-in normalizers, not already in use, that each on
+// their own make two differing runs of a case compare equal.
+func fixers(used []string, a, b *spec.Result, ca, cb normalize.Context) []string {
+	var out []string
+	for _, name := range normalize.Builtins() {
+		if slices.Contains(used, name) {
+			continue
+		}
+		n, _ := normalize.New([]string{name}, nil)
+		x, y := *a, *b
+		n.Result(&x, ca)
+		n.Result(&y, cb)
+		if diff.Compare(&x, &y, diff.Options{}) == nil {
+			out = append(out, name)
+		}
+	}
+	return out
 }
 
 // Resolve checks that a command can be executed.
@@ -86,7 +112,12 @@ type RecordOptions struct {
 }
 
 // RecordStats summarizes a record pass.
-type RecordStats struct{ Recorded, Flaky, TimedOut int }
+type RecordStats struct {
+	Recorded, Flaky, TimedOut int
+	// Fixes counts, per built-in normalizer not in the spec, the flaky
+	// cases whose runs would compare equal with it.
+	Fixes map[string]int
+}
 
 // Record runs every case o.Runs times against the spec's command and stores the
 // normalized result; cases whose runs differ are marked flaky.
@@ -113,12 +144,17 @@ func Record(s *spec.Spec, o RecordOptions) (RecordStats, error) {
 		if onlyMissing && c.Expect != nil {
 			return
 		}
-		r1, _, err := Exec(s, n, s.Meta.Command, c)
+		r1, c1, _, err := execCtx(s, n, s.Meta.Command, c)
 		flaky := false
+		var fix []string
 		for k := 1; k < runs && err == nil && !flaky; k++ {
 			var r2 *spec.Result
-			if r2, _, err = Exec(s, n, s.Meta.Command, c); err == nil {
+			var c2 normalize.Context
+			if r2, c2, _, err = execCtx(s, n, s.Meta.Command, c); err == nil {
 				flaky = diff.Compare(r1, r2, diff.Options{}) != nil
+				if flaky {
+					fix = fixers(s.Meta.Normalize, r1, r2, c1, c2)
+				}
 			}
 		}
 		mu.Lock()
@@ -133,6 +169,12 @@ func Record(s *spec.Spec, o RecordOptions) (RecordStats, error) {
 		c.Flaky = flaky
 		if c.Flaky {
 			st.Flaky++
+			for _, f := range fix {
+				if st.Fixes == nil {
+					st.Fixes = map[string]int{}
+				}
+				st.Fixes[f]++
+			}
 		}
 		if r1.TimedOut {
 			st.TimedOut++

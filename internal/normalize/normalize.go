@@ -69,6 +69,16 @@ func Names() []string {
 	return out
 }
 
+// Builtins lists the names of the built-in normalizers, sorted.
+func Builtins() []string {
+	out := make([]string, 0, len(builtins))
+	for k := range builtins {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
 // Normalizer applies a configured chain.
 type Normalizer struct {
 	fns   []func([]byte, Context) []byte
