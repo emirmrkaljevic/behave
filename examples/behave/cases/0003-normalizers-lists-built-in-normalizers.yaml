@@ -16,5 +16,6 @@ expect:
     sortlines  sort output lines, for tools whose output order is unspecified
     timestamp  replace ISO dates, HH:MM:SS times and ls-style dates with $TIME
     trailspace drop spaces and tabs at the end of each line (column padding)
+    uuid       replace UUIDs (request ids, temp names) with $UUID
     workdir    replace the case's temp work dir with $WORKDIR
   stderr: ""

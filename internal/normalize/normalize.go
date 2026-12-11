@@ -34,6 +34,7 @@ var (
 	pidRe   = regexp.MustCompile(`\bpid[ =:]?\d+\b`)
 	trailRe = regexp.MustCompile(`(?m)[ \t]+(\r?)$`)
 	crlfRe  = regexp.MustCompile(`\r+\n`)
+	uuidRe  = regexp.MustCompile(`\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b`)
 	// quoteRep maps the curly quotes some tools print in UTF-8 locales
 	// (GNU coreutils writes ‘file’) to the ASCII ones printed under LC_ALL=C.
 	quoteRep = strings.NewReplacer("\u2018", "'", "\u2019", "'", "\u201c", "\"", "\u201d", "\"")
@@ -54,6 +55,7 @@ var builtins = map[string]builtin{
 	"sortlines":  {"sort output lines, for tools whose output order is unspecified", sortLines},
 	"trailspace": {"drop spaces and tabs at the end of each line (column padding)", func(b []byte, _ Context) []byte { return trailRe.ReplaceAll(b, []byte("$1")) }},
 	"crlf":       {"turn CRLF line endings into LF (tools built for or run on Windows)", func(b []byte, _ Context) []byte { return crlfRe.ReplaceAll(b, []byte("\n")) }},
+	"uuid":       {"replace UUIDs (request ids, temp names) with $UUID", func(b []byte, _ Context) []byte { return uuidRe.ReplaceAll(b, []byte("$$UUID")) }},
 }
 
 // Default is the normalizer set used for new specs.

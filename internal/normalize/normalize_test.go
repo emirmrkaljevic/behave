@@ -115,3 +115,15 @@ func TestCRLF(t *testing.T) {
 		t.Fatalf("got %q want %q", got, want)
 	}
 }
+
+func TestUUID(t *testing.T) {
+	n, err := New([]string{"uuid"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	in := "id=3F2504E0-4F89-11D3-9A0C-0305E82C3301 run 123e4567-e89b-12d3-a456-426614174000.log\nshort 123e4567-e89b-12d3-a456-42661417400 glued x123e4567-e89b-12d3-a456-426614174000\n"
+	want := "id=$UUID run $UUID.log\nshort 123e4567-e89b-12d3-a456-42661417400 glued x123e4567-e89b-12d3-a456-426614174000\n"
+	if got := string(n.Apply([]byte(in), Context{})); got != want {
+		t.Fatalf("got %q want %q", got, want)
+	}
+}
