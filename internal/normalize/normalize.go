@@ -93,7 +93,10 @@ func New(names []string, rules []spec.Rule) (*Normalizer, error) {
 	for _, name := range names {
 		b, ok := builtins[name]
 		if !ok {
-			return nil, fmt.Errorf("unknown normalizer %q", name)
+			if near := closest(name); near != "" {
+				return nil, fmt.Errorf("unknown normalizer %q (did you mean %q?)", name, near)
+			}
+			return nil, fmt.Errorf("unknown normalizer %q (see behave normalizers)", name)
 		}
 		n.fns = append(n.fns, b.fn)
 	}
@@ -173,4 +176,35 @@ func sortLines(b []byte, _ Context) []byte {
 		out += "\n"
 	}
 	return []byte(out)
+}
+
+// closest returns the built-in name within edit distance 2 of name, or "".
+func closest(name string) string {
+	best, bestD := "", 3
+	for _, k := range Builtins() {
+		if d := editDistance(strings.ToLower(name), k); d < bestD {
+			best, bestD = k, d
+		}
+	}
+	return best
+}
+
+func editDistance(a, b string) int {
+	prev := make([]int, len(b)+1)
+	for j := range prev {
+		prev[j] = j
+	}
+	for i := 1; i <= len(a); i++ {
+		cur := make([]int, len(b)+1)
+		cur[0] = i
+		for j := 1; j <= len(b); j++ {
+			cost := 1
+			if a[i-1] == b[j-1] {
+				cost = 0
+			}
+			cur[j] = min(prev[j]+1, cur[j-1]+1, prev[j-1]+cost)
+		}
+		prev = cur
+	}
+	return prev[len(b)]
 }

@@ -1,6 +1,7 @@
 package normalize
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/emirmrkaljevic/behave/internal/spec"
@@ -125,5 +126,16 @@ func TestUUID(t *testing.T) {
 	want := "id=$UUID run $UUID.log\nshort 123e4567-e89b-12d3-a456-42661417400 glued x123e4567-e89b-12d3-a456-426614174000\n"
 	if got := string(n.Apply([]byte(in), Context{})); got != want {
 		t.Fatalf("got %q want %q", got, want)
+	}
+}
+
+func TestUnknownNormalizerSuggestsName(t *testing.T) {
+	_, err := New([]string{"timestamps"}, nil)
+	if err == nil || !strings.Contains(err.Error(), "did you mean \"timestamp\"") {
+		t.Fatalf("got %v", err)
+	}
+	_, err = New([]string{"nonsense"}, nil)
+	if err == nil || strings.Contains(err.Error(), "did you mean") {
+		t.Fatalf("got %v", err)
 	}
 }
