@@ -465,6 +465,21 @@ func printReport(s *spec.Spec, rep *engine.Report, verbose bool, maxFail int) {
 		fmt.Printf("  (differs in: %s)", strings.Join(fields, ", "))
 	}
 	fmt.Printf("  [%.1fs]\n", rep.Elapsed.Seconds())
+	printDiffFixes(rep.Fixes)
+}
+
+// printDiffFixes names built-in normalizers that would hide every difference
+// in some failing cases. The differences may still be real, so this only
+// points at them; it does not suggest turning the normalizer on.
+func printDiffFixes(fixes map[string]int) {
+	names := make([]string, 0, len(fixes))
+	for k := range fixes {
+		names = append(names, k)
+	}
+	sort.Strings(names)
+	for _, k := range names {
+		fmt.Printf("  %d failing case(s) differ only in what the %q normalizer removes\n", fixes[k], k)
+	}
 }
 
 // printVersions says which release the expectations come from and what was
@@ -501,8 +516,9 @@ func printJSON(rep *engine.Report) {
 		Skip         int            `json:"skip"`
 		Error        int            `json:"error"`
 		ByField      map[string]int `json:"by_field"`
+		Fixes        map[string]int `json:"normalizer_fixes,omitempty"`
 		Cases        []jcase        `json:"cases"`
-	}{Command: rep.Command, RecordedFrom: rep.RecordedFrom, Version: rep.Version, Pass: rep.Pass, Fail: rep.Fail, Skip: rep.Skip, Error: rep.Error, ByField: rep.ByField}
+	}{Command: rep.Command, RecordedFrom: rep.RecordedFrom, Version: rep.Version, Pass: rep.Pass, Fail: rep.Fail, Skip: rep.Skip, Error: rep.Error, ByField: rep.ByField, Fixes: rep.Fixes}
 	for _, r := range rep.Results {
 		j := jcase{Name: r.Case.Name, File: r.Case.File, Status: "pass", Mismatches: r.Mismatches}
 		switch {

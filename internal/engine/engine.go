@@ -39,7 +39,7 @@ func execCtx(s *spec.Spec, n *normalize.Normalizer, command string, c *spec.Case
 
 // fixers returns the built-in normalizers, not already in use, that each on
 // their own make two differing runs of a case compare equal.
-func fixers(used []string, a, b *spec.Result, ca, cb normalize.Context) []string {
+func fixers(used []string, a, b *spec.Result, ca, cb normalize.Context, o diff.Options) []string {
 	var out []string
 	for _, name := range normalize.Builtins() {
 		if slices.Contains(used, name) {
@@ -49,7 +49,7 @@ func fixers(used []string, a, b *spec.Result, ca, cb normalize.Context) []string
 		x, y := *a, *b
 		n.Result(&x, ca)
 		n.Result(&y, cb)
-		if diff.Compare(&x, &y, diff.Options{}) == nil {
+		if diff.Compare(&x, &y, o) == nil {
 			out = append(out, name)
 		}
 	}
@@ -153,7 +153,7 @@ func Record(s *spec.Spec, o RecordOptions) (RecordStats, error) {
 			if r2, c2, _, err = execCtx(s, n, s.Meta.Command, c); err == nil {
 				flaky = diff.Compare(r1, r2, diff.Options{}) != nil
 				if flaky {
-					fix = fixers(s.Meta.Normalize, r1, r2, c1, c2)
+					fix = fixers(s.Meta.Normalize, r1, r2, c1, c2, diff.Options{})
 				}
 			}
 		}
@@ -248,7 +248,10 @@ type Report struct {
 	Results                 []CaseResult
 	Pass, Fail, Skip, Error int
 	ByField                 map[string]int
-	Elapsed                 time.Duration
+	// Fixes counts, per built-in normalizer not in the spec, the failing
+	// cases that differ only in what that normalizer removes.
+	Fixes   map[string]int
+	Elapsed time.Duration
 }
 
 // Replay runs all cases against command (the spec's own command if empty).
@@ -268,20 +271,36 @@ func Replay(s *spec.Spec, command string, o diff.Options) (*Report, error) {
 	rep := &Report{Command: command, Results: make([]CaseResult, len(s.Cases)), ByField: map[string]int{},
 		RecordedFrom: s.Meta.RecordedFrom, Version: VersionLine(command)}
 	start := time.Now()
+	var mu sync.Mutex
 	each(s.Cases, func(i int, c *spec.Case) {
 		cr := CaseResult{Case: c}
+		var fix []string
 		switch {
 		case c.Expect == nil:
 			cr.Skipped = "not recorded"
 		case c.Flaky:
 			cr.Skipped = "flaky"
 		default:
-			cr.Got, cr.Elapsed, cr.Err = Exec(s, n, command, c)
+			var ctx normalize.Context
+			cr.Got, ctx, cr.Elapsed, cr.Err = execCtx(s, n, command, c)
 			if cr.Err == nil {
 				cr.Mismatches = diff.Compare(c.Expect, cr.Got, o)
+				if len(cr.Mismatches) > 0 {
+					// The expectation is already normalized; give its side
+					// the recorded command so cmd still has a name to replace.
+					fix = fixers(s.Meta.Normalize, c.Expect, cr.Got, normalize.Context{Command: s.Meta.Command}, ctx, o)
+				}
 			}
 		}
+		mu.Lock()
 		rep.Results[i] = cr
+		for _, f := range fix {
+			if rep.Fixes == nil {
+				rep.Fixes = map[string]int{}
+			}
+			rep.Fixes[f]++
+		}
+		mu.Unlock()
 	})
 	rep.Elapsed = time.Since(start)
 	for _, r := range rep.Results {

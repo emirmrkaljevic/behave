@@ -183,3 +183,27 @@ func TestRecordSuggestsNormalizerForFlaky(t *testing.T) {
 		}
 	}
 }
+
+// A rewrite that only pads lines with trailing spaces fails, and the report
+// names trailspace as the normalizer that would hide the difference.
+func TestReplayNamesNormalizerFixes(t *testing.T) {
+	dir := t.TempDir()
+	orig := script(t, dir, "orig", "echo a; echo b\n")
+	padded := script(t, dir, "padded", "echo 'a  '; echo b\n")
+	s := &spec.Spec{Dir: filepath.Join(dir, "spec"), Meta: spec.Meta{Command: orig, Normalize: normalize.Default}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	s.SaveCase(&spec.Case{Name: "run", Args: []string{}})
+	if _, err := Record(s, RecordOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	s, _ = spec.Load(s.Dir)
+	rep, err := Replay(s, padded, diff.Options{})
+	if err != nil || rep.Fail != 1 || rep.Fixes["trailspace"] != 1 || rep.Fixes["sortlines"] != 0 {
+		t.Fatalf("%+v %v", rep, err)
+	}
+	if rep, _ := Replay(s, "", diff.Options{}); rep.Fixes != nil {
+		t.Fatalf("passing replay has fixes: %v", rep.Fixes)
+	}
+}
