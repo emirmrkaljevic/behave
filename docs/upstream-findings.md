@@ -5,18 +5,18 @@ description: Bug reports and fix PRs found by recording GNU and POSIX tools with
 
 # Upstream findings
 
-This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools, and against bfs, GoAWK and choose, has led to 49 bug reports and 54 fix PRs, 38 of them merged, as of 5 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
+This is the list of upstream bug reports found with [behave](https://github.com/emirmrkaljevic/behave/blob/main/README.md). Running it against Rust rewrites of GNU tools, and against bfs, GoAWK and choose, has led to 49 bug reports and 54 fix PRs, 41 of them merged, as of 16 Dec 2026. Each issue and PR notes that it was found with behave, and each fix includes a test.
 
 | project | reports | fix PRs | merged |
 |---|---:|---:|---:|
-| [uutils/coreutils](https://github.com/uutils/coreutils) | 39 | 46 | 33 |
-| [uutils/findutils](https://github.com/uutils/findutils) | 3 | 4 | 2 |
+| [uutils/coreutils](https://github.com/uutils/coreutils) | 39 | 46 | 35 |
+| [uutils/findutils](https://github.com/uutils/findutils) | 3 | 4 | 3 |
 | [uutils/sed](https://github.com/uutils/sed) | 2 | 2 | 1 |
 | [uutils/procps](https://github.com/uutils/procps) | 2 | 2 | 2 |
 | [tavianator/bfs](https://github.com/tavianator/bfs) | 1 | 0 | 0 |
 | [benhoyt/goawk](https://github.com/benhoyt/goawk) | 1 | 0 | 0 |
 | [theryangeary/choose](https://github.com/theryangeary/choose) | 1 | 0 | 0 |
-| total | 49 | 54 | 38 |
+| total | 49 | 54 | 41 |
 
 The extra coreutils PRs are follow-up fixes in other utilities for the same class of bug, for example numeric-looking file names after [tail #15533](https://github.com/uutils/coreutils/issues/15533).
 
