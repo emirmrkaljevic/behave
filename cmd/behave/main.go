@@ -691,12 +691,14 @@ func cmdList(args []string) error {
 	fs.Var(&skipTags, "skip-tag", "skip cases with this tag, repeatable")
 	caseRe := fs.String("case", "", "only list cases whose name or file name matches this regexp")
 	asJSON := fs.Bool("json", false, "print the list as JSON")
+	flakyOnly := fs.Bool("flaky", false, "only list cases marked flaky (skipped by run and diff)")
+	unrecorded := fs.Bool("unrecorded", false, "only list cases with no recorded expectation (what record --missing fills in)")
 	pos, err := parse(fs, args)
 	if err != nil {
 		return err
 	}
 	if len(pos) != 1 {
-		return errors.New("usage: behave list <spec-dir> [--tag T] [--skip-tag T] [--case regexp] [--json]")
+		return errors.New("usage: behave list <spec-dir> [--tag T] [--skip-tag T] [--case regexp] [--flaky] [--unrecorded] [--json]")
 	}
 	s, err := spec.Load(pos[0])
 	if err != nil {
@@ -719,6 +721,9 @@ func cmdList(args []string) error {
 	}
 	rows := make([]row, 0, len(cases))
 	for _, c := range cases {
+		if (*flakyOnly && !c.Flaky) || (*unrecorded && c.Expect != nil) {
+			continue
+		}
 		r := row{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Flaky: c.Flaky, Tags: c.Tags}
 		if r.Args == nil {
 			r.Args = []string{}

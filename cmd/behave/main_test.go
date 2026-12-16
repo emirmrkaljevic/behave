@@ -133,6 +133,22 @@ func TestListCases(t *testing.T) {
 		t.Fatalf("filtered list:\n%s", got)
 	}
 
+	got, err = captureStdout(t, func() error { return cmdList([]string{dir, "--flaky"}) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(got, "0003-random.yaml") || strings.Contains(got, "0001-plain.yaml") || !strings.HasSuffix(got, "1 cases (1 flaky)\n") {
+		t.Fatalf("--flaky list:\n%s", got)
+	}
+
+	got, err = captureStdout(t, func() error { return cmdList([]string{dir, "--unrecorded"}) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(got, "0004-unrecorded.yaml") || strings.Contains(got, "0003-random.yaml") || !strings.HasSuffix(got, "1 cases\n") {
+		t.Fatalf("--unrecorded list:\n%s", got)
+	}
+
 	got, err = captureStdout(t, func() error { return cmdList([]string{dir, "--skip-tag", "manual", "--json"}) })
 	if err != nil {
 		t.Fatal(err)
