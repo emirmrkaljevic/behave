@@ -38,6 +38,9 @@ func NewServer(version string) *mcp.Server {
 		"arguments and recorded exit codes."}, listTool)
 	mcp.AddTool(s, &mcp.Tool{Name: "behave_diff", Description: "Replay a spec against an implementation " +
 		"(the recorded command if impl is empty) and report which cases and flags behave differently."}, diffTool)
+	mcp.AddTool(s, &mcp.Tool{Name: "behave_coverage", Description: "Compare the flags documented in the " +
+		"recorded command's --help with the flags the spec's cases use, and list the ones no case exercises. " +
+		"Use it to decide which cases to add next."}, coverageTool)
 	return s
 }
 
@@ -287,6 +290,56 @@ func diffTool(_ context.Context, _ *mcp.CallToolRequest, in DiffIn) (*mcp.CallTo
 		out.Failures = append(out.Failures, Failure{File: filepath.Base(r.Case.File), Name: r.Case.Name, Args: r.Case.Args, Diff: sb.String()})
 	}
 	out.Summary = fmt.Sprintf("%d/%d passed, %d failed, %d skipped in %s", rep.Pass, len(rep.Results), rep.Fail, rep.Skip, rep.Elapsed.Round(time.Millisecond))
+	return nil, out, nil
+}
+
+type CoverageIn struct {
+	Dir      string   `json:"dir" jsonschema:"spec directory"`
+	HelpArgs []string `json:"help_args,omitempty" jsonschema:"argument that prints help (default --help, then -h)"`
+}
+
+type CoverageOut struct {
+	Command       string              `json:"command"`
+	Cases         int                 `json:"cases"`
+	Flags         int                 `json:"flags"`
+	Covered       int                 `json:"covered"`
+	Percent       float64             `json:"percent"`
+	Missing       []string            `json:"missing"`
+	MissingValues map[string][]string `json:"missing_values,omitempty"`
+	Undocumented  []string            `json:"undocumented,omitempty"`
+}
+
+func coverageTool(_ context.Context, _ *mcp.CallToolRequest, in CoverageIn) (*mcp.CallToolResult, CoverageOut, error) {
+	s, err := spec.Load(in.Dir)
+	if err != nil {
+		return nil, CoverageOut{}, err
+	}
+	if _, err := engine.Resolve(s.Meta.Command); err != nil {
+		return nil, CoverageOut{}, err
+	}
+	flags := probe.ParseHelp(probe.HelpText(s.Meta.Command, in.HelpArgs))
+	if len(flags) == 0 {
+		return nil, CoverageOut{}, fmt.Errorf("no flags found in %s help output (try help_args)", s.Meta.Command)
+	}
+	var lists [][]string
+	for _, c := range s.Cases {
+		lists = append(lists, c.Args)
+	}
+	cov := probe.MeasureCoverage(flags, lists)
+	out := CoverageOut{Command: s.Meta.Command, Cases: len(s.Cases), Flags: len(flags), Covered: cov.Covered(),
+		Percent: 100 * float64(cov.Covered()) / float64(len(flags)), Missing: []string{}, Undocumented: cov.Unknown}
+	for _, u := range cov.Flags {
+		if u.Cases == 0 {
+			out.Missing = append(out.Missing, u.Flag.Name())
+			continue
+		}
+		if m := u.MissingValues(); len(m) > 0 {
+			if out.MissingValues == nil {
+				out.MissingValues = map[string][]string{}
+			}
+			out.MissingValues[u.Flag.Name()] = m
+		}
+	}
 	return nil, out, nil
 }
 

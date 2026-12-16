@@ -40,7 +40,7 @@ func TestServer(t *testing.T) {
 	defer cs.Close()
 
 	tools, err := cs.ListTools(ctx, nil)
-	if err != nil || len(tools.Tools) != 5 {
+	if err != nil || len(tools.Tools) != 6 {
 		t.Fatalf("tools: %v %v", tools, err)
 	}
 
@@ -67,6 +67,12 @@ func TestServer(t *testing.T) {
 	call(t, cs, "behave_list_cases", map[string]any{"dir": dir, "tag": "manual"}, &ls)
 	if ls.Total != 1 {
 		t.Fatalf("list: %+v", ls)
+	}
+
+	var cov CoverageOut
+	call(t, cs, "behave_coverage", map[string]any{"dir": dir}, &cov)
+	if cov.Command != "wc" || cov.Cases != 41 || cov.Flags == 0 || cov.Covered == 0 || cov.Covered+len(cov.Missing) != cov.Flags {
+		t.Fatalf("coverage: %+v", cov)
 	}
 
 	var d DiffOut
