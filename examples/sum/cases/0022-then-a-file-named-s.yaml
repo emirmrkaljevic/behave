@@ -1,0 +1,14 @@
+name: -- then a file named -s
+args:
+  - --
+  - -s
+files:
+  -s: |
+    x
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    00070     1 -s
+  stderr: ""

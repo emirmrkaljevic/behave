@@ -1,0 +1,13 @@
+name: directory operand
+args:
+  - d
+files:
+  d/x: |
+    1
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: d: Is a directory

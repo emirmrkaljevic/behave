@@ -1188,3 +1188,24 @@ behave diff examples/mktemp --impl ./uutils/mktemp
 behave diff examples/mktemp --impl ./uutils/mktemp -ignore-stderr
 # 24/24
 ```
+
+## `sum/`: 22 recorded cases for GNU `sum`
+
+The BSD (`-r`, the default) and System V (`-s`, `--sysv`) checksums on stdin, empty input,
+one and two files, an empty file, `-` among files, files over one block, raw bytes, `-r`
+and `-s` given together in both orders, a missing file alone and among good ones, a
+directory, a file named `-s` after `--`, and the usage error. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/sum
+# sum vs sum: 22/22 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.13.0, 21/22 match; the one difference is clap's usage error for an
+unknown option. uutils 0.12.0 also differed on `sum -s -r`: GNU lets the last of the two
+options win and prints the BSD checksum, while 0.12.0 kept System V. 0.13.0 matches GNU there.
+
+```sh
+behave diff examples/sum --impl ./uutils/sum
+# 21/22 (stderr 1)
+```

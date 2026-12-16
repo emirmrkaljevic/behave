@@ -1,0 +1,11 @@
+name: --sysv long form
+args:
+  - --sysv
+stdin: "hello"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    532 1
+  stderr: ""

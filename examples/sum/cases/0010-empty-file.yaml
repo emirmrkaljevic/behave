@@ -1,0 +1,12 @@
+name: empty file
+args:
+  - e.txt
+files:
+  e.txt: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    00000     0 e.txt
+  stderr: ""

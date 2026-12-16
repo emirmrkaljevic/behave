@@ -1,0 +1,10 @@
+name: binary bytes
+args: []
+stdin: "ÿþ\x01\x02"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    26716     1
+  stderr: ""

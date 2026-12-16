@@ -1,0 +1,15 @@
+name: -r with one file
+args:
+  - -r
+  - a.txt
+files:
+  a.txt: |
+    alpha
+    beta
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    41645     1 a.txt
+  stderr: ""

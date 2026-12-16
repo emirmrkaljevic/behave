@@ -1,0 +1,11 @@
+name: -r on stdin
+args:
+  - -r
+stdin: "hello"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    08403     1
+  stderr: ""

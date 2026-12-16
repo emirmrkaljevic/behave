@@ -1,0 +1,12 @@
+name: -s -r, last one wins
+args:
+  - -s
+  - -r
+stdin: "hello"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    08403     1
+  stderr: ""

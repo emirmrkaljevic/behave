@@ -1,0 +1,19 @@
+name: -s with two files
+args:
+  - -s
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+    beta
+  b.txt: |
+    gamma
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    950 1 a.txt
+    525 1 b.txt
+  stderr: ""
