@@ -1163,3 +1163,28 @@ behave diff examples/pathchk --impl ./uutils/pathchk -ignore-stderr
 # 24/24
 ```
 
+## `mktemp/`: 24 recorded cases for GNU `mktemp`
+
+Plain, `-d`, `-u` (dry run), `--suffix`, templates with too few X's or none, X's followed
+by `.txt`, a suffix with a slash, two templates, `--tmpdir`, `-p` and `-t` into existing and
+missing directories, `-q`, a template under a missing directory, `-d -u`, `-d --suffix`,
+and the usage errors. The random part of each name changes on every run, so the spec uses
+the `tmpname` normalizer, which turns `tmp.Xk3j2Qa9Lm` into `$TMPNAME`. Recorded with GNU
+coreutils 9.7.
+
+```sh
+behave run examples/mktemp
+# mktemp vs mktemp: 24/24 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 15/24 match, and all 24 match with `-ignore-stderr`: every
+exit code, created name and directory layout agrees. Seven of the nine differences are
+ASCII quotes where GNU prints curly ones in a UTF-8 locale, and the other two are clap's
+usage errors.
+
+```sh
+behave diff examples/mktemp --impl ./uutils/mktemp
+# 15/24 (stderr 9)
+behave diff examples/mktemp --impl ./uutils/mktemp -ignore-stderr
+# 24/24
+```

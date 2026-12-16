@@ -1,0 +1,10 @@
+name: -d creates a directory
+args:
+  - -d
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $TMPNAME
+  stderr: ""

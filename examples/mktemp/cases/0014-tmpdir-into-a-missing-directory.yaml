@@ -1,0 +1,11 @@
+name: --tmpdir into a missing directory
+args:
+  - --tmpdir=missing
+  - tmp.XXXXXX
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to create file via template ‘missing/$TMPNAME’: No such file or directory

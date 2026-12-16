@@ -1,0 +1,9 @@
+name: no arguments
+args: []
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $TMPNAME
+  stderr: ""

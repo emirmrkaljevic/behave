@@ -1,0 +1,14 @@
+name: -p into an existing directory
+args:
+  - -p
+  - sub
+  - tmp.XXXXXX
+files:
+  sub/.keep: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    sub/$TMPNAME
+  stderr: ""

@@ -1,0 +1,11 @@
+name: -p without a value
+args:
+  - -p
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: option requires an argument -- 'p'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,13 @@
+name: --tmpdir into an existing directory
+args:
+  - --tmpdir=sub
+  - tmp.XXXXXX
+files:
+  sub/.keep: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    sub/$TMPNAME
+  stderr: ""

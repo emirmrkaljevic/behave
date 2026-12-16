@@ -1,0 +1,10 @@
+name: template without X's
+args:
+  - tmp.conf
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: too few X's in template ‘tmp.conf’

@@ -1,0 +1,11 @@
+name: --suffix containing a slash
+args:
+  - --suffix=/x
+  - tmp.XXXXXX
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid suffix ‘/x’, contains directory separator

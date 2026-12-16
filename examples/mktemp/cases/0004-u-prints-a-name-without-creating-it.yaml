@@ -1,0 +1,10 @@
+name: -u prints a name without creating it
+args:
+  - -u
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $TMPNAME
+  stderr: ""

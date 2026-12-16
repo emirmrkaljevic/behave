@@ -1,0 +1,8 @@
+command: mktemp
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - tmpname
+recorded_from: mktemp (GNU coreutils) 9.7

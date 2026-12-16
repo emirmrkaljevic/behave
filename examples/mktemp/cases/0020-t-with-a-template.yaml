@@ -1,0 +1,11 @@
+name: -t with a template
+args:
+  - -t
+  - tmp.XXXXXX
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $TMPNAME
+  stderr: ""

@@ -1,0 +1,11 @@
+name: -d -u together
+args:
+  - -d
+  - -u
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $TMPNAME
+  stderr: ""

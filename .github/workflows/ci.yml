@@ -80,6 +80,7 @@ jobs:
           ./behave run examples/ptx --skip-tag gnu-9.12
           ./behave run examples/echo
           ./behave run examples/readlink
+          ./behave run examples/mktemp
           # env shell-quotes values since GNU 9.12 and has -a since 9.5
           ./behave run examples/env --skip-tag gnu-9.12 --skip-tag gnu-9.5
           # the built-in dircolors database changes between releases

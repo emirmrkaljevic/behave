@@ -1,0 +1,11 @@
+name: --suffix with a template not ending in X
+args:
+  - --suffix=.txt
+  - tmp.conf
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: with --suffix, template ‘tmp.conf’ must end in X

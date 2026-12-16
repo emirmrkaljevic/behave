@@ -1,0 +1,10 @@
+name: template with two X's is too few
+args:
+  - tmp.XX
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: too few X's in template ‘tmp.XX’

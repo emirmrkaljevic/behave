@@ -1,0 +1,11 @@
+name: -d --suffix
+args:
+  - -d
+  - --suffix=.dir
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $TMPNAME.dir
+  stderr: ""

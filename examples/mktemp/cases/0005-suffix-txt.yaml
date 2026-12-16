@@ -1,0 +1,10 @@
+name: --suffix=.txt
+args:
+  - --suffix=.txt
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $TMPNAME.txt
+  stderr: ""

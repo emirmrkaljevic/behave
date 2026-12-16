@@ -1,0 +1,12 @@
+name: -u into a missing directory
+args:
+  - -u
+  - --tmpdir=missing
+  - tmp.XXXXXX
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    missing/$TMPNAME
+  stderr: ""

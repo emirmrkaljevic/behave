@@ -1,0 +1,10 @@
+name: X's not at the end without --suffix
+args:
+  - tmp.XXXXXX.txt
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $TMPNAME.txt
+  stderr: ""

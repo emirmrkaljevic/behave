@@ -1,0 +1,12 @@
+name: two templates
+args:
+  - tmp.XXXXXX
+  - tmp.XXXXXX
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: too many templates
+    Try '$CMD --help' for more information.

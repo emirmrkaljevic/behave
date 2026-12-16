@@ -1,0 +1,12 @@
+name: template under an existing directory
+args:
+  - sub/tmp.XXXXXX
+files:
+  sub/.keep: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    sub/$TMPNAME
+  stderr: ""
