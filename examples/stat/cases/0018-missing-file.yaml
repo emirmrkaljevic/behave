@@ -1,0 +1,12 @@
+name: missing file
+args:
+  - -c
+  - '%n'
+  - missing.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot statx 'missing.txt': No such file or directory

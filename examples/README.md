@@ -1209,3 +1209,26 @@ options win and prints the BSD checksum, while 0.12.0 kept System V. 0.13.0 matc
 behave diff examples/sum --impl ./uutils/sum
 # 21/22 (stderr 1)
 ```
+
+## `stat/`: 25 recorded cases for GNU `stat`
+
+Only format output that does not depend on the machine: `%s`, `%n`, `%N`, `%F`, `%h`, `%%`,
+an unknown directive, a lone trailing `%`, width, padding and precision, `--printf` with
+backslash, octal and hex escapes, `-c` leaving escapes alone, an empty format, two files,
+an empty file, a directory, missing files, `-t` and `-f`, and the usage errors. Recorded
+with GNU coreutils 9.7.
+
+```sh
+behave run examples/stat
+# stat vs stat: 25/25 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.13.0, 21/25 match. Two are clap's usage errors. The other two are
+real: `stat -c ''` prints the full default report where GNU prints an empty line, and
+`stat -c %N` prints the name without the single quotes GNU adds. uutils 0.12.0 still quoted
+the name, so that one is new in 0.13.0.
+
+```sh
+behave diff examples/stat --impl ./uutils/stat
+# 21/25 (stderr 2, stdout 2)
+```

@@ -1,0 +1,12 @@
+name: file type directory
+args:
+  - -c
+  - '%F'
+  - .
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    directory
+  stderr: ""

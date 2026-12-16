@@ -1,0 +1,16 @@
+name: file system type name flag
+args:
+  - -f
+  - -c
+  - '%n'
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt
+  stderr: ""

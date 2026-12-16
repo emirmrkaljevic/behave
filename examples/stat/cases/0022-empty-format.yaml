@@ -1,0 +1,14 @@
+name: empty format
+args:
+  - -c
+  - ""
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "\n"
+  stderr: ""

@@ -1,0 +1,18 @@
+name: two files one format
+args:
+  - -c
+  - '%n %s'
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    hello
+  b.txt: xyz
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt 6
+    b.txt 3
+  stderr: ""

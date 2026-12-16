@@ -1,0 +1,15 @@
+name: size and name
+args:
+  - -c
+  - '%s %n'
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    6 a.txt
+  stderr: ""

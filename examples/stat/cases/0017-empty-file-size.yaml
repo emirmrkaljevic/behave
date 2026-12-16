@@ -1,0 +1,14 @@
+name: empty file size
+args:
+  - -c
+  - '%s %F'
+  - e.txt
+files:
+  e.txt: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0 regular empty file
+  stderr: ""

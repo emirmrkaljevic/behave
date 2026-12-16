@@ -1,0 +1,14 @@
+name: printf backslash escapes
+args:
+  - --printf
+  - '%n\t%s\n'
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "a.txt\t6\n"
+  stderr: ""

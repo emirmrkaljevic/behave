@@ -1,0 +1,7 @@
+command: stat
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+recorded_from: stat (GNU coreutils) 9.7

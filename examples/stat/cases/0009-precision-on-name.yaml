@@ -1,0 +1,15 @@
+name: precision on name
+args:
+  - -c
+  - '[%.3n]'
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    [a.t]
+  stderr: ""

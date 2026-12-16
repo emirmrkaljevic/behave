@@ -1,0 +1,15 @@
+name: hard link count
+args:
+  - -c
+  - '%h'
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1
+  stderr: ""

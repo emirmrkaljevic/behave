@@ -1,0 +1,15 @@
+name: printf octal and hex escapes
+args:
+  - --printf
+  - \101\x42\n
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    AB
+  stderr: ""
