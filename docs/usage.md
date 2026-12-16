@@ -17,7 +17,7 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 | `behave run <spec>` | replay against the original (takes the same filters as `diff`) |
 | `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--case regexp`, `--json`, `--junit file`, `--markdown file`, `-v`) |
 | `behave list <spec>` | list the cases in a spec without running them: file, recorded exit code, name, command line, flaky marker (`--tag`, `--skip-tag`, `--case regexp`, `--flaky`, `--unrecorded`, `--json`) |
-| `behave coverage <spec>` | which documented flags (from `--help`/man) and listed flag values the cases exercise (`--min PCT`, `--all`, `--json`) |
+| `behave coverage <spec>` | which documented flags (from `--help`/man) and listed flag values the cases exercise (`--min PCT`, `--all`, `--help-arg`, `--json`) |
 | `behave normalizers` | list built-in normalizers |
 | `behave mcp` | serve the same features over stdio (see [MCP](mcp.md)) |
 

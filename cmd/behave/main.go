@@ -599,7 +599,7 @@ func cmdCoverage(args []string) (int, error) {
 		return 0, err
 	}
 	if len(pos) != 1 {
-		return 0, errors.New("usage: behave coverage <spec-dir> [--min PCT] [--json]")
+		return 0, errors.New("usage: behave coverage <spec-dir> [--min PCT] [--all] [--help-arg ARG] [--json]")
 	}
 	sp, err := spec.Load(pos[0])
 	if err != nil {
