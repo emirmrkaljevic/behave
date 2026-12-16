@@ -129,6 +129,23 @@ func TestUUID(t *testing.T) {
 	}
 }
 
+func TestTmpName(t *testing.T) {
+	n, err := New([]string{"tmpname"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for in, want := range map[string]string{
+		"tmp.Xk3j2Qa9Lm\n":                 "$TMPNAME\n",
+		"/var/tmp/tmp.AbCdEf/x.txt\n":      "/var/tmp/$TMPNAME/x.txt\n",
+		"created 'tmp.abc123' and tmp.a\n": "created '$TMPNAME' and tmp.a\n",
+		"mytmp.Xk3j2Qa9Lm tmp.conf\n":      "mytmp.Xk3j2Qa9Lm tmp.conf\n",
+	} {
+		if got := string(n.Apply([]byte(in), Context{})); got != want {
+			t.Errorf("%q: got %q, want %q", in, got, want)
+		}
+	}
+}
+
 func TestUnknownNormalizerSuggestsName(t *testing.T) {
 	_, err := New([]string{"timestamps"}, nil)
 	if err == nil || !strings.Contains(err.Error(), "did you mean \"timestamp\"") {
