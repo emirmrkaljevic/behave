@@ -12,3 +12,6 @@ expect:
   stdout: |
     hi
   stderr: ""
+  files:
+    out.txt: |
+      hi

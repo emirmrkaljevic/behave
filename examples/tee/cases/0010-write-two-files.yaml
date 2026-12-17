@@ -11,3 +11,8 @@ expect:
   stdout: |
     data
   stderr: ""
+  files:
+    a.txt: |
+      data
+    b.txt: |
+      data

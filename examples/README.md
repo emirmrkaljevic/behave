@@ -809,11 +809,21 @@ Stdin copy to stdout, one/multiple output files, overwrite vs `-a`/`--append`,
 `exit`, `exit-nopipe`) plus invalid values, flag combinations, empty and large
 stdin, CRLF and unicode, `--`, and the error paths (directory operand, missing
 parent directory, trailing slash on a file, unknown options). Recorded with GNU
-coreutils 9.12 (9.7 passes too).
+coreutils 9.12 (9.7 passes too). What tee writes to each file is stored under
+`expect.files`, so append vs overwrite is checked on the file contents.
 
 ```sh
 behave run examples/tee
 # tee vs tee: 38/38 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.13.0 stdout, exit codes and every written file match; the 4
+failures are error wording (the `--output-error` value list and the clap message
+for an unknown option):
+
+```sh
+behave diff examples/tee --impl ./uutils/tee
+# 34/38 (stderr 4)
 ```
 
 

@@ -10,3 +10,6 @@ expect:
   stdout: |
     hello
   stderr: ""
+  files:
+    out.txt: |
+      hello

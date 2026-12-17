@@ -13,3 +13,6 @@ expect:
   stdout: |
     new
   stderr: ""
+  files:
+    out.txt: |
+      new

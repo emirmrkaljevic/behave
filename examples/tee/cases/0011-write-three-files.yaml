@@ -12,3 +12,10 @@ expect:
   stdout: |
     xyz
   stderr: ""
+  files:
+    a.txt: |
+      xyz
+    b.txt: |
+      xyz
+    c.txt: |
+      xyz

@@ -14,3 +14,7 @@ expect:
   stdout: |
     second
   stderr: ""
+  files:
+    out.txt: |
+      first
+      second
