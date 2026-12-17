@@ -4,7 +4,10 @@ package runner
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"errors"
+	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -12,6 +15,7 @@ import (
 	"strings"
 	"syscall"
 	"time"
+	"unicode/utf8"
 
 	"github.com/emirmrkaljevic/behave/internal/spec"
 )
@@ -110,7 +114,63 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	default:
 		return nil, err // could not start: missing binary etc.
 	}
+	out.Result.Files, out.Result.Removed = changedFiles(wd, c.Files)
 	return out, nil
+}
+
+// MaxFileBytes caps how much of one written file is kept in a result.
+const MaxFileBytes = 64 << 10
+
+// changedFiles lists the regular files in wd that are new or differ from the
+// case's input files, and the input files that are gone. Binary content is
+// kept as its size and SHA-256 so a spec stays readable.
+func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) {
+	var files spec.FileMap
+	seen := map[string]bool{}
+	filepath.WalkDir(wd, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || !d.Type().IsRegular() {
+			return nil
+		}
+		rel, err := filepath.Rel(wd, p)
+		if err != nil {
+			return nil
+		}
+		rel = filepath.ToSlash(rel)
+		seen[rel] = true
+		b, err := os.ReadFile(p)
+		if err != nil {
+			return nil
+		}
+		if in, ok := inputs[rel]; ok && in == string(b) {
+			return nil
+		}
+		if files == nil {
+			files = spec.FileMap{}
+		}
+		files[rel] = fileText(b)
+		return nil
+	})
+	var removed []string
+	for name := range inputs {
+		if !seen[name] {
+			if fi, err := os.Lstat(filepath.Join(wd, filepath.FromSlash(name))); err == nil && fi.Mode().IsRegular() {
+				continue
+			}
+			removed = append(removed, name)
+		}
+	}
+	sort.Strings(removed)
+	return files, removed
+}
+
+func fileText(b []byte) string {
+	if utf8.Valid(b) && !bytes.ContainsRune(b, 0) {
+		if len(b) > MaxFileBytes {
+			return string(b[:MaxFileBytes]) + fmt.Sprintf("\n[truncated, %d bytes in total]\n", len(b))
+		}
+		return string(b)
+	}
+	return fmt.Sprintf("[binary, %d bytes, sha256 %x]\n", len(b), sha256.Sum256(b))
 }
 
 // SplitCommand splits a command like "busybox sed" or "python3 tool.py" into

@@ -124,10 +124,24 @@ func (n *Normalizer) Apply(b []byte, ctx Context) []byte {
 	return b
 }
 
-// Result normalizes stdout and stderr in place.
+// Result normalizes stdout, stderr and written file names and contents in place.
 func (n *Normalizer) Result(r *spec.Result, ctx Context) {
 	r.Stdout = spec.NewBlob(n.Apply(r.Stdout.Bytes(), ctx))
 	r.Stderr = spec.NewBlob(n.Apply(r.Stderr.Bytes(), ctx))
+	if r.Files != nil {
+		files := spec.FileMap{}
+		for name, body := range r.Files {
+			files[string(n.Apply([]byte(name), ctx))] = string(n.Apply([]byte(body), ctx))
+		}
+		r.Files = files
+	}
+	if r.Removed != nil {
+		removed := make([]string, len(r.Removed))
+		for i, name := range r.Removed {
+			removed[i] = string(n.Apply([]byte(name), ctx))
+		}
+		r.Removed = removed
+	}
 }
 
 func workdir(b []byte, ctx Context) []byte {

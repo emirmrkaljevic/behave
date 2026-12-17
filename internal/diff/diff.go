@@ -4,6 +4,7 @@ package diff
 
 import (
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -19,7 +20,7 @@ type Options struct {
 
 // Mismatch describes one differing field.
 type Mismatch struct {
-	Field string // exit, stdout, stderr, timeout
+	Field string // exit, stdout, stderr, timeout, files
 	Text  string // human readable diff
 }
 
@@ -39,6 +40,41 @@ func Compare(want, got *spec.Result, o Options) []Mismatch {
 		if w, g := string(want.Stderr.Bytes()), string(got.Stderr.Bytes()); w != g {
 			ms = append(ms, Mismatch{"stderr", Lines(w, g)})
 		}
+	}
+	if want.Files != nil || want.Removed != nil {
+		ms = append(ms, compareFiles(want, got)...)
+	}
+	return ms
+}
+
+func compareFiles(want, got *spec.Result) []Mismatch {
+	var ms []Mismatch
+	names := map[string]bool{}
+	for k := range want.Files {
+		names[k] = true
+	}
+	for k := range got.Files {
+		names[k] = true
+	}
+	keys := make([]string, 0, len(names))
+	for k := range names {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		w, wok := want.Files[k]
+		g, gok := got.Files[k]
+		switch {
+		case !gok:
+			ms = append(ms, Mismatch{"files", fmt.Sprintf("file %s: not written", k)})
+		case !wok:
+			ms = append(ms, Mismatch{"files", fmt.Sprintf("file %s: written, not expected", k)})
+		case w != g:
+			ms = append(ms, Mismatch{"files", "file " + k + ":\n" + Lines(w, g)})
+		}
+	}
+	if w, g := strings.Join(want.Removed, " "), strings.Join(got.Removed, " "); w != g {
+		ms = append(ms, Mismatch{"files", fmt.Sprintf("removed: want [%s], got [%s]", w, g)})
 	}
 	return ms
 }

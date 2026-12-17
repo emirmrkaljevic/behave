@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -118,5 +119,36 @@ func TestRelativeCommandPath(t *testing.T) {
 	}
 	if got := string(o.Result.Stdout.Bytes()); got != "ok\n" {
 		t.Fatalf("stdout %q", got)
+	}
+}
+
+func TestRunTracksWrittenFiles(t *testing.T) {
+	c := &spec.Case{Args: []string{"-c", "printf new > out.txt; printf changed > a.txt; rm gone.txt; mkdir -p d; printf x > d/y; printf same > keep.txt"},
+		Files: map[string]string{"a.txt": "old", "gone.txt": "bye", "keep.txt": "same"}}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := o.Result
+	want := spec.FileMap{"out.txt": "new", "a.txt": "changed", "d/y": "x"}
+	if fmt.Sprint(r.Files) != fmt.Sprint(want) || fmt.Sprint(r.Removed) != "[gone.txt]" {
+		t.Fatalf("files %v removed %v", r.Files, r.Removed)
+	}
+}
+
+func TestRunNoFilesWhenNothingWritten(t *testing.T) {
+	c := &spec.Case{Args: []string{"in.txt"}, Files: map[string]string{"in.txt": "A"}}
+	o, err := Run("cat", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o.Result.Files != nil || o.Result.Removed != nil {
+		t.Fatalf("%v %v", o.Result.Files, o.Result.Removed)
+	}
+}
+
+func TestFileTextBinary(t *testing.T) {
+	if got := fileText([]byte{0xff, 0}); !strings.HasPrefix(got, "[binary, 2 bytes, sha256 ") {
+		t.Fatal(got)
 	}
 }

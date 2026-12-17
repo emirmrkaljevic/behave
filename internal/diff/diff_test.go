@@ -33,3 +33,20 @@ func TestBinaryRendering(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestCompareFiles(t *testing.T) {
+	want, got := r(0, "", ""), r(0, "", "")
+	if Compare(want, got, Options{}) != nil {
+		t.Fatal("no files on either side should match")
+	}
+	got.Files = spec.FileMap{"x00": "a\n"}
+	if Compare(want, got, Options{}) != nil {
+		t.Fatal("files are only compared when the expectation lists some")
+	}
+	want.Files = spec.FileMap{"x00": "b\n", "x01": "c\n"}
+	got.Removed = []string{"in"}
+	ms := Compare(want, got, Options{})
+	if len(ms) != 3 || !strings.Contains(ms[0].Text, "- b\n+ a\n") || !strings.Contains(ms[1].Text, "x01: not written") || !strings.Contains(ms[2].Text, "removed: want [], got [in]") {
+		t.Fatalf("%+v", ms)
+	}
+}

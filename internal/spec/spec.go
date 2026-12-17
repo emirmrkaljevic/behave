@@ -54,6 +54,11 @@ type Result struct {
 	TimedOut bool  `yaml:"timed_out,omitempty"`
 	Stdout   *Blob `yaml:"stdout"`
 	Stderr   *Blob `yaml:"stderr"`
+	// Files the command created or changed in the work dir, and the input
+	// files it removed. They are compared only when the expectation lists
+	// any, so specs recorded before file tracking replay unchanged.
+	Files   FileMap  `yaml:"files,omitempty"`
+	Removed []string `yaml:"removed,omitempty"`
 }
 
 // Blob is text stored readably in YAML, or base64 when it is not valid UTF-8.
