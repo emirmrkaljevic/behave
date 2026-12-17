@@ -19,3 +19,13 @@ expect:
     8
     24
   stderr: ""
+  files:
+    xx00: |
+      one
+      two
+    xx01: |
+      foo
+      three
+      foo
+      four
+      five

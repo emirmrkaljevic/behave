@@ -16,3 +16,11 @@ expect:
   exit: 0
   stdout: ""
   stderr: ""
+  files:
+    xx00: |
+      a
+      b
+    xx01: |
+      c
+      d
+      e

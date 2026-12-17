@@ -21,3 +21,14 @@ expect:
     10
     14
   stderr: ""
+  files:
+    xx00: |
+      one
+      two
+    xx01: |
+      foo
+      three
+    xx02: |
+      foo
+      four
+      five

@@ -15,3 +15,9 @@ expect:
     2
     3
   stderr: ""
+  files:
+    xx00: |
+      a
+    xx01: |-
+      b
+      c

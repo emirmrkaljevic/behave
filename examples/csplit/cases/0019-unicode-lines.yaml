@@ -16,3 +16,10 @@ expect:
     6
     6
   stderr: ""
+  files:
+    xx00: |
+      č
+      ć
+    xx01: |
+      š
+      đ

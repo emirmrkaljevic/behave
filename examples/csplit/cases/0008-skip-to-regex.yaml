@@ -18,3 +18,10 @@ expect:
   stdout: |
     24
   stderr: ""
+  files:
+    xx00: |
+      foo
+      three
+      foo
+      four
+      five

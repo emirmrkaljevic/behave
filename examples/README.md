@@ -869,12 +869,23 @@ Context splitting by line numbers and regexes: `/re/` with `+N`/`-N` offsets,
 `%re%` skips, `{N}` and `{*}` repeats, `-s`, `-z`, `-k`, `-f`, `-n` and `-b`
 naming options, stdin via `-`, input without a final newline, and the error
 paths (no match, line out of range or not increasing, bad repeat count, bad
-regex, bad suffix format, missing file or operand). Only stdout (the byte count
-of each piece) and stderr are compared, not the files csplit writes.
+regex, bad suffix format, missing file or operand). The cases that write pieces
+store them under `expect.files`, so `xx00`, `xx01` and the names from `-f`, `-n`
+and `-b` are compared along with the byte counts csplit prints.
 
 ```sh
 behave run examples/csplit
 # csplit vs csplit: 37/37 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.13.0 every piece csplit writes matches. The exit miss is
+`-b "%'x"`, which GNU rejects and uutils accepts (open as
+[uutils/coreutils#16350](https://github.com/uutils/coreutils/issues/16350));
+the rest is error wording:
+
+```sh
+behave diff examples/csplit --impl ./uutils/csplit
+# 22/37 (stderr 15, exit 1, stdout 1)
 ```
 
 ## `ptx/`: 36 recorded cases for GNU `ptx`

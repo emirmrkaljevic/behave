@@ -19,3 +19,11 @@ expect:
     4
     6
   stderr: ""
+  files:
+    xx000.txt: |
+      a
+      b
+    xx001.txt: |
+      c
+      d
+      e

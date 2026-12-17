@@ -20,3 +20,11 @@ expect:
     6
   stderr: |
     $CMD: ‘99’: line number out of range
+  files:
+    xx00: |
+      a
+      b
+    xx01: |
+      c
+      d
+      e
