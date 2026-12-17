@@ -211,3 +211,19 @@ func TestRunAndDiffUsage(t *testing.T) {
 		t.Fatalf("diff usage: %v", err)
 	}
 }
+
+func TestFileNote(t *testing.T) {
+	for _, tc := range []struct {
+		r    *spec.Result
+		want string
+	}{
+		{nil, ""},
+		{&spec.Result{}, ""},
+		{&spec.Result{Files: spec.FileMap{"a": "x"}}, ", 1 file written"},
+		{&spec.Result{Files: spec.FileMap{"a": "x", "b": "y"}, Removed: []string{"in"}}, ", 2 files written, 1 file removed"},
+	} {
+		if got := fileNote(tc.r); got != tc.want {
+			t.Errorf("fileNote(%+v) = %q, want %q", tc.r, got, tc.want)
+		}
+	}
+}

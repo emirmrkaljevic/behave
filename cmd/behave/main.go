@@ -310,8 +310,34 @@ func cmdAdd(args []string) error {
 	if c.Flaky {
 		flaky = ", flaky"
 	}
-	fmt.Printf("added %s (exit %d%s)\n", c.File, c.Expect.Exit, flaky)
+	fmt.Printf("added %s (exit %d%s%s)\n", c.File, c.Expect.Exit, flaky, fileNote(c.Expect))
 	return nil
+}
+
+// fileNote says how many files a recorded case wrote and removed, so add
+// shows that they are part of the expectation.
+func fileNote(r *spec.Result) string {
+	if r == nil {
+		return ""
+	}
+	var parts []string
+	if n := len(r.Files); n > 0 {
+		parts = append(parts, plural(n, "file")+" written")
+	}
+	if n := len(r.Removed); n > 0 {
+		parts = append(parts, plural(n, "file")+" removed")
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return ", " + strings.Join(parts, ", ")
+}
+
+func plural(n int, word string) string {
+	if n == 1 {
+		return "1 " + word
+	}
+	return fmt.Sprintf("%d %ss", n, word)
 }
 
 func cmdRun(args []string, needImpl bool) (int, error) {
