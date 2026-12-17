@@ -50,6 +50,13 @@ func TestServer(t *testing.T) {
 		t.Fatalf("exec: %+v", ex)
 	}
 
+	var wr ExecOut
+	call(t, cs, "behave_exec", map[string]any{"command": "sh", "args": []string{"-c", "printf hi > out.txt; rm in.txt"},
+		"files": map[string]string{"in.txt": "x\n", "keep.txt": "k\n"}}, &wr)
+	if len(wr.Files) != 1 || wr.Files["out.txt"] != "hi" || len(wr.Removed) != 1 || wr.Removed[0] != "in.txt" {
+		t.Fatalf("exec files: %+v", wr)
+	}
+
 	dir := filepath.Join(t.TempDir(), "spec")
 	var pr ProbeOut
 	call(t, cs, "behave_probe", map[string]any{"command": "wc", "dir": dir, "max": 40}, &pr)

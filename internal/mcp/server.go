@@ -58,11 +58,13 @@ type ExecIn struct {
 }
 
 type ExecOut struct {
-	Exit      int    `json:"exit"`
-	TimedOut  bool   `json:"timed_out,omitempty"`
-	Stdout    string `json:"stdout"`
-	Stderr    string `json:"stderr"`
-	ElapsedMS int64  `json:"elapsed_ms"`
+	Exit      int               `json:"exit"`
+	TimedOut  bool              `json:"timed_out,omitempty"`
+	Stdout    string            `json:"stdout"`
+	Stderr    string            `json:"stderr"`
+	Files     map[string]string `json:"files_written,omitempty" jsonschema:"files the command created or changed in the work dir, name to content"`
+	Removed   []string          `json:"files_removed,omitempty" jsonschema:"input files the command deleted"`
+	ElapsedMS int64             `json:"elapsed_ms"`
 }
 
 func execTool(_ context.Context, _ *mcp.CallToolRequest, in ExecIn) (*mcp.CallToolResult, ExecOut, error) {
@@ -78,7 +80,8 @@ func execTool(_ context.Context, _ *mcp.CallToolRequest, in ExecIn) (*mcp.CallTo
 		return nil, ExecOut{}, err
 	}
 	return nil, ExecOut{Exit: o.Result.Exit, TimedOut: o.Result.TimedOut, Stdout: clip(o.Result.Stdout.Bytes()),
-		Stderr: clip(o.Result.Stderr.Bytes()), ElapsedMS: o.Elapsed.Milliseconds()}, nil
+		Stderr: clip(o.Result.Stderr.Bytes()), Files: clipFiles(o.Result.Files), Removed: o.Result.Removed,
+		ElapsedMS: o.Elapsed.Milliseconds()}, nil
 }
 
 type ProbeIn struct {
@@ -148,13 +151,15 @@ type AddIn struct {
 }
 
 type CaseOut struct {
-	File   string   `json:"file"`
-	Name   string   `json:"name"`
-	Args   []string `json:"args"`
-	Exit   int      `json:"exit"`
-	Flaky  bool     `json:"flaky,omitempty"`
-	Stdout string   `json:"stdout,omitempty"`
-	Stderr string   `json:"stderr,omitempty"`
+	File    string            `json:"file"`
+	Name    string            `json:"name"`
+	Args    []string          `json:"args"`
+	Exit    int               `json:"exit"`
+	Flaky   bool              `json:"flaky,omitempty"`
+	Stdout  string            `json:"stdout,omitempty"`
+	Stderr  string            `json:"stderr,omitempty"`
+	Files   map[string]string `json:"files_written,omitempty"`
+	Removed []string          `json:"files_removed,omitempty"`
 }
 
 func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallToolResult, CaseOut, error) {
@@ -180,7 +185,8 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 		return nil, CaseOut{}, err
 	}
 	return nil, CaseOut{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Exit: c.Expect.Exit, Flaky: c.Flaky,
-		Stdout: clip(c.Expect.Stdout.Bytes()), Stderr: clip(c.Expect.Stderr.Bytes())}, nil
+		Stdout: clip(c.Expect.Stdout.Bytes()), Stderr: clip(c.Expect.Stderr.Bytes()),
+		Files: clipFiles(c.Expect.Files), Removed: c.Expect.Removed}, nil
 }
 
 type ListIn struct {
@@ -358,6 +364,18 @@ func has(xs []string, x string) bool {
 		}
 	}
 	return false
+}
+
+// clipFiles clips each written file the same way as stdout.
+func clipFiles(m spec.FileMap) map[string]string {
+	if len(m) == 0 {
+		return nil
+	}
+	out := make(map[string]string, len(m))
+	for name, text := range m {
+		out[name] = clip([]byte(text))
+	}
+	return out
 }
 
 func clip(b []byte) string {
