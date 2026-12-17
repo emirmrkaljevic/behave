@@ -17,3 +17,10 @@ expect:
     creating file 'x06'
     creating file 'x07'
   stderr: ""
+  files:
+    x05: |
+      a
+    x06: |
+      b
+    x07: |
+      c

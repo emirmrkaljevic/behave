@@ -9,3 +9,9 @@ expect:
   exit: 0
   stdout: ""
   stderr: ""
+  files:
+    xaa: ab
+    xab: cd
+    xac: ef
+    xad: gh
+    xae: ij

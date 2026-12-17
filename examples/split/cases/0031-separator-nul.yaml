@@ -15,3 +15,8 @@ expect:
     creating file 'xaa'
     creating file 'xab'
   stderr: ""
+  files:
+    xaa: |
+      [binary, 4 bytes, sha256 8fb20ef63ced4145fc2e983ffe597d1dcff39154c3bf21f0fa9dde6a0c50fdc9]
+    xab: |
+      [binary, 3 bytes, sha256 b6f9c4dc605e6ff306d0ec1650ca46797dfd774f615da2a5765d5bd415551086]

@@ -14,3 +14,12 @@ expect:
   exit: 0
   stdout: ""
   stderr: ""
+  files:
+    xaa: |
+      a
+      b
+    xab: |
+      c
+      d
+    xac: |
+      e

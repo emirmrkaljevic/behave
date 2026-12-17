@@ -12,3 +12,10 @@ expect:
   exit: 0
   stdout: ""
   stderr: ""
+  files:
+    xaa: |
+      a
+      b
+      c
+      d
+      e

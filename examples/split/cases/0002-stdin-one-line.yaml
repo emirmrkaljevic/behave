@@ -8,3 +8,6 @@ expect:
   exit: 0
   stdout: ""
   stderr: ""
+  files:
+    xaa: |
+      hello

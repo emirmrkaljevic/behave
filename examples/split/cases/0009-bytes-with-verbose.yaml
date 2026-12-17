@@ -14,3 +14,8 @@ expect:
     creating file 'xac'
     creating file 'xad'
   stderr: ""
+  files:
+    xaa: abc
+    xab: def
+    xac: ghi
+    xad: j

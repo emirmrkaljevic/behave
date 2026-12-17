@@ -824,11 +824,24 @@ Line/byte/`-C` splits, `-n` chunk modes that write to stdout (`K/N`, `l/K/N`,
 custom prefix, `--filter=cat`, record separators (`-t`, NUL), `--verbose`
 diagnostics, `-e` elide-empty, file and stdin/`-` inputs, `--`, and the common
 error paths (zero/invalid sizes, missing file, bad chunk number, unknown
-options). Recorded with GNU coreutils 9.12 (9.7 passes too).
+options). Recorded with GNU coreutils 9.12 (9.7 passes too). The 21 cases that
+write pieces store them under `expect.files`, so the names and contents of
+`xaa`, `xab` and so on are compared, not only what split prints.
 
 ```sh
 behave run examples/split
 # split vs split: 40/40 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.13.0 every piece split writes matches. One stdout miss is
+`--verbose` printing nothing with `-n 3` (open as
+[uutils/coreutils#15583](https://github.com/uutils/coreutils/issues/15583));
+the other 9 are error wording (quote style and the clap message for an unknown
+option):
+
+```sh
+behave diff examples/split --impl ./uutils/split
+# 30/40 (stderr 9, stdout 1)
 ```
 
 

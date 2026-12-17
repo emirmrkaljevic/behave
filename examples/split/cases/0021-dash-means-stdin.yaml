@@ -16,3 +16,9 @@ expect:
     creating file 'xaa'
     creating file 'xab'
   stderr: ""
+  files:
+    xaa: |
+      a
+      b
+    xab: |
+      c
