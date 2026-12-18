@@ -262,15 +262,17 @@ func cmdAdd(args []string) error {
 	fs := flag.NewFlagSet("add", flag.ContinueOnError)
 	name := fs.String("name", "", "case name")
 	stdin := fs.String("stdin", "", "stdin content")
-	var files multi
+	var files, envs, tags multi
 	fs.Var(&files, "file", "input file NAME=CONTENT, repeatable")
+	fs.Var(&envs, "env", "environment variable KEY=VALUE, repeatable")
+	fs.Var(&tags, "tag", "tag to attach to the case, repeatable")
 	runs := fs.Int("runs", engine.DefaultRuns, "run the case this many times; any difference marks it flaky")
 	rest, err := parse(fs, args)
 	if err != nil {
 		return err
 	}
 	if len(rest) < 1 || rest[0] == "--" {
-		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--runs N] -- ARGS...")
+		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--env K=V] [--tag T] [--runs N] -- ARGS...")
 	}
 	if err := checkRuns(*runs); err != nil {
 		return err
@@ -284,6 +286,11 @@ func cmdAdd(args []string) error {
 		cargs = cargs[1:]
 	}
 	c := &spec.Case{Name: *name, Args: append([]string{}, cargs...), Tags: []string{"manual"}}
+	for _, t := range tags {
+		if t != "" && !contains(c.Tags, t) {
+			c.Tags = append(c.Tags, t)
+		}
+	}
 	if c.Name == "" {
 		c.Name = "manual " + strings.Join(cargs, " ")
 	}
@@ -299,6 +306,16 @@ func cmdAdd(args []string) error {
 			c.Files = map[string]string{}
 		}
 		c.Files[k] = v
+	}
+	for _, e := range envs {
+		k, v, ok := strings.Cut(e, "=")
+		if !ok || k == "" {
+			return fmt.Errorf("--env %q: want KEY=VALUE", e)
+		}
+		if c.Env == nil {
+			c.Env = map[string]string{}
+		}
+		c.Env[k] = v
 	}
 	if err := s.SaveCase(c); err != nil {
 		return err

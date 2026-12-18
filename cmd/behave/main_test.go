@@ -227,3 +227,53 @@ func TestFileNote(t *testing.T) {
 		}
 	}
 }
+
+func TestCmdAddEnvAndTags(t *testing.T) {
+	dir := t.TempDir()
+	sp := &spec.Spec{
+		Dir:  dir,
+		Meta: spec.Meta{Command: "sh"},
+	}
+	if err := sp.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	out, err := captureStdout(t, func() error {
+		return cmdAdd([]string{
+			dir,
+			"--name", "print env",
+			"--env", "GREETING=hello=world",
+			"--tag", "env-test",
+			"--tag", "manual",
+			"--tag", "env-test",
+			"--", "-c", "printf '%s' \"$GREETING\"",
+		})
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out, "exit 0") {
+		t.Fatalf("unexpected add output: %q", out)
+	}
+	loaded, err := spec.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(loaded.Cases) != 1 {
+		t.Fatalf("expected 1 case, got %d", len(loaded.Cases))
+	}
+	c := loaded.Cases[0]
+	if c.Env["GREETING"] != "hello=world" {
+		t.Fatalf("env = %v", c.Env)
+	}
+	if got := strings.Join(c.Tags, ","); got != "manual,env-test" {
+		t.Fatalf("tags = %q, want manual,env-test", got)
+	}
+	if got := string(c.Expect.Stdout.Bytes()); got != "hello=world" {
+		t.Fatalf("stdout = %q, want hello=world", got)
+	}
+	for _, bad := range []string{"NOEQUALS", "=val"} {
+		if err := cmdAdd([]string{dir, "--env", bad, "--", "-c", "true"}); err == nil {
+			t.Fatalf("--env %q should fail", bad)
+		}
+	}
+}

@@ -10,6 +10,8 @@ import (
 	"testing"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+
+	"github.com/emirmrkaljevic/behave/internal/spec"
 )
 
 func call(t *testing.T, cs *mcp.ClientSession, name string, args map[string]any, out any) {
@@ -178,5 +180,51 @@ func TestRunsArg(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(tmp, "bad")); err == nil {
 		t.Fatal("a rejected probe still wrote a spec")
+	}
+}
+
+func TestExecAndAddEnvTags(t *testing.T) {
+	ctx := context.Background()
+	st, ct := mcp.NewInMemoryTransports()
+	if _, err := NewServer("test").Connect(ctx, st, nil); err != nil {
+		t.Fatal(err)
+	}
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "t", Version: "0"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cs.Close()
+
+	var ex ExecOut
+	call(t, cs, "behave_exec", map[string]any{
+		"command": "sh",
+		"args":    []string{"-c", "printf '%s' \"$FOO\""},
+		"env":     map[string]string{"FOO": "bar"},
+	}, &ex)
+	if ex.Exit != 0 || ex.Stdout != "bar" {
+		t.Fatalf("exec with env: %+v", ex)
+	}
+
+	dir := t.TempDir()
+	sp := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "sh"}}
+	if err := sp.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	var added CaseOut
+	call(t, cs, "behave_add_case", map[string]any{
+		"dir":  dir,
+		"name": "env case",
+		"args": []string{"-c", "printf '%s' \"$FOO\""},
+		"env":  map[string]string{"FOO": "baz"},
+		"tags": []string{"custom", "manual", "custom"},
+	}, &added)
+	if added.Exit != 0 || added.Stdout != "baz" {
+		t.Fatalf("add with env: %+v", added)
+	}
+
+	var listed ListOut
+	call(t, cs, "behave_list_cases", map[string]any{"dir": dir, "tag": "custom"}, &listed)
+	if listed.Total != 1 || listed.Cases[0].Name != "env case" {
+		t.Fatalf("list by custom tag: %+v", listed)
 	}
 }
