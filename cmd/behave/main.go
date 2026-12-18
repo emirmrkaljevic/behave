@@ -214,6 +214,10 @@ func cmdRecord(args []string) error {
 	fs := flag.NewFlagSet("record", flag.ContinueOnError)
 	missing := fs.Bool("missing", false, "only record cases without expectations")
 	runs := fs.Int("runs", engine.DefaultRuns, "run each case this many times; any difference marks it flaky")
+	var tags, skipTags multi
+	fs.Var(&tags, "tag", "only record cases with this tag, repeatable")
+	fs.Var(&skipTags, "skip-tag", "skip cases with this tag, repeatable")
+	caseRe := fs.String("case", "", "only record cases whose name or file name matches this regexp")
 	pos, err := parse(fs, args)
 	if err != nil {
 		return err
@@ -222,13 +226,21 @@ func cmdRecord(args []string) error {
 		return err
 	}
 	if len(pos) != 1 {
-		return errors.New("usage: behave record <spec-dir>")
+		return errors.New("usage: behave record <spec-dir> [--missing] [--runs N] [--tag T] [--skip-tag T] [--case regexp]")
 	}
 	s, err := spec.Load(pos[0])
 	if err != nil {
 		return err
 	}
-	st, err := engine.Record(s, engine.RecordOptions{OnlyMissing: *missing, Runs: *runs})
+	partial := len(tags) > 0 || len(skipTags) > 0 || *caseRe != ""
+	s.Cases = filterCases(s.Cases, tags, skipTags)
+	if *caseRe != "" {
+		s.Cases, err = spec.SelectCases(s.Cases, *caseRe)
+		if err != nil {
+			return err
+		}
+	}
+	st, err := engine.Record(s, engine.RecordOptions{OnlyMissing: *missing, Partial: partial, Runs: *runs})
 	if err != nil {
 		return err
 	}

@@ -106,6 +106,8 @@ func CheckRuns(n int) error {
 type RecordOptions struct {
 	// OnlyMissing records only cases that have no expectation yet.
 	OnlyMissing bool
+	// Partial avoids overwriting recorded_from when only a subset of cases is recorded.
+	Partial bool
 	// Runs is how many times each case runs; 0 means DefaultRuns and 1
 	// turns flaky detection off.
 	Runs int
@@ -189,7 +191,7 @@ func Record(s *spec.Spec, o RecordOptions) (RecordStats, error) {
 			return st, err
 		}
 	}
-	if v := VersionLine(s.Meta.Command); v != "" && (!onlyMissing || s.Meta.RecordedFrom == "") && v != s.Meta.RecordedFrom {
+	if v := VersionLine(s.Meta.Command); v != "" && ((!onlyMissing && !o.Partial) || s.Meta.RecordedFrom == "") && v != s.Meta.RecordedFrom {
 		s.Meta.RecordedFrom = v
 		if err := s.SaveMeta(); err != nil {
 			return st, err

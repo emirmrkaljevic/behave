@@ -277,3 +277,63 @@ func TestCmdAddEnvAndTags(t *testing.T) {
 		}
 	}
 }
+
+func TestCmdRecordSubset(t *testing.T) {
+	dir := t.TempDir()
+	sp := &spec.Spec{
+		Dir:  dir,
+		Meta: spec.Meta{Command: "printf", RecordedFrom: "recorded-before"},
+	}
+	if err := sp.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	cases := []*spec.Case{
+		{Name: "alpha", Args: []string{"new-alpha"}, Tags: []string{"a"}, Expect: &spec.Result{Stdout: spec.NewBlob([]byte("old-alpha"))}},
+		{Name: "beta", Args: []string{"new-beta"}, Tags: []string{"b"}, Expect: &spec.Result{Stdout: spec.NewBlob([]byte("old-beta"))}},
+		{Name: "gamma", Args: []string{"new-gamma"}, Tags: []string{"a", "skipme"}, Expect: &spec.Result{Stdout: spec.NewBlob([]byte("old-gamma"))}},
+	}
+	for _, c := range cases {
+		if err := sp.SaveCase(c); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	out, err := captureStdout(t, func() error {
+		return cmdRecord([]string{dir, "--tag", "a", "--skip-tag", "skipme", "--runs", "1"})
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out, "recorded 1 cases") {
+		t.Fatalf("unexpected output: %q", out)
+	}
+	loaded, err := spec.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if loaded.Meta.RecordedFrom != "recorded-before" {
+		t.Fatalf("partial record changed recorded_from to %q", loaded.Meta.RecordedFrom)
+	}
+	want := []string{"new-alpha", "old-beta", "old-gamma"}
+	for i, w := range want {
+		if got := string(loaded.Cases[i].Expect.Stdout.Bytes()); got != w {
+			t.Errorf("case %d stdout = %q, want %q", i, got, w)
+		}
+	}
+
+	if _, err := captureStdout(t, func() error {
+		return cmdRecord([]string{dir, "--case", "^beta$", "--runs", "1"})
+	}); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err = spec.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(loaded.Cases[1].Expect.Stdout.Bytes()); got != "new-beta" {
+		t.Fatalf("beta stdout = %q, want new-beta", got)
+	}
+	if got := string(loaded.Cases[2].Expect.Stdout.Bytes()); got != "old-gamma" {
+		t.Fatalf("gamma stdout = %q, want old-gamma", got)
+	}
+}
