@@ -1,0 +1,13 @@
+name: neither size nor reference
+args:
+  - f
+files:
+  f: abc
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: you must specify either ‘--size’ or ‘--reference’
+    Try '$CMD --help' for more information.

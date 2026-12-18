@@ -1,0 +1,12 @@
+name: no-create skips missing file
+args:
+  - -c
+  - -s
+  - "5"
+  - missing
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

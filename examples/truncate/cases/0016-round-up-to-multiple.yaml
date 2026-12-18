@@ -1,0 +1,16 @@
+name: round up to multiple
+args:
+  - -s
+  - '%4'
+  - f
+files:
+  f: abcdefghij
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    f: |
+      [binary, 12 bytes, sha256 8a873f0d0f45bb23088bc3d54f14fc433f4d6a4e840a5814b27b89507af974fa]

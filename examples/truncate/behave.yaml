@@ -1,0 +1,7 @@
+command: truncate
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+recorded_from: truncate (GNU coreutils) 9.7

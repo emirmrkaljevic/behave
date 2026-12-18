@@ -1,0 +1,15 @@
+name: shrink to zero
+args:
+  - -s
+  - "0"
+  - f
+files:
+  f: abcdefghij
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    f: ""

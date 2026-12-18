@@ -1,0 +1,13 @@
+name: create empty file
+args:
+  - -s
+  - "0"
+  - new
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    new: ""

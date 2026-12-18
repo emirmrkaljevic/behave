@@ -1,0 +1,16 @@
+name: dash filename after double-dash
+args:
+  - -s
+  - "2"
+  - --
+  - -s
+files:
+  -s: abcdef
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    -s: ab

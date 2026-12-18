@@ -1,0 +1,16 @@
+name: relative extend +N
+args:
+  - -s
+  - "+4"
+  - f
+files:
+  f: abcd
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    f: |
+      [binary, 8 bytes, sha256 868e9844d034d44aaeba4b4f6c0af05c6991647ec276d1c51032996f9e73528e]

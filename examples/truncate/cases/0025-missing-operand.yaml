@@ -1,0 +1,12 @@
+name: missing operand
+args:
+  - -s
+  - "5"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing file operand
+    Try '$CMD --help' for more information.

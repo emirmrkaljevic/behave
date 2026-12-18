@@ -1,0 +1,14 @@
+name: invalid size
+args:
+  - -s
+  - abc
+  - f
+files:
+  f: abc
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: Invalid number: ‘abc’

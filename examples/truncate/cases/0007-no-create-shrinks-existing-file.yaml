@@ -1,0 +1,16 @@
+name: no-create shrinks existing file
+args:
+  - -c
+  - -s
+  - "4"
+  - f
+files:
+  f: abcdefghij
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    f: abcd

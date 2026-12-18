@@ -1,0 +1,14 @@
+name: binary unit suffix 1K
+args:
+  - -s
+  - 1K
+  - new
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    new: |
+      [binary, 1024 bytes, sha256 5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef]

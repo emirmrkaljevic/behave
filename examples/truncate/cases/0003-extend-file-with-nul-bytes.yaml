@@ -1,0 +1,16 @@
+name: extend file with nul bytes
+args:
+  - -s
+  - "8"
+  - f
+files:
+  f: abc
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    f: |
+      [binary, 8 bytes, sha256 ce3172860f253e5bfdc1556198b48076f408dd224a83bbb75bd97a5f80374efd]

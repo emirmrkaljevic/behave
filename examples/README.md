@@ -1266,3 +1266,28 @@ the name, so that one is new in 0.13.0.
 behave diff examples/stat --impl ./uutils/stat
 # 21/25 (stderr 2, stdout 2)
 ```
+
+## `truncate/`: 27 recorded cases for GNU `truncate`
+
+Shrinking and zero-extending existing files, creating new files, `-c` (`--no-create`),
+relative sizes (`+N`, `-N`, clamping at 0), at-most (`<N`), at-least (`>N`), rounding to
+multiples (`/N`, `%N`), `-r` reference files with and without relative offsets, `1K` vs
+`1KB` unit suffixes, multiple files, `--` for a `-s` filename, and error paths. Each case
+records the resized or created file contents under `expect.files` (NUL-extended files as
+size and SHA-256). Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/truncate
+# truncate vs truncate: 27/27 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 23/27 match; all four differences are stderr wording
+(one curly vs straight quote on an invalid size and three clap usage errors). Every
+written file matches, and `--ignore-stderr` passes 27/27.
+
+```sh
+behave diff examples/truncate --impl ./uutils/truncate
+# 23/27 (stderr 4)
+behave diff examples/truncate --impl ./uutils/truncate --ignore-stderr
+# 27/27
+```

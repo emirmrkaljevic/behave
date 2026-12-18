@@ -1,0 +1,16 @@
+name: reference file size
+args:
+  - -r
+  - ref
+  - target
+files:
+  ref: "1234"
+  target: abcdefghij
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    target: abcd

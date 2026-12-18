@@ -1,0 +1,13 @@
+name: at least leaves larger file
+args:
+  - -s
+  - '>3'
+  - f
+files:
+  f: abcdefghij
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

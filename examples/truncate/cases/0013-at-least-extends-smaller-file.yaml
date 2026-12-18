@@ -1,0 +1,16 @@
+name: at least extends smaller file
+args:
+  - -s
+  - '>10'
+  - f
+files:
+  f: abcde
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    f: |
+      [binary, 10 bytes, sha256 6784700b2dca7b5e8835809fbb32ddfda034ad99efd3c83f3e0a8df3867857c7]

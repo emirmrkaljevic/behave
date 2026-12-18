@@ -1,0 +1,15 @@
+name: shrink existing file
+args:
+  - -s
+  - "5"
+  - f
+files:
+  f: abcdefghij
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    f: abcde

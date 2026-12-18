@@ -1,0 +1,15 @@
+name: relative shrink past zero clamps to 0
+args:
+  - -s
+  - "-100"
+  - f
+files:
+  f: abc
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    f: ""

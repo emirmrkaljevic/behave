@@ -1,0 +1,13 @@
+name: at most leaves smaller file
+args:
+  - -s
+  - <20
+  - f
+files:
+  f: abcde
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
