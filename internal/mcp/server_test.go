@@ -228,3 +228,80 @@ func TestExecAndAddEnvTags(t *testing.T) {
 		t.Fatalf("list by custom tag: %+v", listed)
 	}
 }
+
+func TestDiffTagsNormalizerFixesAndListFilters(t *testing.T) {
+	ctx := context.Background()
+	st, ct := mcp.NewInMemoryTransports()
+	if _, err := NewServer("test").Connect(ctx, st, nil); err != nil {
+		t.Fatal(err)
+	}
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "t", Version: "0"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cs.Close()
+
+	dir := t.TempDir()
+	sp := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "sh"}}
+	if err := sp.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+
+	// One recorded case tagged "fast", one recorded case tagged "slow" that
+	// prints a UUID (so replaying a different UUID triggers normalizer_fixes),
+	// one flaky case, and one unrecorded case.
+	if err := sp.SaveCase(&spec.Case{
+		Name:   "fast ok",
+		Args:   []string{"-c", "echo ok"},
+		Tags:   []string{"fast"},
+		Expect: &spec.Result{Exit: 0, Stdout: spec.NewBlob([]byte("ok\n"))},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := sp.SaveCase(&spec.Case{
+		Name:   "uuid diff",
+		Args:   []string{"-c", "echo 11111111-2222-3333-4444-555555555555"},
+		Tags:   []string{"slow"},
+		Expect: &spec.Result{Exit: 0, Stdout: spec.NewBlob([]byte("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\n"))},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := sp.SaveCase(&spec.Case{
+		Name:   "flaky case",
+		Args:   []string{"-c", "echo x"},
+		Flaky:  true,
+		Expect: &spec.Result{Exit: 0, Stdout: spec.NewBlob([]byte("x\n"))},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := sp.SaveCase(&spec.Case{
+		Name: "unrecorded case",
+		Args: []string{"-c", "echo pending"},
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	var flakyList ListOut
+	call(t, cs, "behave_list_cases", map[string]any{"dir": dir, "flaky": true}, &flakyList)
+	if flakyList.Total != 1 || flakyList.Cases[0].Name != "flaky case" || !flakyList.Cases[0].Flaky {
+		t.Fatalf("list flaky: %+v", flakyList)
+	}
+
+	var unrecList ListOut
+	call(t, cs, "behave_list_cases", map[string]any{"dir": dir, "unrecorded": true}, &unrecList)
+	if unrecList.Total != 1 || unrecList.Cases[0].Name != "unrecorded case" || !unrecList.Cases[0].Unrecorded {
+		t.Fatalf("list unrecorded: %+v", unrecList)
+	}
+
+	var fastDiff DiffOut
+	call(t, cs, "behave_diff", map[string]any{"dir": dir, "tags": []string{"fast"}}, &fastDiff)
+	if fastDiff.Pass != 1 || fastDiff.Fail != 0 || fastDiff.Skip != 0 {
+		t.Fatalf("diff tags=[fast]: %+v", fastDiff)
+	}
+
+	var uuidDiff DiffOut
+	call(t, cs, "behave_diff", map[string]any{"dir": dir, "tags": []string{"slow"}}, &uuidDiff)
+	if uuidDiff.Fail != 1 || uuidDiff.NormalizerFixes["uuid"] != 1 {
+		t.Fatalf("diff normalizer_fixes: %+v", uuidDiff)
+	}
+}

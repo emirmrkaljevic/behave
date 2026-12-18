@@ -154,15 +154,16 @@ type AddIn struct {
 }
 
 type CaseOut struct {
-	File    string            `json:"file"`
-	Name    string            `json:"name"`
-	Args    []string          `json:"args"`
-	Exit    int               `json:"exit"`
-	Flaky   bool              `json:"flaky,omitempty"`
-	Stdout  string            `json:"stdout,omitempty"`
-	Stderr  string            `json:"stderr,omitempty"`
-	Files   map[string]string `json:"files_written,omitempty"`
-	Removed []string          `json:"files_removed,omitempty"`
+	File       string            `json:"file"`
+	Name       string            `json:"name"`
+	Args       []string          `json:"args"`
+	Exit       int               `json:"exit"`
+	Flaky      bool              `json:"flaky,omitempty"`
+	Unrecorded bool              `json:"unrecorded,omitempty"`
+	Stdout     string            `json:"stdout,omitempty"`
+	Stderr     string            `json:"stderr,omitempty"`
+	Files      map[string]string `json:"files_written,omitempty"`
+	Removed    []string          `json:"files_removed,omitempty"`
 }
 
 func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallToolResult, CaseOut, error) {
@@ -198,8 +199,10 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 }
 
 type ListIn struct {
-	Dir string `json:"dir" jsonschema:"spec directory"`
-	Tag string `json:"tag,omitempty" jsonschema:"only cases with this tag, e.g. flag:--sort or manual"`
+	Dir        string `json:"dir" jsonschema:"spec directory"`
+	Tag        string `json:"tag,omitempty" jsonschema:"only cases with this tag, e.g. flag:--sort or manual"`
+	Flaky      bool   `json:"flaky,omitempty" jsonschema:"only cases marked flaky"`
+	Unrecorded bool   `json:"unrecorded,omitempty" jsonschema:"only cases with no recorded expectations"`
 }
 
 type ListOut struct {
@@ -218,7 +221,10 @@ func listTool(_ context.Context, _ *mcp.CallToolRequest, in ListIn) (*mcp.CallTo
 		if in.Tag != "" && !has(c.Tags, in.Tag) {
 			continue
 		}
-		co := CaseOut{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Flaky: c.Flaky}
+		if (in.Flaky && !c.Flaky) || (in.Unrecorded && c.Expect != nil) {
+			continue
+		}
+		co := CaseOut{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Flaky: c.Flaky, Unrecorded: c.Expect == nil}
 		if c.Expect != nil {
 			co.Exit = c.Expect.Exit
 		}
@@ -233,6 +239,7 @@ type DiffIn struct {
 	Impl         string   `json:"impl,omitempty" jsonschema:"implementation to test, optionally with leading arguments (e.g. busybox sed); empty replays the recorded command"`
 	IgnoreStderr bool     `json:"ignore_stderr,omitempty" jsonschema:"do not compare stderr"`
 	IgnoreExit   bool     `json:"ignore_exit,omitempty" jsonschema:"do not compare exit codes"`
+	Tags         []string `json:"tags,omitempty" jsonschema:"only run cases with any of these tags, e.g. manual"`
 	SkipTags     []string `json:"skip_tags,omitempty" jsonschema:"skip cases with these tags, e.g. meta"`
 	Case         string   `json:"case,omitempty" jsonschema:"only cases whose name or file name matches this regexp, e.g. ^0051-"`
 	MaxFailures  int      `json:"max_failures,omitempty" jsonschema:"failing cases to include in detail (default 10)"`
@@ -246,13 +253,14 @@ type Failure struct {
 }
 
 type DiffOut struct {
-	Pass     int            `json:"pass"`
-	Fail     int            `json:"fail"`
-	Skip     int            `json:"skip"`
-	Errors   int            `json:"errors"`
-	ByField  map[string]int `json:"by_field"`
-	Failures []Failure      `json:"failures"`
-	Summary  string         `json:"summary"`
+	Pass            int            `json:"pass"`
+	Fail            int            `json:"fail"`
+	Skip            int            `json:"skip"`
+	Errors          int            `json:"errors"`
+	ByField         map[string]int `json:"by_field"`
+	NormalizerFixes map[string]int `json:"normalizer_fixes,omitempty"`
+	Failures        []Failure      `json:"failures"`
+	Summary         string         `json:"summary"`
 }
 
 func diffTool(_ context.Context, _ *mcp.CallToolRequest, in DiffIn) (*mcp.CallToolResult, DiffOut, error) {
@@ -260,16 +268,16 @@ func diffTool(_ context.Context, _ *mcp.CallToolRequest, in DiffIn) (*mcp.CallTo
 	if err != nil {
 		return nil, DiffOut{}, err
 	}
-	if len(in.SkipTags) > 0 {
+	if len(in.Tags) > 0 || len(in.SkipTags) > 0 {
 		var keep []*spec.Case
 		for _, c := range s.Cases {
-			skip := false
-			for _, t := range in.SkipTags {
-				skip = skip || has(c.Tags, t)
+			if len(in.Tags) > 0 && !hasAny(c.Tags, in.Tags) {
+				continue
 			}
-			if !skip {
-				keep = append(keep, c)
+			if hasAny(c.Tags, in.SkipTags) {
+				continue
 			}
+			keep = append(keep, c)
 		}
 		s.Cases = keep
 	}
@@ -286,7 +294,7 @@ func diffTool(_ context.Context, _ *mcp.CallToolRequest, in DiffIn) (*mcp.CallTo
 	if max <= 0 {
 		max = 10
 	}
-	out := DiffOut{Pass: rep.Pass, Fail: rep.Fail, Skip: rep.Skip, Errors: rep.Error, ByField: rep.ByField, Failures: []Failure{}}
+	out := DiffOut{Pass: rep.Pass, Fail: rep.Fail, Skip: rep.Skip, Errors: rep.Error, ByField: rep.ByField, NormalizerFixes: rep.Fixes, Failures: []Failure{}}
 	for _, r := range rep.Results {
 		if len(out.Failures) == max {
 			break
@@ -368,6 +376,15 @@ func runsArg(p *int) (int, error) {
 func has(xs []string, x string) bool {
 	for _, y := range xs {
 		if y == x {
+			return true
+		}
+	}
+	return false
+}
+
+func hasAny(xs, want []string) bool {
+	for _, w := range want {
+		if has(xs, w) {
 			return true
 		}
 	}
