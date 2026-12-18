@@ -121,14 +121,19 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 // MaxFileBytes caps how much of one written file is kept in a result.
 const MaxFileBytes = 64 << 10
 
-// changedFiles lists the regular files in wd that are new or differ from the
-// case's input files, and the input files that are gone. Binary content is
-// kept as its size and SHA-256 so a spec stays readable.
+// changedFiles lists the regular files and symlinks in wd that are new or
+// differ from the case's input files, and the input files that are gone.
+// Binary content is kept as its size and SHA-256, and symlinks as their link
+// target, so a spec stays readable.
 func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) {
 	var files spec.FileMap
 	seen := map[string]bool{}
 	filepath.WalkDir(wd, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || !d.Type().IsRegular() {
+		if err != nil {
+			return nil
+		}
+		typ := d.Type()
+		if !typ.IsRegular() && typ&fs.ModeSymlink == 0 {
 			return nil
 		}
 		rel, err := filepath.Rel(wd, p)
@@ -137,6 +142,17 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 		}
 		rel = filepath.ToSlash(rel)
 		seen[rel] = true
+		if typ&fs.ModeSymlink != 0 {
+			target, err := os.Readlink(p)
+			if err != nil {
+				return nil
+			}
+			if files == nil {
+				files = spec.FileMap{}
+			}
+			files[rel] = fmt.Sprintf("[symlink -> %s]\n", target)
+			return nil
+		}
 		b, err := os.ReadFile(p)
 		if err != nil {
 			return nil
@@ -153,7 +169,7 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 	var removed []string
 	for name := range inputs {
 		if !seen[name] {
-			if fi, err := os.Lstat(filepath.Join(wd, filepath.FromSlash(name))); err == nil && fi.Mode().IsRegular() {
+			if fi, err := os.Lstat(filepath.Join(wd, filepath.FromSlash(name))); err == nil && (fi.Mode().IsRegular() || fi.Mode()&os.ModeSymlink != 0) {
 				continue
 			}
 			removed = append(removed, name)

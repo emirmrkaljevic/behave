@@ -152,3 +152,22 @@ func TestFileTextBinary(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestRunTracksSymlinks(t *testing.T) {
+	c := &spec.Case{
+		Args:  []string{"-c", "ln -s a.txt link; ln -s missing dangling; ln -sf a.txt replace.txt"},
+		Files: map[string]string{"a.txt": "hello", "replace.txt": "old"},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := spec.FileMap{
+		"link":        "[symlink -> a.txt]\n",
+		"dangling":    "[symlink -> missing]\n",
+		"replace.txt": "[symlink -> a.txt]\n",
+	}
+	if fmt.Sprint(o.Result.Files) != fmt.Sprint(want) || o.Result.Removed != nil {
+		t.Fatalf("files %v removed %v", o.Result.Files, o.Result.Removed)
+	}
+}
