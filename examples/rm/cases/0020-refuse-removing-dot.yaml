@@ -1,0 +1,11 @@
+name: refuse removing dot
+args:
+  - -r
+  - .
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: refusing to remove '.' or '..' directory: skipping '.'

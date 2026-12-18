@@ -1,0 +1,16 @@
+name: remove single file
+args:
+  - a
+files:
+  a: |
+    one
+  keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a

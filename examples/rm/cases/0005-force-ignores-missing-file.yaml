@@ -1,0 +1,13 @@
+name: force ignores missing file
+args:
+  - -f
+  - missing
+files:
+  keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

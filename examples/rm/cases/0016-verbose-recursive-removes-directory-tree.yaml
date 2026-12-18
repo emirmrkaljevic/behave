@@ -1,0 +1,18 @@
+name: verbose recursive removes directory tree
+args:
+  - -rv
+  - dir
+files:
+  dir/sub/b: |
+    2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    removed 'dir/sub/b'
+    removed directory 'dir/sub'
+    removed directory 'dir'
+  stderr: ""
+  removed:
+    - dir/sub/b

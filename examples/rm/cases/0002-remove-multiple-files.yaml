@@ -1,0 +1,20 @@
+name: remove multiple files
+args:
+  - a
+  - b
+files:
+  a: |
+    1
+  b: |
+    2
+  keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a
+    - b

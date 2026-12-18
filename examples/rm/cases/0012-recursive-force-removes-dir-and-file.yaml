@@ -1,0 +1,21 @@
+name: recursive force removes dir and file
+args:
+  - -rf
+  - dir
+  - a
+files:
+  a: |
+    2
+  dir/x: |
+    1
+  keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a
+    - dir/x

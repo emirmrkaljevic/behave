@@ -1,0 +1,20 @@
+name: recursive -R removes directory tree
+args:
+  - -R
+  - dir
+files:
+  dir/a: |
+    1
+  dir/sub/b: |
+    2
+  keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - dir/a
+    - dir/sub/b

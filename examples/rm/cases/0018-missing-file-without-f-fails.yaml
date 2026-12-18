@@ -1,0 +1,10 @@
+name: missing file without -f fails
+args:
+  - missing
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot remove 'missing': No such file or directory

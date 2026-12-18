@@ -1,0 +1,10 @@
+name: recursive force ignores missing
+args:
+  - -rf
+  - missing
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

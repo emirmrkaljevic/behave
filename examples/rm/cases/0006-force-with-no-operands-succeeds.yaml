@@ -1,0 +1,9 @@
+name: force with no operands succeeds
+args:
+  - -f
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

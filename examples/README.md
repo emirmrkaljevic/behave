@@ -1342,3 +1342,27 @@ behave diff examples/cp --impl ./uutils/cp
 behave diff examples/cp --impl ./uutils/cp --ignore-stderr
 # 29/29
 ```
+
+## `rm/`: 22 recorded cases for GNU `rm`
+
+Removing single and multiple files, mixed existing and missing operands, `-f` (existing,
+missing, and no operands), recursive directory removal (`-r`, `-R`, `-rf`), `-d`
+(regular file and non-empty directory error), `-v` and `-rv`, `--` for a `-f`
+filename, refusing `.`, and error paths. Each case records the deleted files under
+`expect.removed`. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/rm
+# rm vs rm: 22/22 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0 and 0.13.0, 21/22 match; the only difference is clap's
+unknown-option error wording. Every removed file matches, and `--ignore-stderr` passes
+22/22 on both.
+
+```sh
+behave diff examples/rm --impl ./uutils/rm
+# 21/22 (stderr 1)
+behave diff examples/rm --impl ./uutils/rm --ignore-stderr
+# 22/22
+```

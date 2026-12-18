@@ -1,0 +1,17 @@
+name: dash filename after double dash
+args:
+  - --
+  - -f
+files:
+  -f: |
+    dash
+  keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - -f
