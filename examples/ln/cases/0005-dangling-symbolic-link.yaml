@@ -1,0 +1,14 @@
+name: dangling symbolic link
+args:
+  - -s
+  - missing.txt
+  - link
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    link: |
+      [symlink -> missing.txt]

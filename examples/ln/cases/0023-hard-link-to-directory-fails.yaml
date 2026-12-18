@@ -1,0 +1,14 @@
+name: hard link to directory fails
+args:
+  - dir
+  - link
+files:
+  dir/keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: dir: hard link not allowed for directory

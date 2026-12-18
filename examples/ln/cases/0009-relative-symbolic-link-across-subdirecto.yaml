@@ -1,0 +1,19 @@
+name: relative symbolic link across subdirectories
+args:
+  - -sr
+  - d1/a.txt
+  - d2/link
+files:
+  d1/a.txt: |
+    alpha
+  d2/keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    d2/link: |
+      [symlink -> ../d1/a.txt]

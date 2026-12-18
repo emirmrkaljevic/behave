@@ -1,0 +1,23 @@
+name: custom backup suffix
+args:
+  - -sb
+  - -S
+  - .bak
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b.txt: |
+      [symlink -> a.txt]
+    b.txt.bak: |
+      beta

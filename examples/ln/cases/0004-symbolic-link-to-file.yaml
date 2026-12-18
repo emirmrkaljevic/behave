@@ -1,0 +1,17 @@
+name: symbolic link to file
+args:
+  - -s
+  - a.txt
+  - link
+files:
+  a.txt: |
+    alpha
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    link: |
+      [symlink -> a.txt]

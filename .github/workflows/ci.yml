@@ -88,6 +88,7 @@ jobs:
           # Ubuntu's GNU cp 9.7 warns on stderr when -n is used
           ./behave run examples/cp --skip-tag cp-n-warning
           ./behave run examples/rm
+          ./behave run examples/ln
           # env shell-quotes values since GNU 9.12 and has -a since 9.5
           ./behave run examples/env --skip-tag gnu-9.12 --skip-tag gnu-9.5
           # the built-in dircolors database changes between releases

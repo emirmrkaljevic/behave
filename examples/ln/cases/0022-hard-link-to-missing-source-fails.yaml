@@ -1,0 +1,11 @@
+name: hard link to missing source fails
+args:
+  - missing.txt
+  - link
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to access 'missing.txt': No such file or directory

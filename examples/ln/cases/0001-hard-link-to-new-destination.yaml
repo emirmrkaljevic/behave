@@ -1,0 +1,16 @@
+name: hard link to new destination
+args:
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b.txt: |
+      alpha

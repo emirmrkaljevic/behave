@@ -1,0 +1,17 @@
+name: no target directory -T refuses directory
+args:
+  - -sT
+  - a.txt
+  - dir
+files:
+  a.txt: |
+    alpha
+  dir/keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to create symbolic link 'dir': File exists

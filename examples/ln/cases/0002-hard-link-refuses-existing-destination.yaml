@@ -1,0 +1,16 @@
+name: hard link refuses existing destination
+args:
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to create hard link 'b.txt': File exists

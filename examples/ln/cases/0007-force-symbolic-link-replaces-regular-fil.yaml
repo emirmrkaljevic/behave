@@ -1,0 +1,19 @@
+name: force symbolic link replaces regular file
+args:
+  - -sf
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b.txt: |
+      [symlink -> a.txt]

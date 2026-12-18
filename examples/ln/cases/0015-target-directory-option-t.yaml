@@ -1,0 +1,25 @@
+name: target directory option -t
+args:
+  - -s
+  - -t
+  - dir
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+  dir/keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a.txt: |
+      [symlink -> a.txt]
+    dir/b.txt: |
+      [symlink -> b.txt]

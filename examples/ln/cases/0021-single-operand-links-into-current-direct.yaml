@@ -1,0 +1,16 @@
+name: single operand links into current directory
+args:
+  - -s
+  - sub/a.txt
+files:
+  sub/a.txt: |
+    alpha
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a.txt: |
+      [symlink -> sub/a.txt]

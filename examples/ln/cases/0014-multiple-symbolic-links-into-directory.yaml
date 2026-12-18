@@ -1,0 +1,24 @@
+name: multiple symbolic links into directory
+args:
+  - -s
+  - a.txt
+  - b.txt
+  - dir
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+  dir/keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a.txt: |
+      [symlink -> a.txt]
+    dir/b.txt: |
+      [symlink -> b.txt]

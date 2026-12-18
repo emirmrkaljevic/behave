@@ -1,0 +1,19 @@
+name: symbolic link into directory
+args:
+  - -s
+  - a.txt
+  - dir
+files:
+  a.txt: |
+    alpha
+  dir/keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a.txt: |
+      [symlink -> a.txt]

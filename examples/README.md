@@ -1366,3 +1366,30 @@ behave diff examples/rm --impl ./uutils/rm
 behave diff examples/rm --impl ./uutils/rm --ignore-stderr
 # 22/22
 ```
+
+## `ln/`: 26 recorded cases for GNU `ln`
+
+Hard links and symbolic links, `-f` overwriting regular files, dangling symlinks,
+relative symlinks (`-sr`) into and across subdirectories, backups (`-b`,
+`--backup=numbered`, `-S`), linking into a directory, `-t`, `-T`, `-v` and `-sv`,
+`--` for a `-a.txt` filename, single-operand link into cwd, and error paths. Each case
+records the created files and symlink targets under `expect.files`. Recorded with GNU
+coreutils 9.7.
+
+```sh
+behave run examples/ln
+# ln vs ln: 26/26 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 18/26 match: `ln -v` prints `->` instead of `=>` for a
+hard link (1 stdout diff) and 7 error messages differ in wording (25/26 with
+`--ignore-stderr`). uutils 0.13.0 fixes the `-v` hard-link arrow and three of the error
+messages, reaching 22/26 (26/26 with `--ignore-stderr`). Every written file and symlink
+target matches on both.
+
+```sh
+behave diff examples/ln --impl ./uutils/ln
+# 18/26 on 0.12.0 (stderr 7, stdout 1), 22/26 on 0.13.0 (stderr 4)
+behave diff examples/ln --impl ./uutils/ln --ignore-stderr
+# 25/26 on 0.12.0, 26/26 on 0.13.0
+```

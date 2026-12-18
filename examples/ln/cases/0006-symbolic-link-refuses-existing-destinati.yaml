@@ -1,0 +1,17 @@
+name: symbolic link refuses existing destination
+args:
+  - -s
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to create symbolic link 'b.txt': File exists
