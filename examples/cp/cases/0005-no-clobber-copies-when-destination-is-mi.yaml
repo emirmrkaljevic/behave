@@ -8,6 +8,7 @@ files:
     hello
 tags:
   - manual
+  - cp-n-warning
 expect:
   exit: 0
   stdout: ""
