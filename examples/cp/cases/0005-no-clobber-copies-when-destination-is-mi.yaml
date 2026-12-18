@@ -1,0 +1,17 @@
+name: no-clobber copies when destination is missing
+args:
+  - -n
+  - a
+  - b
+files:
+  a: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: |
+      hello

@@ -1,0 +1,17 @@
+name: no-target-directory -T refuses directory
+args:
+  - -T
+  - a
+  - dir
+files:
+  a: |
+    hello
+  dir/keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot overwrite directory 'dir' with non-directory 'a'

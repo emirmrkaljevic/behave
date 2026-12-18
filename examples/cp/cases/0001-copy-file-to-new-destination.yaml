@@ -1,0 +1,16 @@
+name: copy file to new destination
+args:
+  - a
+  - b
+files:
+  a: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: |
+      hello

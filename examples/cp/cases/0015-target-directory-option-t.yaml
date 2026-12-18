@@ -1,0 +1,24 @@
+name: target directory option -t
+args:
+  - -t
+  - dir
+  - a
+  - b
+files:
+  a: |
+    1
+  b: |
+    2
+  dir/keep: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a: |
+      1
+    dir/b: |
+      2

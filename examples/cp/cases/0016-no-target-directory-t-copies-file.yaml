@@ -1,0 +1,17 @@
+name: no-target-directory -T copies file
+args:
+  - -T
+  - a
+  - b
+files:
+  a: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: |
+      hello

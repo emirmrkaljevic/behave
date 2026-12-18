@@ -1,0 +1,19 @@
+name: parents preserves relative path
+args:
+  - --parents
+  - sub/a
+  - dst
+files:
+  dst/keep: |
+    k
+  sub/a: |
+    deep
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dst/sub/a: |
+      deep

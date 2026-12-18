@@ -1316,3 +1316,29 @@ behave diff examples/mv --impl ./uutils/mv
 behave diff examples/mv --impl ./uutils/mv --ignore-stderr
 # 25/25
 ```
+
+## `cp/`: 29 recorded cases for GNU `cp`
+
+Copying and overwriting files, `-f`, `-n` (`--no-clobber`), `--update=none` and
+`--update=all`, `-u` with deterministic file mtimes, simple, numbered and custom-suffix
+backups (`-b`, `--backup=numbered`, `-S`), copying into a directory, `-t`, `-T`,
+recursive directory copy (`-r`), `--parents`, `-v`, `--` for a `-f` filename, and
+error paths. Each case records the created or updated files under `expect.files`.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/cp
+# cp vs cp: 29/29 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 24/29 match; all five differences are stderr wording
+(`-T` against a directory omits the source name, `target: 'c' is not a directory`, and
+three clap usage errors). uutils 0.13.0 adds the source name to the `-T` error and
+reaches 25/29. Every written file matches, and `--ignore-stderr` passes 29/29 on both.
+
+```sh
+behave diff examples/cp --impl ./uutils/cp
+# 24/29 on 0.12.0 (stderr 5), 25/29 on 0.13.0 (stderr 4)
+behave diff examples/cp --impl ./uutils/cp --ignore-stderr
+# 29/29
+```

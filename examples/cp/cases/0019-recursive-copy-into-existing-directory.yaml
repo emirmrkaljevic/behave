@@ -1,0 +1,19 @@
+name: recursive copy into existing directory
+args:
+  - -r
+  - src
+  - dst
+files:
+  dst/keep: |
+    k
+  src/a: |
+    1
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dst/src/a: |
+      1

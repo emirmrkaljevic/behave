@@ -1,0 +1,16 @@
+name: update skips when destination is newer
+args:
+  - -u
+  - a
+  - b
+files:
+  a: |
+    older
+  b: |
+    newer
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

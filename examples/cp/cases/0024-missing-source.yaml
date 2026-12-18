@@ -1,0 +1,11 @@
+name: missing source
+args:
+  - missing
+  - out
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot stat 'missing': No such file or directory

@@ -1,0 +1,14 @@
+name: directory without -r fails
+args:
+  - dir
+  - out
+files:
+  dir/a: |
+    1
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: -r not specified; omitting directory 'dir'

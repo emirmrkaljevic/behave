@@ -1,0 +1,19 @@
+name: force overwrites existing destination
+args:
+  - -f
+  - a
+  - b
+files:
+  a: |
+    new
+  b: |
+    old
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: |
+      new

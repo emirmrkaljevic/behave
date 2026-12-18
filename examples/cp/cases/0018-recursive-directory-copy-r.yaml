@@ -1,0 +1,21 @@
+name: recursive directory copy -r
+args:
+  - -r
+  - src
+  - dst
+files:
+  src/a: |
+    1
+  src/sub/b: |
+    2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dst/a: |
+      1
+    dst/sub/b: |
+      2
