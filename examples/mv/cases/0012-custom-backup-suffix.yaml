@@ -1,0 +1,21 @@
+name: custom backup suffix
+args:
+  - -b
+  - -S
+  - .bak
+  - a
+  - b
+files:
+  a: new
+  b: old
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: new
+    b.bak: old
+  removed:
+    - a

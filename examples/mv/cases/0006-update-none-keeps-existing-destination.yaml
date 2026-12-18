@@ -1,0 +1,14 @@
+name: update=none keeps existing destination
+args:
+  - --update=none
+  - a
+  - b
+files:
+  a: new
+  b: old
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

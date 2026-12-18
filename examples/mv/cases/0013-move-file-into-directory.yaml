@@ -1,0 +1,17 @@
+name: move file into directory
+args:
+  - a
+  - dir
+files:
+  a: one
+  dir/keep: x
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a: one
+  removed:
+    - a

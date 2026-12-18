@@ -1,0 +1,13 @@
+name: move file onto itself
+args:
+  - a
+  - a
+files:
+  a: same
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: 'a' and 'a' are the same file

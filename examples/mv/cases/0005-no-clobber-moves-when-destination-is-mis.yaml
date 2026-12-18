@@ -1,0 +1,17 @@
+name: no-clobber moves when destination is missing
+args:
+  - -n
+  - a
+  - b
+files:
+  a: new
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: new
+  removed:
+    - a

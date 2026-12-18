@@ -1,0 +1,21 @@
+name: move multiple files into directory
+args:
+  - a
+  - b
+  - dir
+files:
+  a: one
+  b: two
+  dir/keep: x
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a: one
+    dir/b: two
+  removed:
+    - a
+    - b

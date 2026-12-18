@@ -1,0 +1,17 @@
+name: no-target-directory -T renames file
+args:
+  - -T
+  - a
+  - b
+files:
+  a: one
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: one
+  removed:
+    - a

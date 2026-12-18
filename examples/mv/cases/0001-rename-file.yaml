@@ -1,0 +1,16 @@
+name: rename file
+args:
+  - a
+  - b
+files:
+  a: hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: hello
+  removed:
+    - a

@@ -1,0 +1,16 @@
+name: multiple sources to non-directory
+args:
+  - a
+  - b
+  - c
+files:
+  a: "1"
+  b: "2"
+  c: "3"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: target 'c': Not a directory

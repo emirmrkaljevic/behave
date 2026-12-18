@@ -1291,3 +1291,28 @@ behave diff examples/truncate --impl ./uutils/truncate
 behave diff examples/truncate --impl ./uutils/truncate --ignore-stderr
 # 27/27
 ```
+
+## `mv/`: 25 recorded cases for GNU `mv`
+
+Renaming and overwriting files, `-f`, `-n` (`--no-clobber`), `--update=none` and
+`--update=all`, `-u` with deterministic file mtimes, simple, numbered and custom-suffix
+backups (`-b`, `--backup=numbered`, `-S`), moving into a directory, `-t`, `-T`, `-v`,
+`--` for a `-f` filename, and error paths. Each case records both the created or updated
+files (`expect.files`) and the moved-away source files (`expect.removed`). Recorded with
+GNU coreutils 9.7.
+
+```sh
+behave run examples/mv
+# mv vs mv: 25/25 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 21/25 match; the four differences are stderr wording
+(`-T` against a directory omits the source name in the error message, plus three clap
+usage errors). Every written and removed file matches, and `--ignore-stderr` passes 25/25.
+
+```sh
+behave diff examples/mv --impl ./uutils/mv
+# 21/25 (stderr 4)
+behave diff examples/mv --impl ./uutils/mv --ignore-stderr
+# 25/25
+```

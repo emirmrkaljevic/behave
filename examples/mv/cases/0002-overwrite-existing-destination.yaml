@@ -1,0 +1,17 @@
+name: overwrite existing destination
+args:
+  - a
+  - b
+files:
+  a: new
+  b: old
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b: new
+  removed:
+    - a

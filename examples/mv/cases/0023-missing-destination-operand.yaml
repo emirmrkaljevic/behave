@@ -1,0 +1,13 @@
+name: missing destination operand
+args:
+  - a
+files:
+  a: "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing destination file operand after 'a'
+    Try '$CMD --help' for more information.
