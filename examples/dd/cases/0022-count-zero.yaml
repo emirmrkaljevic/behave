@@ -1,0 +1,10 @@
+name: count=0 copies nothing
+args:
+  - count=0
+  - status=none
+stdin: |
+  ignored
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

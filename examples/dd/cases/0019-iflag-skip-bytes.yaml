@@ -1,0 +1,13 @@
+name: iflag=skip_bytes treats skip as bytes
+args:
+  - if=in.txt
+  - bs=10
+  - skip=3
+  - iflag=skip_bytes
+  - status=none
+files:
+  in.txt: "0123456789"
+expect:
+  exit: 0
+  stdout: "3456789"
+  stderr: ""

@@ -1,0 +1,20 @@
+name: oflag=append with conv=notrunc appends to file
+args:
+  - if=in.txt
+  - of=out.txt
+  - oflag=append
+  - conv=notrunc
+  - status=none
+files:
+  in.txt: |
+    two
+  out.txt: |
+    one
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    out.txt: |
+      one
+      two

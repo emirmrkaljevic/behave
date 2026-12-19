@@ -1,0 +1,10 @@
+name: copy stdin to stdout with status=none
+args:
+  - status=none
+stdin: |
+  hello world
+expect:
+  exit: 0
+  stdout: |
+    hello world
+  stderr: ""

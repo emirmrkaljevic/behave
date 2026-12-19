@@ -1,0 +1,15 @@
+name: default of= truncates existing file
+args:
+  - if=in.txt
+  - of=out.txt
+  - status=none
+files:
+  in.txt: XY
+  out.txt: |
+    123456
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    out.txt: XY

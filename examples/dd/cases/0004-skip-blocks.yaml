@@ -1,0 +1,10 @@
+name: skip input blocks
+args:
+  - bs=3
+  - skip=2
+  - status=none
+stdin: "aaabbbcccddd"
+expect:
+  exit: 0
+  stdout: "cccddd"
+  stderr: ""

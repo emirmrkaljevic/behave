@@ -1,0 +1,13 @@
+name: conv=unblock with cbs strips trailing spaces
+args:
+  - conv=unblock
+  - cbs=6
+  - status=none
+stdin: "ab    cdef  x     "
+expect:
+  exit: 0
+  stdout: |
+    ab
+    cdef
+    x
+  stderr: ""

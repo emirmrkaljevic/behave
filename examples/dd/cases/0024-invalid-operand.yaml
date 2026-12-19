@@ -1,0 +1,9 @@
+name: unrecognized operand fails
+args:
+  - bogus=1
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized operand 'bogus=1'
+    Try '$CMD --help' for more information.

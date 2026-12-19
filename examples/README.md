@@ -1445,3 +1445,28 @@ behave diff examples/rmdir --impl ./uutils/rmdir
 behave diff examples/rmdir --impl ./uutils/rmdir --ignore-stderr
 # 21/21
 ```
+
+## `dd/`: 25 recorded cases for GNU `dd`
+
+Copying between stdin, stdout, and files with `if=` / `of=`, `bs=`, `ibs=` / `obs=`,
+`count=` (including `count=0`), `skip=`, `seek=` (binary NUL-padded output file),
+`status=none` and `status=noxfer`, `conv=ucase`, `lcase`, `swab` (even and odd length),
+`notrunc`, `excl`, `nocreat`, `block` / `unblock` with `cbs=`, `oflag=append`,
+`iflag=count_bytes` / `skip_bytes`, and error paths. Written files (both text and binary
+SHA-256) are recorded under `expect.files`. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/dd
+# dd vs dd: 25/25 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 24/25 match: the only difference is `conv=excl` on an
+existing output file printing `Already exists` instead of `File exists`. Every written
+file, stdout byte, and exit code matches, so `--ignore-stderr` passes 25/25.
+
+```sh
+behave diff examples/dd --impl ./uutils/dd
+# 24/25 (stderr 1)
+behave diff examples/dd --impl ./uutils/dd --ignore-stderr
+# 25/25
+```

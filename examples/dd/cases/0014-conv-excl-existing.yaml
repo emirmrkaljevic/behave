@@ -1,0 +1,15 @@
+name: conv=excl fails if output file exists
+args:
+  - if=in.txt
+  - of=out.txt
+  - conv=excl
+  - status=none
+files:
+  in.txt: XY
+  out.txt: |
+    old
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to open 'out.txt': File exists

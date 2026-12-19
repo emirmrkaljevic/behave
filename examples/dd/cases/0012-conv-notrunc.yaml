@@ -1,0 +1,17 @@
+name: conv=notrunc overwrites prefix without truncating
+args:
+  - if=in.txt
+  - of=out.txt
+  - conv=notrunc
+  - status=none
+files:
+  in.txt: XY
+  out.txt: |
+    123456
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    out.txt: |
+      XY3456

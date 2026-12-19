@@ -1,0 +1,16 @@
+name: status=noxfer prints only record counts
+args:
+  - if=in.txt
+  - of=out.txt
+  - bs=4
+  - status=noxfer
+files:
+  in.txt: abcdef
+expect:
+  exit: 0
+  stdout: ""
+  stderr: |
+    1+1 records in
+    1+1 records out
+  files:
+    out.txt: abcdef

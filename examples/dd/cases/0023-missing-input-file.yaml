@@ -1,0 +1,9 @@
+name: missing input file fails
+args:
+  - if=no-such-file
+  - status=none
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to open 'no-such-file': No such file or directory

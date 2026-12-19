@@ -1,0 +1,11 @@
+name: conv=ucase uppercases ASCII
+args:
+  - conv=ucase
+  - status=none
+stdin: |
+  Hello, World! 123
+expect:
+  exit: 0
+  stdout: |
+    HELLO, WORLD! 123
+  stderr: ""

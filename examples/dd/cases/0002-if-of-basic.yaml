@@ -1,0 +1,17 @@
+name: copy input file to output file
+args:
+  - if=in.txt
+  - of=out.txt
+  - status=none
+files:
+  in.txt: |
+    alpha
+    beta
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    out.txt: |
+      alpha
+      beta

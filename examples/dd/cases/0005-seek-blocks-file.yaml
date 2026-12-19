@@ -1,0 +1,16 @@
+name: seek writes NUL prefix in output file
+args:
+  - if=in.txt
+  - of=out.txt
+  - bs=4
+  - seek=1
+  - status=none
+files:
+  in.txt: ABCD
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    out.txt: |
+      [binary, 8 bytes, sha256 f917ee6753fa714406b1495aebc4e6db4f9dfe2b683921cad055c1f79bdb3756]

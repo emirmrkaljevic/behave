@@ -1,0 +1,13 @@
+name: conv=nocreat fails if output file does not exist
+args:
+  - if=in.txt
+  - of=missing.txt
+  - conv=nocreat
+  - status=none
+files:
+  in.txt: XY
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to open 'missing.txt': No such file or directory

@@ -1,0 +1,11 @@
+name: distinct ibs and obs
+args:
+  - ibs=2
+  - obs=5
+  - count=3
+  - status=none
+stdin: "1234567890"
+expect:
+  exit: 0
+  stdout: "123456"
+  stderr: ""

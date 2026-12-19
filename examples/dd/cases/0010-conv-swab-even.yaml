@@ -1,0 +1,9 @@
+name: conv=swab swaps pairs of bytes
+args:
+  - conv=swab
+  - status=none
+stdin: "abcdef"
+expect:
+  exit: 0
+  stdout: "badcfe"
+  stderr: ""

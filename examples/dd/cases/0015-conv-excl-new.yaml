@@ -1,0 +1,14 @@
+name: conv=excl creates new output file
+args:
+  - if=in.txt
+  - of=new.txt
+  - conv=excl
+  - status=none
+files:
+  in.txt: XY
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    new.txt: XY

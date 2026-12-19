@@ -1,0 +1,10 @@
+name: bs and count limit bytes copied
+args:
+  - bs=4
+  - count=2
+  - status=none
+stdin: "abcdefghijkl"
+expect:
+  exit: 0
+  stdout: "abcdefgh"
+  stderr: ""

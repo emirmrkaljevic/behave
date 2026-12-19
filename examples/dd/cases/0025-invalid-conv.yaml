@@ -1,0 +1,9 @@
+name: invalid conversion fails
+args:
+  - conv=no_such_conv
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid conversion: 'no_such_conv'
+    Try '$CMD --help' for more information.

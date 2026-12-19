@@ -1,0 +1,9 @@
+name: conv=swab keeps trailing odd byte
+args:
+  - conv=swab
+  - status=none
+stdin: "abcde"
+expect:
+  exit: 0
+  stdout: "badce"
+  stderr: ""

@@ -1,0 +1,13 @@
+name: conv=block with cbs pads lines with spaces
+args:
+  - conv=block
+  - cbs=6
+  - status=none
+stdin: |
+  ab
+  cdefgh
+  x
+expect:
+  exit: 0
+  stdout: "ab    cdefghx     "
+  stderr: ""
