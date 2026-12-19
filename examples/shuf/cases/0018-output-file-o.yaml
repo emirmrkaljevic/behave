@@ -1,0 +1,20 @@
+name: -o writes shuffled lines to a file
+args:
+  - -i
+  - 1-5
+  - --random-source=rnd
+  - -o
+  - out.txt
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    out.txt: |
+      4
+      3
+      5
+      1
+      2

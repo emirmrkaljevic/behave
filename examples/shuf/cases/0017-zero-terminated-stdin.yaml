@@ -1,0 +1,13 @@
+name: -z reads NUL-delimited stdin
+args:
+  - -z
+  - --random-source=rnd
+stdin:
+  base64: eAB5AHoA
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout:
+    base64: eAB5AHoA
+  stderr: ""

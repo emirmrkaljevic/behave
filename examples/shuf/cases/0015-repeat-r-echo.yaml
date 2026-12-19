@@ -1,0 +1,20 @@
+name: -r -e samples arguments with replacement
+args:
+  - -r
+  - -n
+  - "4"
+  - -e
+  - --random-source=rnd
+  - red
+  - green
+  - blue
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout: |
+    red
+    green
+    blue
+    green
+  stderr: ""

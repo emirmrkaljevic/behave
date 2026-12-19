@@ -1,0 +1,7 @@
+name: empty stdin produces empty output
+args: []
+stdin: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

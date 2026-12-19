@@ -1,0 +1,9 @@
+name: reversed -i range fails
+args:
+  - -i
+  - 5-2
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid input range: ‘5-2’

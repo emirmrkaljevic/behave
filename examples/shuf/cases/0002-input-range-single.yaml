@@ -1,0 +1,12 @@
+name: -i with a single-element range
+args:
+  - -i
+  - 7-7
+  - --random-source=rnd
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout: |
+    7
+  stderr: ""

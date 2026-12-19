@@ -1,0 +1,16 @@
+name: -i shuffles an integer range
+args:
+  - -i
+  - 1-5
+  - --random-source=rnd
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout: |
+    4
+    3
+    5
+    1
+    2
+  stderr: ""

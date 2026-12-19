@@ -1,0 +1,19 @@
+name: -r with -n samples with replacement
+args:
+  - -r
+  - -n
+  - "5"
+  - -i
+  - 1-3
+  - --random-source=rnd
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout: |
+    1
+    2
+    3
+    2
+    1
+  stderr: ""

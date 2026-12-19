@@ -1545,3 +1545,27 @@ behave diff examples/du --impl ./uutils/du
 behave diff examples/du --impl ./uutils/du --ignore-stderr
 # 27/27
 ```
+
+## `shuf/`: 25 recorded cases for GNU `shuf`
+
+Deterministic shuffling with `--random-source`, integer ranges (`-i`), argument lists
+(`-e`), stdin and file input (including empty input and missing trailing newline),
+head counts (`-n`, including 0 and larger than input), sampling with replacement (`-r`),
+NUL-terminated input and output (`-z`), writing to an output file (`-o`, checked under
+`expect.files`), `--`, and error paths. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/shuf
+# shuf vs shuf: 25/25 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 20/25 match: all five differences are stderr wording on
+invalid ranges, negative `-n`, extra operands, and unknown options. Every permutation,
+written file, and exit code matches, so `--ignore-stderr` passes 25/25.
+
+```sh
+behave diff examples/shuf --impl ./uutils/shuf
+# 20/25 (stderr 5)
+behave diff examples/shuf --impl ./uutils/shuf --ignore-stderr
+# 25/25
+```

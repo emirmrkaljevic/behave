@@ -1,0 +1,17 @@
+name: dash operand reads stdin
+args:
+  - --random-source=rnd
+  - '-'
+stdin: |
+  a
+  b
+  c
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout: |
+    a
+    b
+    c
+  stderr: ""

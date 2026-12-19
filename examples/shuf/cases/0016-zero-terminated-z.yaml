@@ -1,0 +1,15 @@
+name: -z terminates output with NUL
+args:
+  - -z
+  - -e
+  - --random-source=rnd
+  - a
+  - b
+  - c
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout:
+    base64: YQBiAGMA
+  stderr: ""

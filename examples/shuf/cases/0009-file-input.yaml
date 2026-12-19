@@ -1,0 +1,19 @@
+name: reads lines from a file operand
+args:
+  - --random-source=rnd
+  - items.txt
+files:
+  items.txt: |
+    red
+    green
+    blue
+    yellow
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout: |
+    red
+    green
+    blue
+    yellow
+  stderr: ""

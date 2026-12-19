@@ -1,0 +1,9 @@
+name: malformed -i range fails
+args:
+  - -i
+  - abc
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid input range: ‘abc’

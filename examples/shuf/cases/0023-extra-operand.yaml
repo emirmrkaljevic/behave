@@ -1,0 +1,15 @@
+name: multiple file operands fail
+args:
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    a
+  b.txt: |
+    b
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand ‘b.txt’
+    Try '$CMD --help' for more information.

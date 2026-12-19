@@ -1,0 +1,17 @@
+name: -n larger than input prints all lines
+args:
+  - -n
+  - "20"
+  - -i
+  - 1-4
+  - --random-source=rnd
+files:
+  rnd: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+expect:
+  exit: 0
+  stdout: |
+    1
+    2
+    3
+    4
+  stderr: ""

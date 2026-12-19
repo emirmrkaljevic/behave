@@ -1,0 +1,7 @@
+name: -e with no operands outputs nothing
+args:
+  - -e
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

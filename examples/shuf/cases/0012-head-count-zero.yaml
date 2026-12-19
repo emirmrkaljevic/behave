@@ -1,0 +1,10 @@
+name: -n 0 produces no output
+args:
+  - -n
+  - "0"
+  - -i
+  - 1-10
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
