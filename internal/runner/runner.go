@@ -173,6 +173,11 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 			if err != nil {
 				return nil
 			}
+			if in, ok := inputs[rel]; ok {
+				if wantTarget, isLink := symlinkTarget(in); isLink && wantTarget == target {
+					return nil
+				}
+			}
 			if files == nil {
 				files = spec.FileMap{}
 			}
@@ -183,8 +188,10 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 		if err != nil {
 			return nil
 		}
-		if in, ok := inputs[rel]; ok && in == string(b) {
-			return nil
+		if in, ok := inputs[rel]; ok {
+			if _, isLink := symlinkTarget(in); !isLink && in == string(b) {
+				return nil
+			}
 		}
 		if files == nil {
 			files = spec.FileMap{}
@@ -219,6 +226,19 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 	}
 	sort.Strings(removed)
 	return files, removed
+}
+
+// symlinkTarget reports whether an input file value uses the "[symlink -> target]"
+// notation (with an optional trailing newline) and returns its link target.
+func symlinkTarget(v string) (string, bool) {
+	s := strings.TrimSuffix(v, "\n")
+	if strings.HasPrefix(s, "[symlink -> ") && strings.HasSuffix(s, "]") {
+		target := s[len("[symlink -> ") : len(s)-1]
+		if target != "" && !strings.ContainsRune(target, '\n') {
+			return target, true
+		}
+	}
+	return "", false
 }
 
 func fileText(b []byte) string {
@@ -283,6 +303,14 @@ func writeFiles(wd string, files map[string]string) error {
 		if strings.HasSuffix(name, "/") {
 			p := filepath.Join(wd, filepath.FromSlash(strings.TrimSuffix(name, "/")))
 			if err := os.MkdirAll(p, 0o755); err != nil {
+				return err
+			}
+		} else if target, ok := symlinkTarget(files[name]); ok {
+			p := filepath.Join(wd, filepath.FromSlash(name))
+			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+				return err
+			}
+			if err := os.Symlink(target, p); err != nil {
 				return err
 			}
 		} else {

@@ -190,3 +190,32 @@ func TestRunTracksEmptyDirs(t *testing.T) {
 		t.Fatalf("files %v removed %v", o.Result.Files, o.Result.Removed)
 	}
 }
+
+func TestRunInputSymlinks(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "readlink keep; readlink sub/dangling; ln -sf b.txt retarget; rm gone; rm tofile && printf plain > tofile"},
+		Files: map[string]string{
+			"a.txt":        "alpha",
+			"b.txt":        "beta",
+			"keep":         "[symlink -> a.txt]\n",
+			"sub/dangling": "[symlink -> missing.txt]",
+			"retarget":     "[symlink -> a.txt]\n",
+			"gone":         "[symlink -> a.txt]\n",
+			"tofile":       "[symlink -> a.txt]\n",
+		},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "a.txt\nmissing.txt\n" {
+		t.Fatalf("stdout %q", got)
+	}
+	wantFiles := spec.FileMap{
+		"retarget": "[symlink -> b.txt]\n",
+		"tofile":   "plain",
+	}
+	if fmt.Sprint(o.Result.Files) != fmt.Sprint(wantFiles) || fmt.Sprint(o.Result.Removed) != "[gone]" {
+		t.Fatalf("files %v removed %v", o.Result.Files, o.Result.Removed)
+	}
+}
