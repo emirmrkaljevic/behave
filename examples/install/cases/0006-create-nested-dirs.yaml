@@ -1,0 +1,16 @@
+name: create nested directories (-d)
+args:
+  - -d
+  - a/b/c
+  - x/y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a/b/c/: |
+      [dir]
+    x/y/: |
+      [dir]

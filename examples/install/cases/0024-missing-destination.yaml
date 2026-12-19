@@ -1,0 +1,14 @@
+name: missing destination operand fails
+args:
+  - a.txt
+files:
+  a.txt: |
+    1
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing destination file operand after 'a.txt'
+    Try '$CMD --help' for more information.

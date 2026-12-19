@@ -1,0 +1,16 @@
+name: refuse directory destination with -T
+args:
+  - -T
+  - a.txt
+  - dir
+files:
+  a.txt: |
+    alpha
+  dir/: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot overwrite directory 'dir' with non-directory 'a.txt'

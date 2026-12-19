@@ -1,0 +1,12 @@
+name: create existing directory succeeds (-d)
+args:
+  - -d
+  - existing
+files:
+  existing/: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,19 @@
+name: compare copies when contents differ (-C)
+args:
+  - -C
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    new
+  b.txt: |
+    old
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b.txt: |
+      new

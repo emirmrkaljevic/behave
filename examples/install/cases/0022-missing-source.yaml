@@ -1,0 +1,11 @@
+name: missing source file fails
+args:
+  - no-such-file
+  - out.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot stat 'no-such-file': No such file or directory

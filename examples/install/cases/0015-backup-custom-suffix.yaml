@@ -1,0 +1,23 @@
+name: custom backup suffix (-b -S)
+args:
+  - -b
+  - -S
+  - .bak
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    new
+  b.txt: |
+    old
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b.txt: |
+      new
+    b.txt.bak: |
+      old

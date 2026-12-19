@@ -1,0 +1,23 @@
+name: copy into target directory (-t)
+args:
+  - -t
+  - dir
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    one
+  b.txt: |
+    two
+  dir/: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a.txt: |
+      one
+    dir/b.txt: |
+      two

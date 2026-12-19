@@ -1,0 +1,14 @@
+name: refuse copying file onto itself
+args:
+  - a.txt
+  - a.txt
+files:
+  a.txt: |
+    same
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: 'a.txt' and 'a.txt' are the same file

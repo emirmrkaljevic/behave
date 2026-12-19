@@ -1,0 +1,17 @@
+name: create leading parent directories (-D)
+args:
+  - -D
+  - a.txt
+  - sub/deep/out.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    sub/deep/out.txt: |
+      hello

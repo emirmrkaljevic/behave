@@ -1,0 +1,19 @@
+name: multiple sources to non-directory fails
+args:
+  - a.txt
+  - b.txt
+  - c.txt
+files:
+  a.txt: |
+    1
+  b.txt: |
+    2
+  c.txt: |
+    3
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: target 'c.txt': Not a directory

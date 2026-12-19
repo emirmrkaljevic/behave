@@ -1,0 +1,22 @@
+name: copy multiple files into directory
+args:
+  - a.txt
+  - b.txt
+  - dir
+files:
+  a.txt: |
+    one
+  b.txt: |
+    two
+  dir/: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a.txt: |
+      one
+    dir/b.txt: |
+      two

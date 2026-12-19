@@ -1,0 +1,16 @@
+name: verbose directory creation (-v -d)
+args:
+  - -v
+  - -d
+  - a/b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    $CMD: creating directory 'a'
+    $CMD: creating directory 'a/b'
+  stderr: ""
+  files:
+    a/b/: |
+      [dir]

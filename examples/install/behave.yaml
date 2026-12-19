@@ -1,0 +1,7 @@
+command: install
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+recorded_from: install (GNU coreutils) 9.7

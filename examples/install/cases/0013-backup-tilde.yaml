@@ -1,0 +1,21 @@
+name: backup creates tilde copy (-b)
+args:
+  - -b
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    new
+  b.txt: |
+    old
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b.txt: |
+      new
+    b.txt~: |
+      old

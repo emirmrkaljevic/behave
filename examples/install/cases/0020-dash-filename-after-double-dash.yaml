@@ -1,0 +1,17 @@
+name: dash filename after --
+args:
+  - --
+  - -a.txt
+  - out.txt
+files:
+  -a.txt: |
+    dash
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    out.txt: |
+      dash

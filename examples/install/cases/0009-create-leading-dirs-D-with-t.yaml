@@ -1,0 +1,23 @@
+name: create target directory with -D -t
+args:
+  - -D
+  - -t
+  - sub/deep
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    one
+  b.txt: |
+    two
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    sub/deep/a.txt: |
+      one
+    sub/deep/b.txt: |
+      two

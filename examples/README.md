@@ -1496,3 +1496,27 @@ behave diff examples/ls --impl ./uutils/ls
 behave diff examples/ls --impl ./uutils/ls --ignore-stderr
 # 27/27
 ```
+
+## `install/`: 26 recorded cases for GNU `install`
+
+Copying files to new or existing destinations, into directories (`-t`, `-T`),
+creating directories (`-d`) and leading parent directories (`-D`, `-D -t`),
+backups (`-b`, `--backup=numbered`, `-S`), verbose output (`-v`), compare (`-C`),
+following source symlinks, `--`, and error paths. Written files and created
+directories are recorded under `expect.files`. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/install
+# install vs install: 26/26 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 23/26 match: `install -v -d a/b` prints only
+`creating directory 'a/b'` without the command prefix or the parent directory `a`,
+and two error messages differ in wording. With `--ignore-stderr`, 25/26 match.
+
+```sh
+behave diff examples/install --impl ./uutils/install
+# 23/26 (stderr 2, stdout 1)
+behave diff examples/install --impl ./uutils/install --ignore-stderr
+# 25/26 (stdout 1)
+```

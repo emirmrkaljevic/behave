@@ -1,0 +1,21 @@
+name: numbered backup (--backup=numbered)
+args:
+  - --backup=numbered
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    new
+  b.txt: |
+    old
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    b.txt: |
+      new
+    b.txt.~1~: |
+      old

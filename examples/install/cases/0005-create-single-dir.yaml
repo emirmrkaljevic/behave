@@ -1,0 +1,13 @@
+name: create single directory (-d)
+args:
+  - -d
+  - newdir
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    newdir/: |
+      [dir]

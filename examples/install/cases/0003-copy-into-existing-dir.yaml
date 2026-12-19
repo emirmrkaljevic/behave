@@ -1,0 +1,17 @@
+name: copy file into existing directory
+args:
+  - a.txt
+  - dir
+files:
+  a.txt: |
+    alpha
+  dir/: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/a.txt: |
+      alpha
