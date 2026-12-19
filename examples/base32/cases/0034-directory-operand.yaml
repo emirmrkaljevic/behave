@@ -6,6 +6,7 @@ files:
 tags:
   - manual
 expect:
-  exit: 0
+  exit: 1
   stdout: ""
-  stderr: ""
+  stderr: |
+    $CMD: read error: Is a directory
