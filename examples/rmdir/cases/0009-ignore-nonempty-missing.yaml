@@ -1,0 +1,9 @@
+name: --ignore-fail-on-non-empty still fails on missing dir
+args:
+  - --ignore-fail-on-non-empty
+  - missing
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove 'missing': No such file or directory

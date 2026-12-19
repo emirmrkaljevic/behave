@@ -1,0 +1,8 @@
+name: refuses to remove dot
+args:
+  - .
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove '.': Invalid argument

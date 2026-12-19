@@ -1,0 +1,8 @@
+name: missing directory fails
+args:
+  - nope
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove 'nope': No such file or directory

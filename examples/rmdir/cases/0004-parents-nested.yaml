@@ -1,0 +1,12 @@
+name: -p removes nested empty directories
+args:
+  - -p
+  - a/b/c
+files:
+  a/b/c/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a/b/c/

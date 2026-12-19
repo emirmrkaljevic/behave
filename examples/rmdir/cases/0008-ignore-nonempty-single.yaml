@@ -1,0 +1,11 @@
+name: --ignore-fail-on-non-empty succeeds on non-empty dir
+args:
+  - --ignore-fail-on-non-empty
+  - full
+files:
+  full/a.txt: |
+    hi
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

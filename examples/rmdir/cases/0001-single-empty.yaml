@@ -1,0 +1,11 @@
+name: remove single empty directory
+args:
+  - empty
+files:
+  empty/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - empty/

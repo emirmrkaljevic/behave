@@ -1,0 +1,15 @@
+name: -p removes child then fails on non-empty parent
+args:
+  - -p
+  - a/b
+files:
+  a/b/: ""
+  a/keep.txt: |
+    x
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove directory 'a': Directory not empty
+  removed:
+    - a/b/

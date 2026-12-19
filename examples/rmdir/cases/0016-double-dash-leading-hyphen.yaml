@@ -1,0 +1,12 @@
+name: -- removes directory starting with hyphen
+args:
+  - --
+  - -dash
+files:
+  -dash/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - -dash/

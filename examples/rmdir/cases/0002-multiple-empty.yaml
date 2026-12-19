@@ -1,0 +1,17 @@
+name: remove multiple empty directories
+args:
+  - a
+  - b
+  - c
+files:
+  a/: ""
+  b/: ""
+  c/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a/
+    - b/
+    - c/

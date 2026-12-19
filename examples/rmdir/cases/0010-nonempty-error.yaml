@@ -1,0 +1,11 @@
+name: non-empty directory fails
+args:
+  - full
+files:
+  full/a.txt: |
+    hi
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove 'full': Directory not empty

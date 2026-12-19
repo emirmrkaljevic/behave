@@ -1,0 +1,11 @@
+name: remove empty directory with trailing slash
+args:
+  - empty/
+files:
+  empty/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - empty/

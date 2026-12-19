@@ -1,0 +1,15 @@
+name: -pv prints each removed level
+args:
+  - -pv
+  - a/b/c
+files:
+  a/b/c/: ""
+expect:
+  exit: 0
+  stdout: |
+    $CMD: removing directory, 'a/b/c'
+    $CMD: removing directory, 'a/b'
+    $CMD: removing directory, 'a'
+  stderr: ""
+  removed:
+    - a/b/c/

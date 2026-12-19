@@ -1,0 +1,15 @@
+name: -p --ignore-fail-on-non-empty stops cleanly at non-empty parent
+args:
+  - -p
+  - --ignore-fail-on-non-empty
+  - a/b
+files:
+  a/b/: ""
+  a/keep.txt: |
+    x
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a/b/

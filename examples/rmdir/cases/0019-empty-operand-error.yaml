@@ -1,0 +1,8 @@
+name: empty operand fails
+args:
+  - ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove '': No such file or directory

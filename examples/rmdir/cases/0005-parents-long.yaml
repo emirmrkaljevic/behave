@@ -1,0 +1,12 @@
+name: --parents removes nested empty directories
+args:
+  - --parents
+  - x/y/z
+files:
+  x/y/z/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - x/y/z/

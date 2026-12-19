@@ -1,0 +1,8 @@
+command: rmdir
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+recorded_from: rmdir (GNU coreutils) 9.7

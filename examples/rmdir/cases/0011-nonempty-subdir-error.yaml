@@ -1,0 +1,10 @@
+name: directory containing empty subdir fails
+args:
+  - top
+files:
+  top/sub/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove 'top': Directory not empty

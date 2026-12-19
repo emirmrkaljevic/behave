@@ -1,0 +1,13 @@
+name: continues removing later operands after error
+args:
+  - missing
+  - empty
+files:
+  empty/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove 'missing': No such file or directory
+  removed:
+    - empty/

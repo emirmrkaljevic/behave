@@ -1,0 +1,13 @@
+name: -v prints removed directory
+args:
+  - -v
+  - empty
+files:
+  empty/: ""
+expect:
+  exit: 0
+  stdout: |
+    $CMD: removing directory, 'empty'
+  stderr: ""
+  removed:
+    - empty/

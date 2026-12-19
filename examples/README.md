@@ -1419,3 +1419,29 @@ behave diff examples/mkdir --impl ./uutils/mkdir
 behave diff examples/mkdir --impl ./uutils/mkdir --ignore-stderr
 # 25/25
 ```
+
+## `rmdir/`: 21 recorded cases for GNU `rmdir`
+
+Single and multiple empty directories, trailing slashes, `-p` / `--parents` nested
+removal (including stopping at a non-empty parent), `--ignore-fail-on-non-empty`
+(both alone and with `-p`, and still failing on missing paths), `-v` and `-pv`,
+`--` for a leading-hyphen name, partial failure continuing to later operands, refusing
+`.`, and error paths. Each case seeds empty directories with trailing `/` under
+`files` and records removed directories under `expect.removed`. Recorded with GNU
+coreutils 9.7.
+
+```sh
+behave run examples/rmdir
+# rmdir vs rmdir: 21/21 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 18/21 match: `rmdir -p` omits the word `directory`
+when a parent is non-empty, and missing/unknown arguments use clap's format. Every
+removed directory and exit code matches, so `--ignore-stderr` passes 21/21.
+
+```sh
+behave diff examples/rmdir --impl ./uutils/rmdir
+# 18/21 (stderr 3)
+behave diff examples/rmdir --impl ./uutils/rmdir --ignore-stderr
+# 21/21
+```

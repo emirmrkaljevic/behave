@@ -1,0 +1,11 @@
+name: regular file fails with Not a directory
+args:
+  - file.txt
+files:
+  file.txt: |
+    hi
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to remove 'file.txt': Not a directory
