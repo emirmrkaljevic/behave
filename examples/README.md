@@ -1393,3 +1393,29 @@ behave diff examples/ln --impl ./uutils/ln
 behave diff examples/ln --impl ./uutils/ln --ignore-stderr
 # 25/26 on 0.12.0, 26/26 on 0.13.0
 ```
+
+## `mkdir/`: 25 recorded cases for GNU `mkdir`
+
+Single and multiple directories, `-p` / `--parents` nested creation (including existing
+directories, trailing slashes, and dot segments), `-v` and `-pv`, `-m` octal and
+symbolic modes, `--` for a leading-hyphen name, partial failure continuing to later
+operands, and error paths. Each case records created empty directories under
+`expect.files`. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/mkdir
+# mkdir vs mkdir: 25/25 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 18/25 match: 7 error messages differ in wording
+(existing directory/file errors omit `cannot create directory`, `-p` through a file
+names the full path instead of the file component, invalid `-m` mode prints a different
+message, and missing/unknown arguments use clap's format). Every created directory and
+exit code matches, so `--ignore-stderr` passes 25/25.
+
+```sh
+behave diff examples/mkdir --impl ./uutils/mkdir
+# 18/25 (stderr 7)
+behave diff examples/mkdir --impl ./uutils/mkdir --ignore-stderr
+# 25/25
+```

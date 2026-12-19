@@ -1,0 +1,11 @@
+name: -p creates nested directories
+args:
+  - -p
+  - a/b/c
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a/b/c/: |
+      [dir]

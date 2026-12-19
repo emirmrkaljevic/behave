@@ -1,0 +1,10 @@
+name: existing directory without -p fails
+args:
+  - exists
+files:
+  exists/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create directory 'exists': File exists

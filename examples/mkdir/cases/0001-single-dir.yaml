@@ -1,0 +1,10 @@
+name: single directory
+args:
+  - foo
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    foo/: |
+      [dir]

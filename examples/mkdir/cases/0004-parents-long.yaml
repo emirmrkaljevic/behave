@@ -1,0 +1,11 @@
+name: --parents creates nested directories
+args:
+  - --parents
+  - x/y/z
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    x/y/z/: |
+      [dir]

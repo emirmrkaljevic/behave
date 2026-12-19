@@ -1,0 +1,13 @@
+name: -p with dot and dotdot segments
+args:
+  - -p
+  - a/./b/../c
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a/b/: |
+      [dir]
+    a/c/: |
+      [dir]

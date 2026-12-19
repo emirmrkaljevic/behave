@@ -1,0 +1,13 @@
+name: -p -m creates nested dirs with mode
+args:
+  - -p
+  - -m
+  - "755"
+  - top/sub
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    top/sub/: |
+      [dir]

@@ -1,0 +1,14 @@
+name: continues creating later operands after error
+args:
+  - exists
+  - fresh
+files:
+  exists/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create directory 'exists': File exists
+  files:
+    fresh/: |
+      [dir]

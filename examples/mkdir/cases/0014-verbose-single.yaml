@@ -1,0 +1,12 @@
+name: -v prints created directory
+args:
+  - -v
+  - foo
+expect:
+  exit: 0
+  stdout: |
+    $CMD: created directory 'foo'
+  stderr: ""
+  files:
+    foo/: |
+      [dir]

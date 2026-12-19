@@ -1,0 +1,12 @@
+name: -m sets symbolic mode
+args:
+  - -m
+  - u=rwx,go=
+  - priv
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    priv/: |
+      [dir]

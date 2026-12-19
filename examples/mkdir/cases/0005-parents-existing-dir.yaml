@@ -1,0 +1,10 @@
+name: -p on existing directory succeeds
+args:
+  - -p
+  - exists
+files:
+  exists/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

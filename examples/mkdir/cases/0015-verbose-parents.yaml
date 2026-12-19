@@ -1,0 +1,14 @@
+name: -pv prints each created level
+args:
+  - -pv
+  - a/b/c
+expect:
+  exit: 0
+  stdout: |
+    $CMD: created directory 'a'
+    $CMD: created directory 'a/b'
+    $CMD: created directory 'a/b/c'
+  stderr: ""
+  files:
+    a/b/c/: |
+      [dir]

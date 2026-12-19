@@ -1,0 +1,10 @@
+name: -m with invalid mode fails
+args:
+  - -m
+  - notamode
+  - foo
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid mode 'notamode'

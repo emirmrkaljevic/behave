@@ -1,0 +1,13 @@
+name: -p when parent exists creates child
+args:
+  - -p
+  - a/b
+files:
+  a/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a/b/: |
+      [dir]

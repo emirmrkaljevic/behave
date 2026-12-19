@@ -1,0 +1,12 @@
+name: -p through regular file fails
+args:
+  - -p
+  - file.txt/sub
+files:
+  file.txt: |
+    hi
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create directory 'file.txt': Not a directory

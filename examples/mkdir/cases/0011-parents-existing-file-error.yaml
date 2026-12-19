@@ -1,0 +1,12 @@
+name: -p over existing regular file fails
+args:
+  - -p
+  - file.txt
+files:
+  file.txt: |
+    hi
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create directory 'file.txt': File exists

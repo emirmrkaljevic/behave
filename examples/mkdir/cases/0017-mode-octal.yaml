@@ -1,0 +1,12 @@
+name: -m sets octal mode
+args:
+  - -m
+  - "750"
+  - secret
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    secret/: |
+      [dir]

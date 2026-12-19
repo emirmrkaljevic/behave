@@ -1,0 +1,16 @@
+name: multiple directories
+args:
+  - a
+  - b
+  - c
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a/: |
+      [dir]
+    b/: |
+      [dir]
+    c/: |
+      [dir]

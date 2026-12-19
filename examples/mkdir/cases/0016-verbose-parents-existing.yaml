@@ -1,0 +1,10 @@
+name: -pv on existing directory prints nothing
+args:
+  - -pv
+  - exists
+files:
+  exists/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

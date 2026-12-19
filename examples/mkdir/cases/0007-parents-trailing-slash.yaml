@@ -1,0 +1,11 @@
+name: -p with trailing slash
+args:
+  - -p
+  - a/b/
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a/b/: |
+      [dir]

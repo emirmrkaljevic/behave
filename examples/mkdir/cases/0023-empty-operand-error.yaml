@@ -1,0 +1,8 @@
+name: empty operand fails
+args:
+  - ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create directory '': No such file or directory

@@ -1,0 +1,11 @@
+name: existing regular file fails
+args:
+  - file.txt
+files:
+  file.txt: |
+    hi
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create directory 'file.txt': File exists

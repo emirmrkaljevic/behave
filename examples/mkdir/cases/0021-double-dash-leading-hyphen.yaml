@@ -1,0 +1,11 @@
+name: -- allows directory starting with hyphen
+args:
+  - --
+  - -dash
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    -dash/: |
+      [dir]
