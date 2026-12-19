@@ -121,19 +121,34 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 // MaxFileBytes caps how much of one written file is kept in a result.
 const MaxFileBytes = 64 << 10
 
-// changedFiles lists the regular files and symlinks in wd that are new or
-// differ from the case's input files, and the input files that are gone.
-// Binary content is kept as its size and SHA-256, and symlinks as their link
-// target, so a spec stays readable.
+// changedFiles lists the regular files, symlinks, and newly created empty
+// directories in wd that are new or differ from the case's input files, and
+// the input files or directories that are gone. Binary content is kept as its
+// size and SHA-256, symlinks as their link target, and empty directories as
+// [dir], so a spec stays readable.
 func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) {
+	inputDirs := map[string]bool{}
+	for name := range inputs {
+		cur := strings.TrimSuffix(name, "/")
+		if strings.HasSuffix(name, "/") && cur != "" {
+			inputDirs[cur] = true
+		}
+		for {
+			i := strings.LastIndexByte(cur, '/')
+			if i <= 0 {
+				break
+			}
+			cur = cur[:i]
+			inputDirs[cur] = true
+		}
+	}
+
 	var files spec.FileMap
 	seen := map[string]bool{}
+	var dirs []string
+	nonEmpty := map[string]bool{}
 	filepath.WalkDir(wd, func(p string, d fs.DirEntry, err error) error {
-		if err != nil {
-			return nil
-		}
-		typ := d.Type()
-		if !typ.IsRegular() && typ&fs.ModeSymlink == 0 {
+		if err != nil || p == wd {
 			return nil
 		}
 		rel, err := filepath.Rel(wd, p)
@@ -141,6 +156,17 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 			return nil
 		}
 		rel = filepath.ToSlash(rel)
+		if i := strings.LastIndexByte(rel, '/'); i > 0 {
+			nonEmpty[rel[:i]] = true
+		}
+		typ := d.Type()
+		if typ.IsDir() {
+			dirs = append(dirs, rel)
+			return nil
+		}
+		if !typ.IsRegular() && typ&fs.ModeSymlink == 0 {
+			return nil
+		}
 		seen[rel] = true
 		if typ&fs.ModeSymlink != 0 {
 			target, err := os.Readlink(p)
@@ -166,8 +192,24 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 		files[rel] = fileText(b)
 		return nil
 	})
+	for _, d := range dirs {
+		if !nonEmpty[d] && !inputDirs[d] {
+			if files == nil {
+				files = spec.FileMap{}
+			}
+			files[d+"/"] = "[dir]\n"
+		}
+	}
 	var removed []string
 	for name := range inputs {
+		if strings.HasSuffix(name, "/") {
+			trimmed := strings.TrimSuffix(name, "/")
+			if fi, err := os.Lstat(filepath.Join(wd, filepath.FromSlash(trimmed))); err == nil && fi.IsDir() {
+				continue
+			}
+			removed = append(removed, name)
+			continue
+		}
 		if !seen[name] {
 			if fi, err := os.Lstat(filepath.Join(wd, filepath.FromSlash(name))); err == nil && (fi.Mode().IsRegular() || fi.Mode()&os.ModeSymlink != 0) {
 				continue
@@ -224,7 +266,13 @@ func writeFiles(wd string, files map[string]string) error {
 	sort.Strings(names)
 	parents := func(name string) []string {
 		var ds []string
-		for d := filepath.Dir(filepath.Join(wd, filepath.FromSlash(name))); d != wd && strings.HasPrefix(d, wd+string(filepath.Separator)); d = filepath.Dir(d) {
+		trimmed := strings.TrimSuffix(name, "/")
+		p := filepath.Join(wd, filepath.FromSlash(trimmed))
+		start := filepath.Dir(p)
+		if strings.HasSuffix(name, "/") {
+			start = p
+		}
+		for d := start; d != wd && strings.HasPrefix(d, wd+string(filepath.Separator)); d = filepath.Dir(d) {
 			ds = append(ds, d)
 		}
 		return ds
@@ -232,16 +280,23 @@ func writeFiles(wd string, files map[string]string) error {
 	pending := map[string]bool{}
 	for i := len(names) - 1; i >= 0; i-- {
 		name := names[i]
-		p := filepath.Join(wd, filepath.FromSlash(name))
-		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-			return err
-		}
-		if err := os.WriteFile(p, []byte(files[name]), 0o644); err != nil {
-			return err
-		}
-		t := FileTime.Add(time.Duration(i) * time.Hour)
-		if err := os.Chtimes(p, t, t); err != nil {
-			return err
+		if strings.HasSuffix(name, "/") {
+			p := filepath.Join(wd, filepath.FromSlash(strings.TrimSuffix(name, "/")))
+			if err := os.MkdirAll(p, 0o755); err != nil {
+				return err
+			}
+		} else {
+			p := filepath.Join(wd, filepath.FromSlash(name))
+			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+				return err
+			}
+			if err := os.WriteFile(p, []byte(files[name]), 0o644); err != nil {
+				return err
+			}
+			t := FileTime.Add(time.Duration(i) * time.Hour)
+			if err := os.Chtimes(p, t, t); err != nil {
+				return err
+			}
 		}
 		for _, d := range parents(name) {
 			pending[d] = true

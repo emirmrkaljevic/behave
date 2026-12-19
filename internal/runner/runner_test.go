@@ -171,3 +171,22 @@ func TestRunTracksSymlinks(t *testing.T) {
 		t.Fatalf("files %v removed %v", o.Result.Files, o.Result.Removed)
 	}
 }
+
+func TestRunTracksEmptyDirs(t *testing.T) {
+	c := &spec.Case{
+		Args:  []string{"-c", "mkdir solo; mkdir -p a/b/c; mkdir -p withfile && printf hi > withfile/f; rmdir gone; rm sub/only"},
+		Files: map[string]string{"gone/": "", "keep/": "", "sub/only": "x"},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantFiles := spec.FileMap{
+		"solo/":      "[dir]\n",
+		"a/b/c/":     "[dir]\n",
+		"withfile/f": "hi",
+	}
+	if fmt.Sprint(o.Result.Files) != fmt.Sprint(wantFiles) || fmt.Sprint(o.Result.Removed) != "[gone/ sub/only]" {
+		t.Fatalf("files %v removed %v", o.Result.Files, o.Result.Removed)
+	}
+}
