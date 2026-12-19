@@ -1,0 +1,19 @@
+name: hide pattern overridden by -a
+args:
+  - --hide=*.txt
+  - -a
+files:
+  a.txt: |
+    x
+  b.log: |
+    y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    .
+    ..
+    a.txt
+    b.log
+  stderr: ""

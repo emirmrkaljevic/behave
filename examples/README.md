@@ -1470,3 +1470,29 @@ behave diff examples/dd --impl ./uutils/dd
 behave diff examples/dd --impl ./uutils/dd --ignore-stderr
 # 25/25
 ```
+
+## `ls/`: 27 recorded cases for GNU `ls`
+
+Default and `-1` listings, hidden files (`-a`, `-A`), `-d`, type indicators (`-F`,
+`-p`, `--indicator-style=file-type`), sorting (`-r`, `-S`, `-t`, `-X`, `-v`,
+`--group-directories-first`), recursive listing (`-R`), comma format (`-m`), filtering
+(`-B`, `-I`, `--hide`), symlink dereferencing (`-L`, `-H`, including a dangling
+symlink), quoting (`-Q`, `--quoting-style=c`), `--`, and error paths. Cases seed
+regular files, empty directories, and symlinks under `files`. Recorded with GNU
+coreutils 9.7.
+
+```sh
+behave run examples/ls
+# ls vs ls: 27/27 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 26/27 match: the only difference is clap's error
+wording on `--no-such-flag`. Every listing, indicator, sort order, and exit code
+matches, so `--ignore-stderr` passes 27/27.
+
+```sh
+behave diff examples/ls --impl ./uutils/ls
+# 26/27 (stderr 1)
+behave diff examples/ls --impl ./uutils/ls --ignore-stderr
+# 27/27
+```

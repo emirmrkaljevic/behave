@@ -1,0 +1,38 @@
+name: classify appends type indicators (-F)
+args:
+  - -F
+files:
+  .hidden: |
+    secret
+  a.txt: |
+    short
+  b.log: |
+    a much longer line of text for size sorting
+  backup.txt~: |
+    old
+  c.txt: |
+    mid length
+  dangling: |
+    [symlink -> missing.txt]
+  dirlink: |
+    [symlink -> sub]
+  empty/: ""
+  link: |
+    [symlink -> a.txt]
+  sub/x.txt: |
+    inside
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt
+    b.log
+    backup.txt~
+    c.txt
+    dangling@
+    dirlink@
+    empty/
+    link@
+    sub/
+  stderr: ""

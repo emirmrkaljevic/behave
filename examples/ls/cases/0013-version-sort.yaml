@@ -1,0 +1,18 @@
+name: natural version sort (-v)
+args:
+  - -v
+files:
+  v1.txt: ""
+  v10.txt: ""
+  v2.txt: ""
+  v20.txt: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    v1.txt
+    v2.txt
+    v10.txt
+    v20.txt
+  stderr: ""

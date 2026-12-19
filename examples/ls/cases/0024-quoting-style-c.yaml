@@ -1,0 +1,16 @@
+name: C-style quoting for special characters
+args:
+  - --quoting-style=c
+files:
+  a.txt: |
+    x
+  two words.txt: |
+    y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    "a.txt"
+    "two words.txt"
+  stderr: ""

@@ -1,0 +1,16 @@
+name: quote filenames with double quotes (-Q)
+args:
+  - -Q
+files:
+  a.txt: |
+    x
+  two words.txt: |
+    y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    "a.txt"
+    "two words.txt"
+  stderr: ""

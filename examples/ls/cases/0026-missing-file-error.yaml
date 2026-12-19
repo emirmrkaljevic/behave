@@ -1,0 +1,13 @@
+name: missing file exits with status 2
+args:
+  - no-such-file
+files:
+  a.txt: |
+    x
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: cannot access 'no-such-file': No such file or directory
