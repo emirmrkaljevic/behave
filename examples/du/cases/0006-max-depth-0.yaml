@@ -1,0 +1,15 @@
+name: -d 0 matches summarize
+args:
+  - -b
+  - -d
+  - "0"
+  - tree
+files:
+  tree/a.txt: |
+    hello
+  tree/sub/b.txt: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "17\ttree\n"
+  stderr: ""

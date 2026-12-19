@@ -1,0 +1,15 @@
+name: -s and -d together are rejected
+args:
+  - -s
+  - -d
+  - "1"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: warning: summarizing conflicts with --max-depth=1
+    Try '$CMD --help' for more information.

@@ -1,0 +1,13 @@
+name: -a lists individual files as well as directories
+args:
+  - -ab
+  - tree
+files:
+  tree/a.txt: |
+    hello
+  tree/sub/b.txt: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "11\ttree/sub\n11\ttree/sub/b.txt\n17\ttree\n6\ttree/a.txt\n"
+  stderr: ""

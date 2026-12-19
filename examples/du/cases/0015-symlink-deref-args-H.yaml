@@ -1,0 +1,16 @@
+name: -H follows command-line symlink only
+args:
+  - -b
+  - -H
+  - linkdir
+files:
+  linkdir: |
+    [symlink -> real]
+  real/a.txt: |
+    hello
+  real/inner: |
+    [symlink -> a.txt]
+expect:
+  exit: 0
+  stdout: "11\tlinkdir\n"
+  stderr: ""

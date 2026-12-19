@@ -1,0 +1,16 @@
+name: -0 terminates output lines with NUL
+args:
+  - -b
+  - "-0"
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    hello
+  b.txt: |
+    xy
+expect:
+  exit: 0
+  stdout:
+    base64: NglhLnR4dAAzCWIudHh0AA==
+  stderr: ""

@@ -1,0 +1,17 @@
+name: -d 1 stops at immediate subdirectories
+args:
+  - -b
+  - -d
+  - "1"
+  - tree
+files:
+  tree/a.txt: |
+    hello
+  tree/sub/b.txt: |
+    0123456789
+  tree/sub/deep/c.txt: |
+    1234
+expect:
+  exit: 0
+  stdout: "16\ttree/sub\n22\ttree\n"
+  stderr: ""

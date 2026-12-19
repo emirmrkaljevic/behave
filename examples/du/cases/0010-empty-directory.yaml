@@ -1,0 +1,10 @@
+name: empty directory has apparent size 0
+args:
+  - -b
+  - empty
+files:
+  empty/: ""
+expect:
+  exit: 0
+  stdout: "0\tempty\n"
+  stderr: ""

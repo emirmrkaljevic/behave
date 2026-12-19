@@ -1,0 +1,13 @@
+name: apparent size of a directory tree
+args:
+  - -b
+  - tree
+files:
+  tree/a.txt: |
+    hello
+  tree/sub/b.txt: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "11\ttree/sub\n17\ttree\n"
+  stderr: ""

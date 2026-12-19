@@ -1,0 +1,12 @@
+name: -- handles a filename starting with a dash
+args:
+  - -b
+  - --
+  - -file
+files:
+  -file: |
+    hello
+expect:
+  exit: 0
+  stdout: "6\t-file\n"
+  stderr: ""

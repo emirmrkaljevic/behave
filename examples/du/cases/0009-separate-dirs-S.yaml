@@ -1,0 +1,14 @@
+name: -S excludes subdirectory sizes from parent
+args:
+  - -b
+  - -S
+  - tree
+files:
+  tree/a.txt: |
+    hello
+  tree/sub/b.txt: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "11\ttree/sub\n6\ttree\n"
+  stderr: ""

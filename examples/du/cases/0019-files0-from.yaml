@@ -1,0 +1,14 @@
+name: --files0-from reads NUL-separated operands
+args:
+  - -b
+  - --files0-from=list.txt
+files:
+  a.txt: |
+    hello
+  b.txt: |
+    xy
+  list.txt: "a.txt\0b.txt\0"
+expect:
+  exit: 0
+  stdout: "3\tb.txt\n6\ta.txt\n"
+  stderr: ""

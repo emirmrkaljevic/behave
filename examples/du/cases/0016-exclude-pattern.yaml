@@ -1,0 +1,14 @@
+name: --exclude skips matching files
+args:
+  - -ab
+  - --exclude=*.log
+  - tree
+files:
+  tree/a.txt: |
+    hello
+  tree/debug.log: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "6\ttree\n6\ttree/a.txt\n"
+  stderr: ""

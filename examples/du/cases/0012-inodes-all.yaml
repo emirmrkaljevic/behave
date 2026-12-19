@@ -1,0 +1,13 @@
+name: --inodes -a lists each entry with count 1
+args:
+  - --inodes
+  - -a
+  - tree
+files:
+  tree/a.txt: |
+    hello
+  tree/empty/: ""
+expect:
+  exit: 0
+  stdout: "1\ttree/a.txt\n1\ttree/empty\n3\ttree\n"
+  stderr: ""

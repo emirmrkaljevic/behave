@@ -1520,3 +1520,28 @@ behave diff examples/install --impl ./uutils/install
 behave diff examples/install --impl ./uutils/install --ignore-stderr
 # 25/26 (stdout 1)
 ```
+
+## `du/`: 27 recorded cases for GNU `du`
+
+Apparent sizes (`-b`, `--apparent-size`, `-h`), directory trees (`-a`, `-s`, `-d`,
+`-c`, `-S`), empty directories, inode counts (`--inodes`), symlink handling (`-P`,
+`-L`, `-H`), exclusions (`--exclude`, `-X`), NUL-delimited output and input (`-0`,
+`--files0-from`), thresholds (`-t`), fixed timestamps (`--time`, `--time-style=full-iso`),
+`--`, and error paths. Cases seed regular files, empty directories, and symlinks under
+`files`. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/du
+# du vs du: 27/27 passed, 0 failed, 0 skipped
+```
+
+Against uutils coreutils 0.12.0, 25/27 match: both differences are stderr wording on
+`-s -d 1` and `--no-such-flag`. Every size, inode count, timestamp, and exit code
+matches, so `--ignore-stderr` passes 27/27.
+
+```sh
+behave diff examples/du --impl ./uutils/du
+# 25/27 (stderr 2)
+behave diff examples/du --impl ./uutils/du --ignore-stderr
+# 27/27
+```

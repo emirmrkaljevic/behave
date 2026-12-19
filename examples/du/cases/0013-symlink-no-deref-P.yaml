@@ -1,0 +1,14 @@
+name: -P counts symlink itself without following
+args:
+  - -b
+  - -P
+  - link.txt
+files:
+  link.txt: |
+    [symlink -> target.txt]
+  target.txt: |
+    0123456789abcdef
+expect:
+  exit: 0
+  stdout: "10\tlink.txt\n"
+  stderr: ""

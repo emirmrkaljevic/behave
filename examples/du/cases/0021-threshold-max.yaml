@@ -1,0 +1,15 @@
+name: -t with negative value excludes larger entries
+args:
+  - -ab
+  - -t
+  - "-8"
+  - tree
+files:
+  tree/big.txt: |
+    0123456789
+  tree/small.txt: |
+    hi
+expect:
+  exit: 0
+  stdout: "3\ttree/small.txt\n"
+  stderr: ""

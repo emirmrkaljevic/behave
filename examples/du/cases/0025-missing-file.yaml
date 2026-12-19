@@ -1,0 +1,9 @@
+name: missing operand prints error and exits 1
+args:
+  - -b
+  - nope.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot access 'nope.txt': No such file or directory

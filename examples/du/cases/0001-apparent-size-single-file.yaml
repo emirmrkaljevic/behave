@@ -1,0 +1,11 @@
+name: apparent size of a single file
+args:
+  - -b
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: "6\ta.txt\n"
+  stderr: ""

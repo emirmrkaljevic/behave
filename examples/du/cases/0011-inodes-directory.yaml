@@ -1,0 +1,14 @@
+name: --inodes counts files and directories
+args:
+  - --inodes
+  - -s
+  - tree
+files:
+  tree/a.txt: |
+    hello
+  tree/sub/b.txt: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "4\ttree\n"
+  stderr: ""

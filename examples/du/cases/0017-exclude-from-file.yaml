@@ -1,0 +1,17 @@
+name: -X reads exclude patterns from a file
+args:
+  - -ab
+  - -X
+  - ignore.txt
+  - tree
+files:
+  ignore.txt: |
+    *.tmp
+  tree/a.txt: |
+    hello
+  tree/cache.tmp: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "6\ttree\n6\ttree/a.txt\n"
+  stderr: ""

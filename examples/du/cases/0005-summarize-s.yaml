@@ -1,0 +1,16 @@
+name: -s prints only the total for each argument
+args:
+  - -sb
+  - tree
+  - other.txt
+files:
+  other.txt: |
+    xy
+  tree/a.txt: |
+    hello
+  tree/sub/b.txt: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "17\ttree\n3\tother.txt\n"
+  stderr: ""

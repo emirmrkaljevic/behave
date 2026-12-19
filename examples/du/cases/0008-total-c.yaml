@@ -1,0 +1,15 @@
+name: -c prints a grand total line
+args:
+  - -sb
+  - -c
+  - a.txt
+  - tree
+files:
+  a.txt: |
+    hello
+  tree/b.txt: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "11\ttree\n17\ttotal\n6\ta.txt\n"
+  stderr: ""

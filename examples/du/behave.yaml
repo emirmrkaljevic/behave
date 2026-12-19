@@ -1,0 +1,8 @@
+command: du
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - sortlines
+recorded_from: du (GNU coreutils) 9.7

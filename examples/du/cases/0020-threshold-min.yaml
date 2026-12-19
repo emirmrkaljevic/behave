@@ -1,0 +1,15 @@
+name: -t excludes entries smaller than threshold
+args:
+  - -ab
+  - -t
+  - "8"
+  - tree
+files:
+  tree/big.txt: |
+    0123456789
+  tree/small.txt: |
+    hi
+expect:
+  exit: 0
+  stdout: "11\ttree/big.txt\n14\ttree\n"
+  stderr: ""

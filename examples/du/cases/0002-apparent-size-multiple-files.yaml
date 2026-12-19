@@ -1,0 +1,14 @@
+name: apparent size of multiple files
+args:
+  - -b
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    hello
+  b.txt: |
+    0123456789
+expect:
+  exit: 0
+  stdout: "11\tb.txt\n6\ta.txt\n"
+  stderr: ""

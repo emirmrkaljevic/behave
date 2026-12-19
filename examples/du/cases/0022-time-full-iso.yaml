@@ -1,0 +1,13 @@
+name: --time with --time-style=full-iso prints fixed mtime
+args:
+  - -b
+  - --time
+  - --time-style=full-iso
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: "6\t2024-03-01 12:00:00.000000000 +0000\ta.txt\n"
+  stderr: ""

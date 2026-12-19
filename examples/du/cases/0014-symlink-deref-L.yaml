@@ -1,0 +1,14 @@
+name: -L follows symlinks to target size
+args:
+  - -b
+  - -L
+  - link.txt
+files:
+  link.txt: |
+    [symlink -> target.txt]
+  target.txt: |
+    0123456789abcdef
+expect:
+  exit: 0
+  stdout: "17\tlink.txt\n"
+  stderr: ""
