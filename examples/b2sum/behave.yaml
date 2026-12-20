@@ -1,0 +1,8 @@
+command: b2sum
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+recorded_from: b2sum (GNU coreutils) 9.7

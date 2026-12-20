@@ -1,0 +1,14 @@
+name: -c verifies BSD-style tagged checksum with length
+args:
+  - -c
+  - sums.txt
+files:
+  a.txt: |
+    hello
+  sums.txt: |
+    BLAKE2b-128 (a.txt) = ea41b4de6c03f13a95758b28dd75693e
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+  stderr: ""

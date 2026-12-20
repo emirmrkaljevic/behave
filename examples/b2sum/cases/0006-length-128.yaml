@@ -1,0 +1,13 @@
+name: -l 128 truncates digest to 128 bits
+args:
+  - -l
+  - "128"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: |
+    ea41b4de6c03f13a95758b28dd75693e  a.txt
+  stderr: ""

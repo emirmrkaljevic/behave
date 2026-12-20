@@ -1635,3 +1635,25 @@ behave diff examples/chmod --impl ./coreutils-0.12.0/chmod
 behave diff examples/chmod --impl ./coreutils-0.12.0/chmod --ignore-stderr
 # 26/26
 ```
+
+## `b2sum/`: 25 recorded cases for GNU `b2sum`
+
+Stdin and file BLAKE2b hashing, `-l`/`--length` (8, 128, 256, 0 default, non-multiple
+of 8 error), `-b`, `--tag` (default and with `-l`), NUL-terminated `-z`, `--`,
+`-c`/`--check` (valid, BSD tag with length, mismatch, `--quiet`, `--status`,
+`--ignore-missing`, `--strict`, `-w` warning on malformed line), missing file, and
+unknown option. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/b2sum
+# b2sum vs b2sum: 25/25 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/b2sum --impl ./coreutils-0.12.0/b2sum
+# 24/25: only unknown option (-Q) differs on stderr
+behave diff examples/b2sum --impl ./coreutils-0.12.0/b2sum --ignore-stderr
+# 25/25
+```

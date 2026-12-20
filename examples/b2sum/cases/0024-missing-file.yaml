@@ -1,0 +1,8 @@
+name: missing file exits 1
+args:
+  - missing.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing.txt: No such file or directory

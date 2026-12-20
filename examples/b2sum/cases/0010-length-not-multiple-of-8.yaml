@@ -1,0 +1,14 @@
+name: -l 100 fails as not a multiple of 8
+args:
+  - -l
+  - "100"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid length: '100'
+    $CMD: length is not a multiple of 8

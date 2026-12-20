@@ -1,0 +1,14 @@
+name: --tag with -l 128 includes length in tag
+args:
+  - --tag
+  - -l
+  - "128"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: |
+    BLAKE2b-128 (a.txt) = ea41b4de6c03f13a95758b28dd75693e
+  stderr: ""

@@ -1,0 +1,17 @@
+name: -c --quiet suppresses OK lines
+args:
+  - -c
+  - --quiet
+  - sums.txt
+files:
+  a.txt: |
+    hello
+  b.txt: |
+    world
+  sums.txt: |
+    f60ce482e5cc1229f39d71313171a8d9f4ca3a87d066bf4b205effb528192a75f14f3271e2c1a90e1de53f275b4d4793eef2f5e31ea90d2ce29d2e481c36435f  a.txt
+    73597e953107e668343567d6c86cc10f8a17f5dbc643cba2c85176b5e8fd21f41ea93f122210eefa2c48deb49173bf7c344d4f6e84f4ad324fdbe6e4325597d4  b.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

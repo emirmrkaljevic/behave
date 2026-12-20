@@ -1,0 +1,15 @@
+name: -z terminates lines with NUL
+args:
+  - -z
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    hello
+  b.txt: |
+    world
+expect:
+  exit: 0
+  stdout:
+    base64: ZjYwY2U0ODJlNWNjMTIyOWYzOWQ3MTMxMzE3MWE4ZDlmNGNhM2E4N2QwNjZiZjRiMjA1ZWZmYjUyODE5MmE3NWYxNGYzMjcxZTJjMWE5MGUxZGU1M2YyNzViNGQ0NzkzZWVmMmY1ZTMxZWE5MGQyY2UyOWQyZTQ4MWMzNjQzNWYgIGEudHh0ADczNTk3ZTk1MzEwN2U2NjgzNDM1NjdkNmM4NmNjMTBmOGExN2Y1ZGJjNjQzY2JhMmM4NTE3NmI1ZThmZDIxZjQxZWE5M2YxMjIyMTBlZWZhMmM0OGRlYjQ5MTczYmY3YzM0NGQ0ZjZlODRmNGFkMzI0ZmRiZTZlNDMyNTU5N2Q0ICBiLnR4dAA=
+  stderr: ""

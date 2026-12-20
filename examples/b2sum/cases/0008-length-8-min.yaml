@@ -1,0 +1,13 @@
+name: -l 8 minimum valid length
+args:
+  - -l
+  - "8"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: |
+    27  a.txt
+  stderr: ""
