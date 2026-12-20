@@ -1,0 +1,13 @@
+name: -t YYMMDDhhmm.ss treats 69-99 as 19xx
+args:
+  - -t
+  - "9912312359.59"
+  - y99.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    y99.txt: ""
+  mtimes:
+    y99.txt: "1999-12-31T23:59:59Z"

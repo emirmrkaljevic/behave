@@ -1,0 +1,16 @@
+name: -r copies mtime from reference file
+args:
+  - -r
+  - ref.txt
+  - target.txt
+files:
+  ref.txt: |
+    r
+  target.txt: |
+    t
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  mtimes:
+    target.txt: "2024-03-01T12:00:00Z"

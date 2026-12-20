@@ -1,0 +1,13 @@
+name: -t YYMMDDhhmm.ss treats 00-68 as 20xx
+args:
+  - -t
+  - "2203040506.07"
+  - y2k.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    y2k.txt: ""
+  mtimes:
+    y2k.txt: "2022-03-04T05:06:07Z"

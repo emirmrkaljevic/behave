@@ -1,0 +1,10 @@
+name: -r with missing reference file fails
+args:
+  - -r
+  - nope.txt
+  - target.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: failed to get attributes of 'nope.txt': No such file or directory

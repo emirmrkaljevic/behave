@@ -1,0 +1,9 @@
+name: create single empty file
+args:
+  - new.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    new.txt: ""

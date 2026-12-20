@@ -1,0 +1,13 @@
+name: -a leaves modification time unchanged
+args:
+  - -a
+  - -t
+  - "202002030405.06"
+  - a.txt
+files:
+  a.txt: |
+    keep
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

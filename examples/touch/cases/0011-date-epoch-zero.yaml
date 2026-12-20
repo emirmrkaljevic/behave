@@ -1,0 +1,13 @@
+name: -d @0 sets Unix epoch
+args:
+  - -d
+  - '@0'
+  - epoch.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    epoch.txt: ""
+  mtimes:
+    epoch.txt: "1970-01-01T00:00:00Z"

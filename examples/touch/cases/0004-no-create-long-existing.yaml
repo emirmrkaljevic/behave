@@ -1,0 +1,15 @@
+name: --no-create updates existing file mtime
+args:
+  - --no-create
+  - -t
+  - "202001020304.05"
+  - a.txt
+files:
+  a.txt: |
+    keep
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  mtimes:
+    a.txt: "2020-01-02T03:04:05Z"

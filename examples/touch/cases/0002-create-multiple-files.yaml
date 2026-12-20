@@ -1,0 +1,13 @@
+name: create multiple empty files
+args:
+  - a.txt
+  - b.txt
+  - c.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a.txt: ""
+    b.txt: ""
+    c.txt: ""

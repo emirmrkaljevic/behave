@@ -1,0 +1,13 @@
+name: -d @1609459200 sets exact UTC timestamp
+args:
+  - -d
+  - '@1609459200'
+  - epoch2021.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    epoch2021.txt: ""
+  mtimes:
+    epoch2021.txt: "2021-01-01T00:00:00Z"

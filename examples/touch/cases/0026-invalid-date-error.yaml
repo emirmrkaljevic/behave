@@ -1,0 +1,10 @@
+name: invalid -d string fails
+args:
+  - -d
+  - not-a-date-xyz
+  - a.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid date format 'not-a-date-xyz'

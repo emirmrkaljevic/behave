@@ -1,0 +1,13 @@
+name: -d preserves subsecond precision
+args:
+  - -d
+  - "2020-01-02 03:04:05.123456789"
+  - nano.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    nano.txt: ""
+  mtimes:
+    nano.txt: "2020-01-02T03:04:05.123456789Z"

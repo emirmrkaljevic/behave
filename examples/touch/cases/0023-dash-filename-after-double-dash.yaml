@@ -1,0 +1,14 @@
+name: -- allows filename starting with dash
+args:
+  - -t
+  - "202006070809.10"
+  - --
+  - -dash.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    -dash.txt: ""
+  mtimes:
+    -dash.txt: "2020-06-07T08:09:10Z"

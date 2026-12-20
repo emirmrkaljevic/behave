@@ -1,0 +1,13 @@
+name: -d date only defaults time to 00:00:00
+args:
+  - -d
+  - "2019-11-20"
+  - dateonly.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dateonly.txt: ""
+  mtimes:
+    dateonly.txt: "2019-11-20T00:00:00Z"

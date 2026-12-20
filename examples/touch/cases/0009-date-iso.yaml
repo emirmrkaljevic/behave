@@ -1,0 +1,13 @@
+name: -d ISO date and time
+args:
+  - -d
+  - "2020-05-06 07:08:09"
+  - iso.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    iso.txt: ""
+  mtimes:
+    iso.txt: "2020-05-06T07:08:09Z"

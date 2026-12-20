@@ -1,0 +1,15 @@
+name: -m updates modification time
+args:
+  - -m
+  - -t
+  - "202002030405.06"
+  - a.txt
+files:
+  a.txt: |
+    keep
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  mtimes:
+    a.txt: "2020-02-03T04:05:06Z"

@@ -1,0 +1,17 @@
+name: -h updates symlink mtime without changing target
+args:
+  - -h
+  - -t
+  - "202005060708.09"
+  - lnk
+files:
+  lnk: |
+    [symlink -> target.txt]
+  target.txt: |
+    t
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  mtimes:
+    lnk: "2020-05-06T07:08:09Z"

@@ -1,0 +1,8 @@
+name: -c skips missing file
+args:
+  - -c
+  - missing.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

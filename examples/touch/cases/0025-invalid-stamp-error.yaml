@@ -1,0 +1,10 @@
+name: invalid -t format fails
+args:
+  - -t
+  - notastamp
+  - a.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid date format 'notastamp'

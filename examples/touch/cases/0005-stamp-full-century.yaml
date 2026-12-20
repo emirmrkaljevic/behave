@@ -1,0 +1,13 @@
+name: -t CCYYMMDDhhmm.ss creates file with mtime
+args:
+  - -t
+  - "202001020304.05"
+  - stamped.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    stamped.txt: ""
+  mtimes:
+    stamped.txt: "2020-01-02T03:04:05Z"

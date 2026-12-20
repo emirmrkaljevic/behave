@@ -1,0 +1,10 @@
+name: unknown option fails
+args:
+  - --not-a-real-flag
+  - a.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--not-a-real-flag'
+    Try '$CMD --help' for more information.

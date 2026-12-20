@@ -1,0 +1,15 @@
+name: --reference creates target with reference mtime
+args:
+  - --reference=ref.txt
+  - created.txt
+files:
+  ref.txt: |
+    r
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    created.txt: ""
+  mtimes:
+    created.txt: "2024-03-01T12:00:00Z"

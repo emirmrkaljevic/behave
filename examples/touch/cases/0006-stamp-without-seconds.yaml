@@ -1,0 +1,13 @@
+name: -t CCYYMMDDhhmm defaults seconds to 00
+args:
+  - -t
+  - "202106151430"
+  - nosec.txt
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    nosec.txt: ""
+  mtimes:
+    nosec.txt: "2021-06-15T14:30:00Z"
