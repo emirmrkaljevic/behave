@@ -57,8 +57,12 @@ type Result struct {
 	// Files the command created or changed in the work dir, and the input
 	// files it removed. They are compared only when the expectation lists
 	// any, so specs recorded before file tracking replay unchanged.
-	Files   FileMap  `yaml:"files,omitempty"`
-	Removed []string `yaml:"removed,omitempty"`
+	Files   FileMap           `yaml:"files,omitempty"`
+	Removed []string          `yaml:"removed,omitempty"`
+	// Modes records non-default permission bits (4-digit octal, e.g. "0755")
+	// for regular files and FIFOs (default 0644) and directories (default 0755).
+	// Compared only when the expectation lists any.
+	Modes   map[string]string `yaml:"modes,omitempty"`
 }
 
 // Blob is text stored readably in YAML, or base64 when it is not valid UTF-8.

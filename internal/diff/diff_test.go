@@ -50,3 +50,20 @@ func TestCompareFiles(t *testing.T) {
 		t.Fatalf("%+v", ms)
 	}
 }
+
+func TestCompareModes(t *testing.T) {
+	want, got := r(0, "", ""), r(0, "", "")
+	got.Modes = map[string]string{"a.txt": "0755"}
+	if Compare(want, got, Options{}) != nil {
+		t.Fatal("modes are only compared when the expectation lists some")
+	}
+	want.Modes = map[string]string{"a.txt": "0600", "b.txt": "0755"}
+	got.Modes = map[string]string{"a.txt": "0755", "c.txt": "0700"}
+	ms := Compare(want, got, Options{})
+	if len(ms) != 3 || ms[0].Field != "modes" ||
+		!strings.Contains(ms[0].Text, "a.txt: want 0600, got 0755") ||
+		!strings.Contains(ms[1].Text, "b.txt: want 0755, got default") ||
+		!strings.Contains(ms[2].Text, "c.txt: want default, got 0700") {
+		t.Fatalf("%+v", ms)
+	}
+}

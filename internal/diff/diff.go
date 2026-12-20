@@ -44,6 +44,9 @@ func Compare(want, got *spec.Result, o Options) []Mismatch {
 	if want.Files != nil || want.Removed != nil {
 		ms = append(ms, compareFiles(want, got)...)
 	}
+	if want.Modes != nil {
+		ms = append(ms, compareModes(want, got)...)
+	}
 	return ms
 }
 
@@ -75,6 +78,35 @@ func compareFiles(want, got *spec.Result) []Mismatch {
 	}
 	if w, g := strings.Join(want.Removed, " "), strings.Join(got.Removed, " "); w != g {
 		ms = append(ms, Mismatch{"files", fmt.Sprintf("removed: want [%s], got [%s]", w, g)})
+	}
+	return ms
+}
+
+func compareModes(want, got *spec.Result) []Mismatch {
+	var ms []Mismatch
+	names := map[string]bool{}
+	for k := range want.Modes {
+		names[k] = true
+	}
+	for k := range got.Modes {
+		names[k] = true
+	}
+	keys := make([]string, 0, len(names))
+	for k := range names {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		w, wok := want.Modes[k]
+		g, gok := got.Modes[k]
+		switch {
+		case !gok:
+			ms = append(ms, Mismatch{"modes", fmt.Sprintf("mode %s: want %s, got default", k, w)})
+		case !wok:
+			ms = append(ms, Mismatch{"modes", fmt.Sprintf("mode %s: want default, got %s", k, g)})
+		case w != g:
+			ms = append(ms, Mismatch{"modes", fmt.Sprintf("mode %s: want %s, got %s", k, w, g)})
+		}
 	}
 	return ms
 }

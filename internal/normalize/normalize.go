@@ -142,6 +142,13 @@ func (n *Normalizer) Result(r *spec.Result, ctx Context) {
 		}
 		r.Removed = removed
 	}
+	if r.Modes != nil {
+		modes := make(map[string]string, len(r.Modes))
+		for name, mode := range r.Modes {
+			modes[string(n.Apply([]byte(name), ctx))] = mode
+		}
+		r.Modes = modes
+	}
 }
 
 func workdir(b []byte, ctx Context) []byte {

@@ -220,6 +220,33 @@ func TestRunInputSymlinks(t *testing.T) {
 	}
 }
 
+func TestRunTracksModes(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "chmod 755 exec.sh; chmod 000 locked.txt; chmod 700 secret; chmod 1755 sticky; mkfifo -m 600 p"},
+		Files: map[string]string{
+			"exec.sh":    "#!/bin/sh\n",
+			"locked.txt": "nope",
+			"plain.txt":  "keep",
+			"secret/":    "",
+			"sticky/":    "",
+		},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantModes := map[string]string{
+		"exec.sh":    "0755",
+		"locked.txt": "0000",
+		"p":          "0600",
+		"secret/":    "0700",
+		"sticky/":    "1755",
+	}
+	if fmt.Sprint(o.Result.Modes) != fmt.Sprint(wantModes) {
+		t.Fatalf("modes %v, want %v", o.Result.Modes, wantModes)
+	}
+}
+
 func TestRunTracksFIFOs(t *testing.T) {
 	c := &spec.Case{
 		Args: []string{"-c", "test -p keep && printf ok; mkdir sub && mkfifo created sub/pipe; rm gone; rm tofile && printf plain > tofile; rm topipe && mkfifo topipe"},

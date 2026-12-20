@@ -59,7 +59,17 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	if err != nil {
 		return nil, err
 	}
-	defer os.RemoveAll(root)
+	defer func() {
+		if err := os.RemoveAll(root); err != nil {
+			_ = filepath.WalkDir(root, func(p string, d fs.DirEntry, _ error) error {
+				if d != nil && d.IsDir() {
+					_ = os.Chmod(p, 0o700)
+				}
+				return nil
+			})
+			_ = os.RemoveAll(root)
+		}
+	}()
 	wd := filepath.Join(root, "work")
 	if err := os.Mkdir(wd, 0o755); err != nil {
 		return nil, err
@@ -114,7 +124,7 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	default:
 		return nil, err // could not start: missing binary etc.
 	}
-	out.Result.Files, out.Result.Removed = changedFiles(wd, c.Files)
+	out.Result.Files, out.Result.Removed, out.Result.Modes = changedFiles(wd, c.Files)
 	return out, nil
 }
 
@@ -126,7 +136,7 @@ const MaxFileBytes = 64 << 10
 // the input files or directories that are gone. Binary content is kept as its
 // size and SHA-256, symlinks as their link target, and empty directories as
 // [dir], so a spec stays readable.
-func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) {
+func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, map[string]string) {
 	inputDirs := map[string]bool{}
 	for name := range inputs {
 		cur := strings.TrimSuffix(name, "/")
@@ -144,6 +154,16 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 	}
 
 	var files spec.FileMap
+	var modes map[string]string
+	recordMode := func(key string, m fs.FileMode, def string) {
+		ms := formatMode(m)
+		if ms != def {
+			if modes == nil {
+				modes = map[string]string{}
+			}
+			modes[key] = ms
+		}
+	}
 	seen := map[string]bool{}
 	var dirs []string
 	nonEmpty := map[string]bool{}
@@ -161,6 +181,9 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 		}
 		typ := d.Type()
 		if typ.IsDir() {
+			if fi, err := d.Info(); err == nil {
+				recordMode(rel+"/", fi.Mode(), "0755")
+			}
 			dirs = append(dirs, rel)
 			return nil
 		}
@@ -185,6 +208,9 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 			return nil
 		}
 		if typ&fs.ModeNamedPipe != 0 {
+			if fi, err := d.Info(); err == nil {
+				recordMode(rel, fi.Mode(), "0644")
+			}
 			if in, ok := inputs[rel]; ok && isFIFOInput(in) {
 				return nil
 			}
@@ -193,6 +219,9 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 			}
 			files[rel] = "[fifo]\n"
 			return nil
+		}
+		if fi, err := d.Info(); err == nil {
+			recordMode(rel, fi.Mode(), "0644")
 		}
 		b, err := os.ReadFile(p)
 		if err != nil {
@@ -235,7 +264,22 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 		}
 	}
 	sort.Strings(removed)
-	return files, removed
+	return files, removed, modes
+}
+
+// formatMode formats permission bits plus setuid/setgid/sticky as 4-digit octal.
+func formatMode(m fs.FileMode) string {
+	bits := uint32(m.Perm())
+	if m&fs.ModeSetuid != 0 {
+		bits |= 0o4000
+	}
+	if m&fs.ModeSetgid != 0 {
+		bits |= 0o2000
+	}
+	if m&fs.ModeSticky != 0 {
+		bits |= 0o1000
+	}
+	return fmt.Sprintf("%04o", bits)
 }
 
 // isFIFOInput reports whether an input file value uses the "[fifo]" notation
