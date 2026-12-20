@@ -219,3 +219,31 @@ func TestRunInputSymlinks(t *testing.T) {
 		t.Fatalf("files %v removed %v", o.Result.Files, o.Result.Removed)
 	}
 }
+
+func TestRunTracksFIFOs(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "test -p keep && printf ok; mkdir sub && mkfifo created sub/pipe; rm gone; rm tofile && printf plain > tofile; rm topipe && mkfifo topipe"},
+		Files: map[string]string{
+			"keep":   "[fifo]\n",
+			"gone":   "[fifo]\n",
+			"tofile": "[fifo]",
+			"topipe": "old",
+		},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "ok" {
+		t.Fatalf("stdout %q", got)
+	}
+	wantFiles := spec.FileMap{
+		"created":  "[fifo]\n",
+		"sub/pipe": "[fifo]\n",
+		"tofile":   "plain",
+		"topipe":   "[fifo]\n",
+	}
+	if fmt.Sprint(o.Result.Files) != fmt.Sprint(wantFiles) || fmt.Sprint(o.Result.Removed) != "[gone]" {
+		t.Fatalf("files %v removed %v", o.Result.Files, o.Result.Removed)
+	}
+}

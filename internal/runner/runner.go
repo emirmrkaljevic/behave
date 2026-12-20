@@ -164,7 +164,7 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 			dirs = append(dirs, rel)
 			return nil
 		}
-		if !typ.IsRegular() && typ&fs.ModeSymlink == 0 {
+		if !typ.IsRegular() && typ&fs.ModeSymlink == 0 && typ&fs.ModeNamedPipe == 0 {
 			return nil
 		}
 		seen[rel] = true
@@ -184,12 +184,22 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 			files[rel] = fmt.Sprintf("[symlink -> %s]\n", target)
 			return nil
 		}
+		if typ&fs.ModeNamedPipe != 0 {
+			if in, ok := inputs[rel]; ok && isFIFOInput(in) {
+				return nil
+			}
+			if files == nil {
+				files = spec.FileMap{}
+			}
+			files[rel] = "[fifo]\n"
+			return nil
+		}
 		b, err := os.ReadFile(p)
 		if err != nil {
 			return nil
 		}
 		if in, ok := inputs[rel]; ok {
-			if _, isLink := symlinkTarget(in); !isLink && in == string(b) {
+			if _, isLink := symlinkTarget(in); !isLink && !isFIFOInput(in) && in == string(b) {
 				return nil
 			}
 		}
@@ -218,7 +228,7 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 			continue
 		}
 		if !seen[name] {
-			if fi, err := os.Lstat(filepath.Join(wd, filepath.FromSlash(name))); err == nil && (fi.Mode().IsRegular() || fi.Mode()&os.ModeSymlink != 0) {
+			if fi, err := os.Lstat(filepath.Join(wd, filepath.FromSlash(name))); err == nil && (fi.Mode().IsRegular() || fi.Mode()&os.ModeSymlink != 0 || fi.Mode()&os.ModeNamedPipe != 0) {
 				continue
 			}
 			removed = append(removed, name)
@@ -226,6 +236,12 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string) 
 	}
 	sort.Strings(removed)
 	return files, removed
+}
+
+// isFIFOInput reports whether an input file value uses the "[fifo]" notation
+// (with an optional trailing newline).
+func isFIFOInput(v string) bool {
+	return strings.TrimSuffix(v, "\n") == "[fifo]"
 }
 
 // symlinkTarget reports whether an input file value uses the "[symlink -> target]"
@@ -311,6 +327,18 @@ func writeFiles(wd string, files map[string]string) error {
 				return err
 			}
 			if err := os.Symlink(target, p); err != nil {
+				return err
+			}
+		} else if isFIFOInput(files[name]) {
+			p := filepath.Join(wd, filepath.FromSlash(name))
+			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+				return err
+			}
+			if err := syscall.Mkfifo(p, 0o644); err != nil {
+				return err
+			}
+			t := FileTime.Add(time.Duration(i) * time.Hour)
+			if err := os.Chtimes(p, t, t); err != nil {
 				return err
 			}
 		} else {
