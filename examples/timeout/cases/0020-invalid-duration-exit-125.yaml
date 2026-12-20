@@ -1,0 +1,10 @@
+name: invalid duration exits 125
+args:
+  - notaduration
+  - "true"
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: invalid time interval 'notaduration'
+    Try '$CMD --help' for more information.

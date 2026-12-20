@@ -1,0 +1,9 @@
+name: timeout expires with exit 124
+args:
+  - "0.05"
+  - sleep
+  - "5"
+expect:
+  exit: 124
+  stdout: ""
+  stderr: ""

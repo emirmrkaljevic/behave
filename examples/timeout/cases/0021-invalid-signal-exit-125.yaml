@@ -1,0 +1,12 @@
+name: invalid signal exits 125
+args:
+  - -s
+  - NOTASIG
+  - "5"
+  - "true"
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: 'NOTASIG': invalid signal
+    Try '$CMD --help' for more information.

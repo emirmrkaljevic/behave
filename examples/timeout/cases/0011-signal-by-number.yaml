@@ -1,0 +1,12 @@
+name: -s 9 by signal number with --preserve-status
+args:
+  - --preserve-status
+  - -s
+  - "9"
+  - "0.05"
+  - sleep
+  - "5"
+expect:
+  exit: 137
+  stdout: ""
+  stderr: ""

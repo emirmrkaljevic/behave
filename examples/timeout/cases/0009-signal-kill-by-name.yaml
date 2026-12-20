@@ -1,0 +1,11 @@
+name: -s KILL sends SIGKILL on timeout
+args:
+  - -s
+  - KILL
+  - "0.05"
+  - sleep
+  - "5"
+expect:
+  exit: 137
+  stdout: ""
+  stderr: ""

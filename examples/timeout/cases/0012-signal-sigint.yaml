@@ -1,0 +1,11 @@
+name: --signal=INT with --preserve-status exits 130
+args:
+  - --preserve-status
+  - --signal=INT
+  - "0.05"
+  - sleep
+  - "5"
+expect:
+  exit: 130
+  stdout: ""
+  stderr: ""

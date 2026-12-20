@@ -1,0 +1,8 @@
+name: command finishes before timeout
+args:
+  - "5"
+  - "true"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

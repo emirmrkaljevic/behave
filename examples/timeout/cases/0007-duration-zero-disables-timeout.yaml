@@ -1,0 +1,10 @@
+name: duration 0 disables timeout
+args:
+  - "0"
+  - sh
+  - -c
+  - printf ok
+expect:
+  exit: 0
+  stdout: "ok"
+  stderr: ""

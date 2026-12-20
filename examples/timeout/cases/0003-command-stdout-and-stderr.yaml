@@ -1,0 +1,10 @@
+name: command stdout and stderr pass through
+args:
+  - "5"
+  - sh
+  - -c
+  - printf out; printf err >&2
+expect:
+  exit: 0
+  stdout: "out"
+  stderr: "err"

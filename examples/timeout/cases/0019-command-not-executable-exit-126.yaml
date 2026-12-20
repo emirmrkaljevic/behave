@@ -1,0 +1,12 @@
+name: non-executable command exits 126
+args:
+  - "5"
+  - ./notexec
+files:
+  notexec: |
+    hi
+expect:
+  exit: 126
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command './notexec': Permission denied

@@ -1,0 +1,11 @@
+name: -- separates timeout options from operands
+args:
+  - --
+  - "5"
+  - echo
+  - -n
+  - hi
+expect:
+  exit: 0
+  stdout: "hi"
+  stderr: ""

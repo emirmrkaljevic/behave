@@ -1,0 +1,12 @@
+name: --preserve-status with -s KILL exits 137
+args:
+  - --preserve-status
+  - -s
+  - KILL
+  - "0.05"
+  - sleep
+  - "5"
+expect:
+  exit: 137
+  stdout: ""
+  stderr: ""

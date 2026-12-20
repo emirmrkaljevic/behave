@@ -1,0 +1,9 @@
+name: -v stays silent when command finishes
+args:
+  - -v
+  - "5"
+  - "true"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

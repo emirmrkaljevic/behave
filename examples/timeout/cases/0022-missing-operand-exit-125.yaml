@@ -1,0 +1,7 @@
+name: missing operand exits 125
+args: []
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    Try '$CMD --help' for more information.

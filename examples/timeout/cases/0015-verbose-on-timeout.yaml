@@ -1,0 +1,11 @@
+name: -v reports signal sent on timeout
+args:
+  - -v
+  - "0.05"
+  - sleep
+  - "5"
+expect:
+  exit: 124
+  stdout: ""
+  stderr: |
+    $CMD: sending signal TERM to command 'sleep'

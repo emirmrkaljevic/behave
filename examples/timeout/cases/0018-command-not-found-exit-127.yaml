@@ -1,0 +1,9 @@
+name: missing command exits 127
+args:
+  - "5"
+  - definitely-no-such-cmd-xyz
+expect:
+  exit: 127
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command 'definitely-no-such-cmd-xyz': No such file or directory

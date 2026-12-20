@@ -1,0 +1,12 @@
+name: -k kills process that ignores SIGTERM
+args:
+  - -k
+  - "0.05"
+  - "0.05"
+  - sh
+  - -c
+  - trap '' TERM; sleep 5
+expect:
+  exit: 137
+  stdout: ""
+  stderr: ""

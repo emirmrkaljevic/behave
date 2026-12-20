@@ -1,0 +1,10 @@
+name: --preserve-status returns signaled exit code
+args:
+  - --preserve-status
+  - "0.05"
+  - sleep
+  - "5"
+expect:
+  exit: 143
+  stdout: ""
+  stderr: ""

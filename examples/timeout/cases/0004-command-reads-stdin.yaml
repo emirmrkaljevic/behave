@@ -1,0 +1,11 @@
+name: command receives stdin
+args:
+  - "5"
+  - cat
+stdin: |
+  hello
+expect:
+  exit: 0
+  stdout: |
+    hello
+  stderr: ""

@@ -1,0 +1,11 @@
+name: unknown option exits 125
+args:
+  - --not-a-real-flag
+  - "5"
+  - "true"
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--not-a-real-flag'
+    Try '$CMD --help' for more information.

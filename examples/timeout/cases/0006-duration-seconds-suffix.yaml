@@ -1,0 +1,9 @@
+name: duration with s suffix
+args:
+  - 0.05s
+  - sleep
+  - "5"
+expect:
+  exit: 124
+  stdout: ""
+  stderr: ""
