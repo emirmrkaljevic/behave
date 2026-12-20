@@ -1,0 +1,13 @@
+name: -v reports retained mode
+args:
+  - -v
+  - "644"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: |
+    mode of 'a.txt' retained as 0644 (rw-r--r--)
+  stderr: ""

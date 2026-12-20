@@ -1,0 +1,12 @@
+name: octal 2755 sets setgid bit on directory
+args:
+  - "2755"
+  - d
+files:
+  d/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    d/: "2755"

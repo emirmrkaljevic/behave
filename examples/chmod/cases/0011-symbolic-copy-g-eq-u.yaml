@@ -1,0 +1,13 @@
+name: symbolic g=u copies user bits to group
+args:
+  - g=u
+  - a.txt
+files:
+  a.txt: |
+    shared
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    a.txt: "0664"

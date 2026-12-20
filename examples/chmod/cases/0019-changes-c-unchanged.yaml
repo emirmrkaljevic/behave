@@ -1,0 +1,12 @@
+name: -c prints nothing when mode is unchanged
+args:
+  - -c
+  - "644"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

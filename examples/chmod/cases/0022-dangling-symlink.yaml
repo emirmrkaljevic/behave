@@ -1,0 +1,12 @@
+name: dangling symlink fails
+args:
+  - "755"
+  - dangling
+files:
+  dangling: |
+    [symlink -> missing.txt]
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot operate on dangling symlink 'dangling'

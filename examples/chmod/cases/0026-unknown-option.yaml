@@ -1,0 +1,13 @@
+name: unknown option
+args:
+  - -Q
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'Q'
+    Try '$CMD --help' for more information.

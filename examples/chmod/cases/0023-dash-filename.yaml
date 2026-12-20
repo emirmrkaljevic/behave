@@ -1,0 +1,14 @@
+name: filename starting with dash after --
+args:
+  - "600"
+  - --
+  - -dash.txt
+files:
+  -dash.txt: |
+    dash
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    -dash.txt: "0600"

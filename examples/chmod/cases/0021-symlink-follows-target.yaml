@@ -1,0 +1,15 @@
+name: symlink operand changes target mode
+args:
+  - "755"
+  - link
+files:
+  a.txt: |
+    hello
+  link: |
+    [symlink -> a.txt]
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    a.txt: "0755"

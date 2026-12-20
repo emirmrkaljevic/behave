@@ -1,0 +1,9 @@
+name: -f suppresses error on missing file but exits non-zero
+args:
+  - -f
+  - "755"
+  - missing.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

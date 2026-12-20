@@ -1,0 +1,13 @@
+name: octal 4755 sets setuid bit on file
+args:
+  - "4755"
+  - a.txt
+files:
+  a.txt: |
+    bin
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    a.txt: "4755"

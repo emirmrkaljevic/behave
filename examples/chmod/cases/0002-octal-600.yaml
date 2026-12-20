@@ -1,0 +1,13 @@
+name: octal 600 on regular file
+args:
+  - "600"
+  - a.txt
+files:
+  a.txt: |
+    secret
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    a.txt: "0600"

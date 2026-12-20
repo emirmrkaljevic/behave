@@ -1,0 +1,12 @@
+name: octal 1755 sets sticky bit on directory
+args:
+  - "1755"
+  - d
+files:
+  d/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    d/: "1755"

@@ -1,0 +1,13 @@
+name: symbolic u+x adds user execute
+args:
+  - u+x
+  - a.txt
+files:
+  a.txt: |
+    script
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    a.txt: "0744"

@@ -1,0 +1,13 @@
+name: invalid octal mode fails
+args:
+  - "999"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid mode: '999'
+    Try '$CMD --help' for more information.

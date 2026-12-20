@@ -1,0 +1,13 @@
+name: symbolic go-r removes group and other read
+args:
+  - go-r
+  - a.txt
+files:
+  a.txt: |
+    private
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    a.txt: "0600"

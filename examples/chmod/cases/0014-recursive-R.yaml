@@ -1,0 +1,19 @@
+name: recursive -R updates directory tree
+args:
+  - -R
+  - "700"
+  - tree
+files:
+  tree/a.txt: |
+    one
+  tree/sub/b.txt: |
+    two
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    tree/: "0700"
+    tree/a.txt: "0700"
+    tree/sub/: "0700"
+    tree/sub/b.txt: "0700"

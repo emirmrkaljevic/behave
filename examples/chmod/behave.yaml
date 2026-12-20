@@ -1,0 +1,9 @@
+command: chmod
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - timestamp
+  - quotes
+recorded_from: chmod (GNU coreutils) 9.7

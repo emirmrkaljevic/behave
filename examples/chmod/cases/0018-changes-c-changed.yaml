@@ -1,0 +1,15 @@
+name: -c prints message when mode changes
+args:
+  - -c
+  - "755"
+  - a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: |
+    mode of 'a.txt' changed from 0644 (rw-r--r--) to 0755 (rwxr-xr-x)
+  stderr: ""
+  modes:
+    a.txt: "0755"

@@ -1614,3 +1614,24 @@ behave diff examples/sha256sum --impl ./coreutils-0.12.0/sha256sum --ignore-stde
 # 25/25
 ```
 
+## `chmod/`: 26 recorded cases for GNU `chmod`
+
+Octal modes (including `000`, sticky `1755`, setgid `2755`, setuid `4755`),
+symbolic clauses (`u+x`, `go-r`, `a=r`, `u=rwx,g=rx,o=`, `g=u`, `a=rX` on file
+and directory), multiple files, `-R` recursive trees, `--reference`, `-v`/`-c`/`-f`,
+symlinks and dangling symlinks, `--`, and error paths. Uses `expect.modes` to check
+the resulting permission bits. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/chmod
+# chmod vs chmod: 26/26 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/chmod --impl ./coreutils-0.12.0/chmod
+# 23/26: three stderr-only errors (invalid mode, missing operand, unknown option)
+behave diff examples/chmod --impl ./coreutils-0.12.0/chmod --ignore-stderr
+# 26/26
+```
