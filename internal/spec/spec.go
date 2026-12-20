@@ -62,7 +62,11 @@ type Result struct {
 	// Modes records non-default permission bits (4-digit octal, e.g. "0755")
 	// for regular files and FIFOs (default 0644) and directories (default 0755).
 	// Compared only when the expectation lists any.
-	Modes   map[string]string `yaml:"modes,omitempty"`
+	Modes map[string]string `yaml:"modes,omitempty"`
+	// Mtimes records explicit non-current modification times (UTC RFC3339Nano)
+	// set on files, symlinks, FIFOs, or directories that differ from their
+	// initial seeded time. Compared only when the expectation lists any.
+	Mtimes map[string]string `yaml:"mtimes,omitempty"`
 }
 
 // Blob is text stored readably in YAML, or base64 when it is not valid UTF-8.

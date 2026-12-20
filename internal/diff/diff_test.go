@@ -67,3 +67,20 @@ func TestCompareModes(t *testing.T) {
 		t.Fatalf("%+v", ms)
 	}
 }
+
+func TestCompareMtimes(t *testing.T) {
+	want, got := r(0, "", ""), r(0, "", "")
+	got.Mtimes = map[string]string{"a.txt": "2020-01-02T03:04:05Z"}
+	if Compare(want, got, Options{}) != nil {
+		t.Fatal("mtimes are only compared when the expectation lists some")
+	}
+	want.Mtimes = map[string]string{"a.txt": "2020-01-02T03:04:05Z", "b.txt": "2021-01-01T00:00:00Z"}
+	got.Mtimes = map[string]string{"a.txt": "2020-01-02T03:04:06Z", "c.txt": "2022-01-01T00:00:00Z"}
+	ms := Compare(want, got, Options{})
+	if len(ms) != 3 || ms[0].Field != "mtimes" ||
+		!strings.Contains(ms[0].Text, "a.txt: want 2020-01-02T03:04:05Z, got 2020-01-02T03:04:06Z") ||
+		!strings.Contains(ms[1].Text, "b.txt: want 2021-01-01T00:00:00Z, got unchanged/now") ||
+		!strings.Contains(ms[2].Text, "c.txt: want unchanged/now, got 2022-01-01T00:00:00Z") {
+		t.Fatalf("%+v", ms)
+	}
+}

@@ -149,6 +149,13 @@ func (n *Normalizer) Result(r *spec.Result, ctx Context) {
 		}
 		r.Modes = modes
 	}
+	if r.Mtimes != nil {
+		mtimes := make(map[string]string, len(r.Mtimes))
+		for name, mt := range r.Mtimes {
+			mtimes[string(n.Apply([]byte(name), ctx))] = mt
+		}
+		r.Mtimes = mtimes
+	}
 }
 
 func workdir(b []byte, ctx Context) []byte {

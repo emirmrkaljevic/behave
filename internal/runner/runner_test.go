@@ -247,6 +247,31 @@ func TestRunTracksModes(t *testing.T) {
 	}
 }
 
+func TestRunTracksMtimes(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "touch -t 202001020304.05 created existing d; touch -h -t 202001020304.05 lnk; touch nowfile"},
+		Files: map[string]string{
+			"existing": "keep",
+			"untouched": "keep",
+			"d/":       "",
+			"lnk":      "[symlink -> existing]\n",
+		},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantMtimes := map[string]string{
+		"created":  "2020-01-02T03:04:05Z",
+		"d/":       "2020-01-02T03:04:05Z",
+		"existing": "2020-01-02T03:04:05Z",
+		"lnk":      "2020-01-02T03:04:05Z",
+	}
+	if fmt.Sprint(o.Result.Mtimes) != fmt.Sprint(wantMtimes) {
+		t.Fatalf("mtimes %v, want %v", o.Result.Mtimes, wantMtimes)
+	}
+}
+
 func TestRunTracksFIFOs(t *testing.T) {
 	c := &spec.Case{
 		Args: []string{"-c", "test -p keep && printf ok; mkdir sub && mkfifo created sub/pipe; rm gone; rm tofile && printf plain > tofile; rm topipe && mkfifo topipe"},

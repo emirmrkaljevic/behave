@@ -74,7 +74,8 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	if err := os.Mkdir(wd, 0o755); err != nil {
 		return nil, err
 	}
-	if err := writeFiles(wd, c.Files); err != nil {
+	inputMtimes, err := writeFiles(wd, c.Files)
+	if err != nil {
 		return nil, err
 	}
 	for _, d := range []string{wd, root} {
@@ -124,7 +125,7 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	default:
 		return nil, err // could not start: missing binary etc.
 	}
-	out.Result.Files, out.Result.Removed, out.Result.Modes = changedFiles(wd, c.Files)
+	out.Result.Files, out.Result.Removed, out.Result.Modes, out.Result.Mtimes = changedFiles(wd, c.Files, inputMtimes, start)
 	return out, nil
 }
 
@@ -136,7 +137,7 @@ const MaxFileBytes = 64 << 10
 // the input files or directories that are gone. Binary content is kept as its
 // size and SHA-256, symlinks as their link target, and empty directories as
 // [dir], so a spec stays readable.
-func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, map[string]string) {
+func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]time.Time, runStart time.Time) (spec.FileMap, []string, map[string]string, map[string]string) {
 	inputDirs := map[string]bool{}
 	for name := range inputs {
 		cur := strings.TrimSuffix(name, "/")
@@ -155,6 +156,7 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, 
 
 	var files spec.FileMap
 	var modes map[string]string
+	var mtimes map[string]string
 	recordMode := func(key string, m fs.FileMode, def string) {
 		ms := formatMode(m)
 		if ms != def {
@@ -163,6 +165,22 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, 
 			}
 			modes[key] = ms
 		}
+	}
+	recordMtime := func(key string, mt time.Time) {
+		d := mt.Sub(runStart)
+		if d < 0 {
+			d = -d
+		}
+		if d <= time.Minute {
+			return
+		}
+		if in, ok := inputMtimes[key]; ok && mt.Equal(in) {
+			return
+		}
+		if mtimes == nil {
+			mtimes = map[string]string{}
+		}
+		mtimes[key] = mt.UTC().Format(time.RFC3339Nano)
 	}
 	seen := map[string]bool{}
 	var dirs []string
@@ -183,6 +201,7 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, 
 		if typ.IsDir() {
 			if fi, err := d.Info(); err == nil {
 				recordMode(rel+"/", fi.Mode(), "0755")
+				recordMtime(rel+"/", fi.ModTime())
 			}
 			dirs = append(dirs, rel)
 			return nil
@@ -192,6 +211,9 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, 
 		}
 		seen[rel] = true
 		if typ&fs.ModeSymlink != 0 {
+			if fi, err := d.Info(); err == nil {
+				recordMtime(rel, fi.ModTime())
+			}
 			target, err := os.Readlink(p)
 			if err != nil {
 				return nil
@@ -210,6 +232,7 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, 
 		if typ&fs.ModeNamedPipe != 0 {
 			if fi, err := d.Info(); err == nil {
 				recordMode(rel, fi.Mode(), "0644")
+				recordMtime(rel, fi.ModTime())
 			}
 			if in, ok := inputs[rel]; ok && isFIFOInput(in) {
 				return nil
@@ -222,6 +245,7 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, 
 		}
 		if fi, err := d.Info(); err == nil {
 			recordMode(rel, fi.Mode(), "0644")
+			recordMtime(rel, fi.ModTime())
 		}
 		b, err := os.ReadFile(p)
 		if err != nil {
@@ -264,7 +288,7 @@ func changedFiles(wd string, inputs map[string]string) (spec.FileMap, []string, 
 		}
 	}
 	sort.Strings(removed)
-	return files, removed, modes
+	return files, removed, modes, mtimes
 }
 
 // formatMode formats permission bits plus setuid/setgid/sticky as 4-digit octal.
@@ -338,7 +362,7 @@ var FileTime = time.Date(2024, 3, 1, 12, 0, 0, 0, time.UTC)
 // as soon as its last entry is written. ctime and birth time cannot be set,
 // so this makes "newest first" equal name order: ls -c and ls --time=birth
 // then print the same listing whether or not the files share a clock tick.
-func writeFiles(wd string, files map[string]string) error {
+func writeFiles(wd string, files map[string]string) (map[string]time.Time, error) {
 	names := make([]string, 0, len(files))
 	for name := range files {
 		names = append(names, name)
@@ -357,46 +381,49 @@ func writeFiles(wd string, files map[string]string) error {
 		}
 		return ds
 	}
+	mtimes := map[string]time.Time{}
 	pending := map[string]bool{}
 	for i := len(names) - 1; i >= 0; i-- {
 		name := names[i]
 		if strings.HasSuffix(name, "/") {
 			p := filepath.Join(wd, filepath.FromSlash(strings.TrimSuffix(name, "/")))
 			if err := os.MkdirAll(p, 0o755); err != nil {
-				return err
+				return nil, err
 			}
 		} else if target, ok := symlinkTarget(files[name]); ok {
 			p := filepath.Join(wd, filepath.FromSlash(name))
 			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-				return err
+				return nil, err
 			}
 			if err := os.Symlink(target, p); err != nil {
-				return err
+				return nil, err
 			}
 		} else if isFIFOInput(files[name]) {
 			p := filepath.Join(wd, filepath.FromSlash(name))
 			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-				return err
+				return nil, err
 			}
 			if err := syscall.Mkfifo(p, 0o644); err != nil {
-				return err
+				return nil, err
 			}
 			t := FileTime.Add(time.Duration(i) * time.Hour)
 			if err := os.Chtimes(p, t, t); err != nil {
-				return err
+				return nil, err
 			}
+			mtimes[name] = t
 		} else {
 			p := filepath.Join(wd, filepath.FromSlash(name))
 			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-				return err
+				return nil, err
 			}
 			if err := os.WriteFile(p, []byte(files[name]), 0o644); err != nil {
-				return err
+				return nil, err
 			}
 			t := FileTime.Add(time.Duration(i) * time.Hour)
 			if err := os.Chtimes(p, t, t); err != nil {
-				return err
+				return nil, err
 			}
+			mtimes[name] = t
 		}
 		for _, d := range parents(name) {
 			pending[d] = true
@@ -410,13 +437,16 @@ func writeFiles(wd string, files map[string]string) error {
 		for d := range pending {
 			if !next[d] {
 				if err := os.Chtimes(d, FileTime, FileTime); err != nil {
-					return err
+					return nil, err
+				}
+				if rel, err := filepath.Rel(wd, d); err == nil {
+					mtimes[filepath.ToSlash(rel)+"/"] = FileTime
 				}
 				delete(pending, d)
 			}
 		}
 	}
-	return nil
+	return mtimes, nil
 }
 
 func baseEnv(wd string) []string {

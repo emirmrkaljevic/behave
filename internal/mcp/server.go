@@ -66,6 +66,7 @@ type ExecOut struct {
 	Files     map[string]string `json:"files_written,omitempty" jsonschema:"files the command created or changed in the work dir, name to content"`
 	Removed   []string          `json:"files_removed,omitempty" jsonschema:"input files the command deleted"`
 	Modes     map[string]string `json:"file_modes,omitempty" jsonschema:"non-default octal permission bits for files and dirs in the work dir"`
+	Mtimes    map[string]string `json:"file_mtimes,omitempty" jsonschema:"explicit non-current UTC RFC3339 modification times set on files and dirs"`
 	ElapsedMS int64             `json:"elapsed_ms"`
 }
 
@@ -82,7 +83,7 @@ func execTool(_ context.Context, _ *mcp.CallToolRequest, in ExecIn) (*mcp.CallTo
 		return nil, ExecOut{}, err
 	}
 	return nil, ExecOut{Exit: o.Result.Exit, TimedOut: o.Result.TimedOut, Stdout: clip(o.Result.Stdout.Bytes()),
-		Stderr: clip(o.Result.Stderr.Bytes()), Files: clipFiles(o.Result.Files), Removed: o.Result.Removed, Modes: o.Result.Modes,
+		Stderr: clip(o.Result.Stderr.Bytes()), Files: clipFiles(o.Result.Files), Removed: o.Result.Removed, Modes: o.Result.Modes, Mtimes: o.Result.Mtimes,
 		ElapsedMS: o.Elapsed.Milliseconds()}, nil
 }
 
@@ -166,6 +167,7 @@ type CaseOut struct {
 	Files      map[string]string `json:"files_written,omitempty"`
 	Removed    []string          `json:"files_removed,omitempty"`
 	Modes      map[string]string `json:"file_modes,omitempty"`
+	Mtimes     map[string]string `json:"file_mtimes,omitempty"`
 }
 
 func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallToolResult, CaseOut, error) {
@@ -197,7 +199,7 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 	}
 	return nil, CaseOut{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Exit: c.Expect.Exit, Flaky: c.Flaky,
 		Stdout: clip(c.Expect.Stdout.Bytes()), Stderr: clip(c.Expect.Stderr.Bytes()),
-		Files: clipFiles(c.Expect.Files), Removed: c.Expect.Removed, Modes: c.Expect.Modes}, nil
+		Files: clipFiles(c.Expect.Files), Removed: c.Expect.Removed, Modes: c.Expect.Modes, Mtimes: c.Expect.Mtimes}, nil
 }
 
 type ListIn struct {
