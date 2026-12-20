@@ -1,0 +1,14 @@
+name: --check BSD --tag format
+args:
+  - -c
+  - sums.txt
+files:
+  a.txt: |
+    hello
+  sums.txt: |
+    SHA256 (a.txt) = 5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+  stderr: ""

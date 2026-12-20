@@ -1,0 +1,19 @@
+name: --check --quiet suppresses OK lines
+args:
+  - -c
+  - --quiet
+  - sums.txt
+files:
+  a.txt: |
+    hello
+  b.txt: |
+    world
+  sums.txt: |
+    5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  a.txt
+    0000000000000000000000000000000000000000000000000000000000000000  b.txt
+expect:
+  exit: 1
+  stdout: |
+    b.txt: FAILED
+  stderr: |
+    $CMD: WARNING: 1 computed checksum did NOT match

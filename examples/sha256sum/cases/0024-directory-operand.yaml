@@ -1,0 +1,10 @@
+name: directory operand
+args:
+  - sub
+files:
+  sub/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: sub: Is a directory

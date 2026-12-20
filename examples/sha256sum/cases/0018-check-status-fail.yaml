@@ -1,0 +1,14 @@
+name: --check --status silent on failure
+args:
+  - -c
+  - --status
+  - sums.txt
+files:
+  a.txt: |
+    hello
+  sums.txt: |
+    0000000000000000000000000000000000000000000000000000000000000000  a.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

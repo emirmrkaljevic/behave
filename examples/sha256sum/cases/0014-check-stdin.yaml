@@ -1,0 +1,13 @@
+name: --check reading checksums from stdin
+args:
+  - -c
+stdin: |
+  5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  a.txt
+files:
+  a.txt: |
+    hello
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+  stderr: ""

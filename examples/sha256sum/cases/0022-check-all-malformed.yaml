@@ -1,0 +1,12 @@
+name: --check with no valid checksum lines
+args:
+  - -c
+  - sums.txt
+files:
+  sums.txt: |
+    garbage
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: sums.txt: no properly formatted checksum lines found

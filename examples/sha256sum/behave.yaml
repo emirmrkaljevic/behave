@@ -1,0 +1,8 @@
+command: sha256sum
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+recorded_from: sha256sum (GNU coreutils) 9.7

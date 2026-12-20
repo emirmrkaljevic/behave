@@ -1592,3 +1592,25 @@ behave diff examples/mkfifo --impl ./coreutils-0.12.0/mkfifo --ignore-stderr
 # 20/20
 ```
 
+
+## `sha256sum/`: 25 recorded cases for GNU `sha256sum`
+
+Stdin and file hashing, `-b`/`-t`, `--tag` BSD format, NUL-terminated `-z`,
+escaped backslash filenames, `--`, `-c`/`--check` (valid, BSD tag, stdin, mismatch,
+`--quiet`, `--status`, `--ignore-missing`, `--strict`, `-w`/`--warn`, all malformed),
+missing file, directory operand, and unknown option. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/sha256sum
+# sha256sum vs sha256sum: 25/25 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/sha256sum --impl ./coreutils-0.12.0/sha256sum
+# 24/25: only unknown option (-Q) differs on stderr
+behave diff examples/sha256sum --impl ./coreutils-0.12.0/sha256sum --ignore-stderr
+# 25/25
+```
+

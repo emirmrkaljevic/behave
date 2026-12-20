@@ -1,0 +1,15 @@
+name: --check detects mismatch
+args:
+  - -c
+  - sums.txt
+files:
+  a.txt: |
+    hello
+  sums.txt: |
+    0000000000000000000000000000000000000000000000000000000000000000  a.txt
+expect:
+  exit: 1
+  stdout: |
+    a.txt: FAILED
+  stderr: |
+    $CMD: WARNING: 1 computed checksum did NOT match

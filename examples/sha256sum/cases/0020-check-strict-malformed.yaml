@@ -1,0 +1,17 @@
+name: --check --strict fails on malformed line
+args:
+  - -c
+  - --strict
+  - sums.txt
+files:
+  a.txt: |
+    hello
+  sums.txt: |
+    5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  a.txt
+    not a checksum line
+expect:
+  exit: 1
+  stdout: |
+    a.txt: OK
+  stderr: |
+    $CMD: WARNING: 1 line is improperly formatted
