@@ -1,0 +1,10 @@
+name: mode with setuid bit rejected
+args:
+  - -m
+  - "4600"
+  - p
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: mode must specify only file permission bits

@@ -1,0 +1,13 @@
+name: target already exists as symlink
+args:
+  - s
+files:
+  a: |
+    x
+  s: |
+    [symlink -> a]
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create fifo 's': File exists

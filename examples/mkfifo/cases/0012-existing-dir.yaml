@@ -1,0 +1,10 @@
+name: target already exists as directory
+args:
+  - d
+files:
+  d/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create fifo 'd': File exists

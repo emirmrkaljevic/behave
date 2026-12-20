@@ -1,0 +1,11 @@
+name: target already exists as fifo
+args:
+  - p
+files:
+  p: |
+    [fifo]
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create fifo 'p': File exists

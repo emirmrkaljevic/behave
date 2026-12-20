@@ -1,0 +1,12 @@
+name: fifo inside existing subdir
+args:
+  - sub/p
+files:
+  sub/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    sub/p: |
+      [fifo]

@@ -1,0 +1,12 @@
+name: compound symbolic mode
+args:
+  - -m
+  - u=rw,g=r,o=
+  - p
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    p: |
+      [fifo]

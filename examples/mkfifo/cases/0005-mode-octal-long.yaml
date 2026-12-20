@@ -1,0 +1,11 @@
+name: octal mode with --mode
+args:
+  - --mode=0644
+  - p
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    p: |
+      [fifo]

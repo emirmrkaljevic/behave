@@ -1,0 +1,10 @@
+name: single fifo
+args:
+  - p
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    p: |
+      [fifo]

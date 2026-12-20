@@ -1569,3 +1569,26 @@ behave diff examples/shuf --impl ./uutils/shuf
 behave diff examples/shuf --impl ./uutils/shuf --ignore-stderr
 # 25/25
 ```
+
+
+## `mkfifo/`: 20 recorded cases for GNU `mkfifo`
+
+Single and multiple FIFOs, `-m`/`--mode` (octal, symbolic, special-bit rejection),
+subdirectories, `--`, existing file/FIFO/dir/symlink collisions, partial failures,
+missing parent directory, and error paths. Uses `[fifo]` in input `files` and
+`expect.files`. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/mkfifo
+# mkfifo vs mkfifo: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/mkfifo --impl ./coreutils-0.12.0/mkfifo
+# 17/20: three stderr-only errors (invalid mode, missing operand, unknown option)
+behave diff examples/mkfifo --impl ./coreutils-0.12.0/mkfifo --ignore-stderr
+# 20/20
+```
+

@@ -1,0 +1,10 @@
+name: invalid mode value
+args:
+  - -m
+  - invalid
+  - p
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid mode

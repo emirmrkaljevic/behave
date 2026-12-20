@@ -1,0 +1,8 @@
+name: empty operand
+args:
+  - ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create fifo '': No such file or directory

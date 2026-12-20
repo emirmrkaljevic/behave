@@ -1,0 +1,15 @@
+name: valid operand continues after failure
+args:
+  - exists
+  - ok
+files:
+  exists: |
+    hi
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create fifo 'exists': File exists
+  files:
+    ok: |
+      [fifo]

@@ -1,0 +1,11 @@
+name: target already exists as regular file
+args:
+  - f
+files:
+  f: |
+    hello
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create fifo 'f': File exists

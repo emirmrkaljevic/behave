@@ -1,0 +1,16 @@
+name: multiple fifos
+args:
+  - a
+  - b
+  - c
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a: |
+      [fifo]
+    b: |
+      [fifo]
+    c: |
+      [fifo]

@@ -1,0 +1,12 @@
+name: symbolic mode with -m
+args:
+  - -m
+  - a=rw
+  - p
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    p: |
+      [fifo]

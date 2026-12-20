@@ -1,0 +1,11 @@
+name: dash-prefixed name after --
+args:
+  - --
+  - -pipe
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    -pipe: |
+      [fifo]
