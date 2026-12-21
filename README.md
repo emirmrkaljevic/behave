@@ -1,5 +1,7 @@
 # behave
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-emirmrkaljevic-behave-71587885/badge.svg)](https://www.tensorblock.co/mcp/servers/github-emirmrkaljevic-behave-71587885)
+
 [![ci](https://github.com/emirmrkaljevic/behave/actions/workflows/ci.yml/badge.svg)](https://github.com/emirmrkaljevic/behave/actions/workflows/ci.yml) ![license](https://img.shields.io/badge/license-MIT-blue) [![emirmrkaljevic/behave MCP server](https://glama.ai/mcp/servers/emirmrkaljevic/behave/badges/score.svg)](https://glama.ai/mcp/servers/emirmrkaljevic/behave)
 
 behave records how a command-line tool actually behaves, then replays those cases against another implementation. I built it for CLI compatibility testing: checking a Rust or Go port against the original, or catching a refactor that changed visible behaviour.
