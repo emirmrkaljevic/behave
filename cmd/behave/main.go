@@ -90,6 +90,9 @@ func main() {
 		if errors.Is(err, flag.ErrHelp) {
 			os.Exit(2)
 		}
+		if code != 0 {
+			os.Exit(code)
+		}
 		os.Exit(1)
 	}
 	os.Exit(code)

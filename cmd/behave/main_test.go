@@ -5,6 +5,7 @@ import (
 	"flag"
 	"io"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -335,5 +336,23 @@ func TestCmdRecordSubset(t *testing.T) {
 	}
 	if got := string(loaded.Cases[2].Expect.Stdout.Bytes()); got != "old-gamma" {
 		t.Fatalf("gamma stdout = %q, want old-gamma", got)
+	}
+}
+
+func TestRunAndDiffExitStatus(t *testing.T) {
+	if os.Getenv("BEHAVE_TEST_USAGE_SUBPROCESS") == "1" {
+		os.Args = append([]string{"behave"}, os.Args[3:]...)
+		main()
+	}
+	for _, subcommand := range []string{"run", "diff"} {
+		t.Run(subcommand, func(t *testing.T) {
+			cmd := exec.Command(os.Args[0], "-test.run=^TestRunAndDiffExitStatus$", "--", subcommand)
+			cmd.Env = append(os.Environ(), "BEHAVE_TEST_USAGE_SUBPROCESS=1")
+			out, err := cmd.CombinedOutput()
+			exit, ok := err.(*exec.ExitError)
+			if !ok || exit.ExitCode() != 2 || !strings.Contains(string(out), "usage: behave "+subcommand) {
+				t.Fatalf("want usage and exit 2, got %v: %s", err, out)
+			}
+		})
 	}
 }
