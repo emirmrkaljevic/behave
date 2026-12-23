@@ -1,0 +1,18 @@
+name: size -s 16 writes exact 16 NUL bytes
+args:
+  - -n
+  - "0"
+  - -z
+  - -s
+  - "16"
+  - a.txt
+files:
+  a.txt: |
+    short
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a.txt: |
+      [binary, 16 bytes, sha256 374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb]

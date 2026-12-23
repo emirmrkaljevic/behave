@@ -1,0 +1,13 @@
+name: directory operand errors
+args:
+  - -n
+  - "0"
+  - -z
+  - sub
+files:
+  sub/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: sub: failed to open for writing: Is a directory

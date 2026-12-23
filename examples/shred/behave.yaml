@@ -1,0 +1,8 @@
+command: shred
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+recorded_from: shred (GNU coreutils) 9.7

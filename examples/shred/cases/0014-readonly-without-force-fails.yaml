@@ -1,0 +1,19 @@
+name: read-only file without -f fails
+args:
+  - -n
+  - "0"
+  - -z
+  - -x
+  - ro.txt
+files:
+  ro.txt: |
+    locked
+modes:
+  ro.txt: "0444"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: ro.txt: failed to open for writing: Permission denied
+  modes:
+    ro.txt: "0444"

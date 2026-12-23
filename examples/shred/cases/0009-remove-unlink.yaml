@@ -1,0 +1,16 @@
+name: remove with --remove=unlink
+args:
+  - -n
+  - "0"
+  - -z
+  - --remove=unlink
+  - a.txt
+files:
+  a.txt: |
+    gone
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a.txt

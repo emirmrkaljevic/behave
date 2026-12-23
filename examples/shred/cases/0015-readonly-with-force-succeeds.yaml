@@ -1,0 +1,19 @@
+name: read-only file with -f succeeds
+args:
+  - -n
+  - "0"
+  - -z
+  - -x
+  - -f
+  - ro.txt
+files:
+  ro.txt: |
+    locked
+modes:
+  ro.txt: "0444"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    ro.txt: "0200"

@@ -1,0 +1,18 @@
+name: size -s with K suffix
+args:
+  - -n
+  - "0"
+  - -z
+  - -s
+  - 1K
+  - a.txt
+files:
+  a.txt: |
+    abc
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a.txt: |
+      [binary, 1024 bytes, sha256 5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef]

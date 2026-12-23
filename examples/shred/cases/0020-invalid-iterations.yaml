@@ -1,0 +1,13 @@
+name: invalid iterations errors
+args:
+  - -n
+  - abc
+  - a.txt
+files:
+  a.txt: |
+    x
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid number of passes: 'abc'

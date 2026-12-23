@@ -1,0 +1,13 @@
+name: zero passes without -z leaves content unchanged
+args:
+  - -n
+  - "0"
+  - -x
+  - a.txt
+files:
+  a.txt: |
+    keep me
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

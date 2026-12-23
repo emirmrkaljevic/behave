@@ -1,0 +1,18 @@
+name: double dash before leading-dash filename
+args:
+  - -n
+  - "0"
+  - -z
+  - -x
+  - --
+  - -lead.txt
+files:
+  -lead.txt: |
+    dash
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    -lead.txt: |
+      [binary, 5 bytes, sha256 8855508aade16ec573d21e6a485dfd0a7624085c1a14b5ecdd6485de0c6839a4]

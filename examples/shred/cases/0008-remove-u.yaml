@@ -1,0 +1,16 @@
+name: remove file with -u
+args:
+  - -n
+  - "0"
+  - -z
+  - -u
+  - a.txt
+files:
+  a.txt: |
+    gone
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a.txt

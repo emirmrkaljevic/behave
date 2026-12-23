@@ -1,0 +1,22 @@
+name: multiple files with -n 0 -z -x
+args:
+  - -n
+  - "0"
+  - -z
+  - -x
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    one
+  b.txt: |
+    two
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a.txt: |
+      [binary, 4 bytes, sha256 df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119]
+    b.txt: |
+      [binary, 4 bytes, sha256 df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119]

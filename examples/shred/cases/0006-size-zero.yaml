@@ -1,0 +1,16 @@
+name: size -s 0 with -x leaves content untouched
+args:
+  - -n
+  - "0"
+  - -z
+  - -x
+  - -s
+  - "0"
+  - a.txt
+files:
+  a.txt: |
+    abc
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,19 @@
+name: read-only file with -f -u removes file
+args:
+  - -n
+  - "0"
+  - -z
+  - -f
+  - -u
+  - ro.txt
+files:
+  ro.txt: |
+    locked
+modes:
+  ro.txt: "0444"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - ro.txt

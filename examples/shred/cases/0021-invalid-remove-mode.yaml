@@ -1,0 +1,17 @@
+name: invalid --remove mode errors
+args:
+  - --remove=bogus
+  - a.txt
+files:
+  a.txt: |
+    x
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid argument 'bogus' for '--remove'
+    Valid arguments are:
+      - 'unlink'
+      - 'wipe'
+      - 'wipesync'
+    Try '$CMD --help' for more information.

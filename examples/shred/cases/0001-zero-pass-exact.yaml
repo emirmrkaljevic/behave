@@ -1,0 +1,17 @@
+name: zero passes with -z and -x overwrites with NULs
+args:
+  - -n
+  - "0"
+  - -z
+  - -x
+  - a.txt
+files:
+  a.txt: |
+    secret data
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a.txt: |
+      [binary, 12 bytes, sha256 15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b]

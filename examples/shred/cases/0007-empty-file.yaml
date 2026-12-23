@@ -1,0 +1,13 @@
+name: empty file with -n 0 -z -x
+args:
+  - -n
+  - "0"
+  - -z
+  - -x
+  - empty.txt
+files:
+  empty.txt: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

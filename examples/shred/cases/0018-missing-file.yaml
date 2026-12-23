@@ -1,0 +1,11 @@
+name: missing file errors
+args:
+  - -n
+  - "0"
+  - -z
+  - missing.txt
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing.txt: failed to open for writing: No such file or directory

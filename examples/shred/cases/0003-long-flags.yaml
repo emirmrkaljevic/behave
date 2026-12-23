@@ -1,0 +1,16 @@
+name: long --iterations=0 --zero --exact
+args:
+  - --iterations=0
+  - --zero
+  - --exact
+  - a.txt
+files:
+  a.txt: |
+    secret
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    a.txt: |
+      [binary, 7 bytes, sha256 837885c8f8091aeaeb9ec3c3f85a6ff470a415e610b8ba3e49f9b33c9cf9d619]

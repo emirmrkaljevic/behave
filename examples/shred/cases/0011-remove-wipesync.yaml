@@ -1,0 +1,16 @@
+name: remove with --remove=wipesync
+args:
+  - -n
+  - "0"
+  - -z
+  - --remove=wipesync
+  - a.txt
+files:
+  a.txt: |
+    gone
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a.txt

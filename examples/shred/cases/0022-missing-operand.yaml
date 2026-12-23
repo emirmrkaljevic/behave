@@ -1,0 +1,8 @@
+name: missing operand errors
+args: []
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing file operand
+    Try '$CMD --help' for more information.
