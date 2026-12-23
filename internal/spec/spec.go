@@ -67,6 +67,10 @@ type Result struct {
 	// set on files, symlinks, FIFOs, or directories that differ from their
 	// initial seeded time. Compared only when the expectation lists any.
 	Mtimes map[string]string `yaml:"mtimes,omitempty"`
+	// Links records hard-link groups: each group lists two or more work-dir
+	// paths sharing the same inode, sorted by path. Compared only when the
+	// expectation lists any.
+	Links [][]string `yaml:"links,omitempty"`
 }
 
 // Blob is text stored readably in YAML, or base64 when it is not valid UTF-8.

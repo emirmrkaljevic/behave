@@ -156,6 +156,21 @@ func (n *Normalizer) Result(r *spec.Result, ctx Context) {
 		}
 		r.Mtimes = mtimes
 	}
+	if len(r.Links) > 0 {
+		links := make([][]string, len(r.Links))
+		for i, g := range r.Links {
+			ng := make([]string, len(g))
+			for j, name := range g {
+				ng[j] = string(n.Apply([]byte(name), ctx))
+			}
+			sort.Strings(ng)
+			links[i] = ng
+		}
+		sort.Slice(links, func(i, j int) bool {
+			return strings.Join(links[i], "\x00") < strings.Join(links[j], "\x00")
+		})
+		r.Links = links
+	}
 }
 
 func workdir(b []byte, ctx Context) []byte {

@@ -125,7 +125,7 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	default:
 		return nil, err // could not start: missing binary etc.
 	}
-	out.Result.Files, out.Result.Removed, out.Result.Modes, out.Result.Mtimes = changedFiles(wd, c.Files, inputMtimes, start)
+	out.Result.Files, out.Result.Removed, out.Result.Modes, out.Result.Mtimes, out.Result.Links = changedFiles(wd, c.Files, inputMtimes, start)
 	return out, nil
 }
 
@@ -137,7 +137,7 @@ const MaxFileBytes = 64 << 10
 // the input files or directories that are gone. Binary content is kept as its
 // size and SHA-256, symlinks as their link target, and empty directories as
 // [dir], so a spec stays readable.
-func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]time.Time, runStart time.Time) (spec.FileMap, []string, map[string]string, map[string]string) {
+func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]time.Time, runStart time.Time) (spec.FileMap, []string, map[string]string, map[string]string, [][]string) {
 	inputDirs := map[string]bool{}
 	for name := range inputs {
 		cur := strings.TrimSuffix(name, "/")
@@ -154,9 +154,20 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 		}
 	}
 
+	type fileID struct {
+		dev uint64
+		ino uint64
+	}
 	var files spec.FileMap
 	var modes map[string]string
 	var mtimes map[string]string
+	byInode := map[fileID][]string{}
+	recordInode := func(key string, fi fs.FileInfo) {
+		if st, ok := fi.Sys().(*syscall.Stat_t); ok {
+			id := fileID{uint64(st.Dev), uint64(st.Ino)}
+			byInode[id] = append(byInode[id], key)
+		}
+	}
 	recordMode := func(key string, m fs.FileMode, def string) {
 		ms := formatMode(m)
 		if ms != def {
@@ -213,6 +224,7 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 		if typ&fs.ModeSymlink != 0 {
 			if fi, err := d.Info(); err == nil {
 				recordMtime(rel, fi.ModTime())
+				recordInode(rel, fi)
 			}
 			target, err := os.Readlink(p)
 			if err != nil {
@@ -233,6 +245,7 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 			if fi, err := d.Info(); err == nil {
 				recordMode(rel, fi.Mode(), "0644")
 				recordMtime(rel, fi.ModTime())
+				recordInode(rel, fi)
 			}
 			if in, ok := inputs[rel]; ok && isFIFOInput(in) {
 				return nil
@@ -246,6 +259,7 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 		if fi, err := d.Info(); err == nil {
 			recordMode(rel, fi.Mode(), "0644")
 			recordMtime(rel, fi.ModTime())
+			recordInode(rel, fi)
 		}
 		b, err := os.ReadFile(p)
 		if err != nil {
@@ -288,7 +302,17 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 		}
 	}
 	sort.Strings(removed)
-	return files, removed, modes, mtimes
+	var links [][]string
+	for _, group := range byInode {
+		if len(group) >= 2 {
+			sort.Strings(group)
+			links = append(links, group)
+		}
+	}
+	sort.Slice(links, func(i, j int) bool {
+		return strings.Join(links[i], "\x00") < strings.Join(links[j], "\x00")
+	})
+	return files, removed, modes, mtimes, links
 }
 
 // formatMode formats permission bits plus setuid/setgid/sticky as 4-digit octal.

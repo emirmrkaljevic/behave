@@ -247,6 +247,24 @@ func TestRunTracksModes(t *testing.T) {
 	}
 }
 
+func TestRunTracksHardLinks(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "ln a b && ln a c && cp a copy && ln x y"},
+		Files: map[string]string{
+			"a": "hello\n",
+			"x": "world\n",
+		},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantLinks := [][]string{{"a", "b", "c"}, {"x", "y"}}
+	if fmt.Sprint(o.Result.Links) != fmt.Sprint(wantLinks) {
+		t.Fatalf("links %v, want %v", o.Result.Links, wantLinks)
+	}
+}
+
 func TestRunTracksMtimes(t *testing.T) {
 	c := &spec.Case{
 		Args: []string{"-c", "touch -t 202001020304.05 created existing d; touch -h -t 202001020304.05 lnk; touch nowfile"},

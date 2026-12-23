@@ -68,6 +68,22 @@ func TestCompareModes(t *testing.T) {
 	}
 }
 
+func TestCompareLinks(t *testing.T) {
+	want, got := r(0, "", ""), r(0, "", "")
+	got.Links = [][]string{{"a", "b"}}
+	if Compare(want, got, Options{}) != nil {
+		t.Fatal("links are only compared when the expectation lists some")
+	}
+	want.Links = [][]string{{"b", "a"}, {"c", "d"}}
+	got.Links = [][]string{{"a", "b"}, {"e", "f"}}
+	ms := Compare(want, got, Options{})
+	if len(ms) != 2 || ms[0].Field != "links" ||
+		!strings.Contains(ms[0].Text, "hard link [c, d]: missing") ||
+		!strings.Contains(ms[1].Text, "hard link [e, f]: unexpected") {
+		t.Fatalf("%+v", ms)
+	}
+}
+
 func TestCompareMtimes(t *testing.T) {
 	want, got := r(0, "", ""), r(0, "", "")
 	got.Mtimes = map[string]string{"a.txt": "2020-01-02T03:04:05Z"}

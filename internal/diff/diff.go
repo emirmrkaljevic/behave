@@ -50,6 +50,9 @@ func Compare(want, got *spec.Result, o Options) []Mismatch {
 	if want.Mtimes != nil {
 		ms = append(ms, compareMtimes(want, got)...)
 	}
+	if len(want.Links) > 0 {
+		ms = append(ms, compareLinks(want, got)...)
+	}
 	return ms
 }
 
@@ -138,6 +141,41 @@ func compareMtimes(want, got *spec.Result) []Mismatch {
 			ms = append(ms, Mismatch{"mtimes", fmt.Sprintf("mtime %s: want unchanged/now, got %s", k, g)})
 		case w != g:
 			ms = append(ms, Mismatch{"mtimes", fmt.Sprintf("mtime %s: want %s, got %s", k, w, g)})
+		}
+	}
+	return ms
+}
+
+func compareLinks(want, got *spec.Result) []Mismatch {
+	canon := func(groups [][]string) map[string]bool {
+		set := make(map[string]bool, len(groups))
+		for _, g := range groups {
+			cp := append([]string(nil), g...)
+			sort.Strings(cp)
+			set["["+strings.Join(cp, ", ")+"]"] = true
+		}
+		return set
+	}
+	wantSet, gotSet := canon(want.Links), canon(got.Links)
+	all := map[string]bool{}
+	for k := range wantSet {
+		all[k] = true
+	}
+	for k := range gotSet {
+		all[k] = true
+	}
+	keys := make([]string, 0, len(all))
+	for k := range all {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	var ms []Mismatch
+	for _, k := range keys {
+		switch {
+		case wantSet[k] && !gotSet[k]:
+			ms = append(ms, Mismatch{"links", fmt.Sprintf("hard link %s: missing", k)})
+		case !wantSet[k] && gotSet[k]:
+			ms = append(ms, Mismatch{"links", fmt.Sprintf("hard link %s: unexpected", k)})
 		}
 	}
 	return ms
