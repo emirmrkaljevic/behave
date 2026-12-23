@@ -317,3 +317,77 @@ func TestRunTracksFIFOs(t *testing.T) {
 		t.Fatalf("files %v removed %v", o.Result.Files, o.Result.Removed)
 	}
 }
+
+func TestRunEnvDeterministicAndOverride(t *testing.T) {
+	c := &spec.Case{
+		Env: map[string]string{
+			"Z_VAR": "last",
+			"A_VAR": "first",
+			"M_VAR": "middle",
+			"TZ":    "EST5",
+		},
+	}
+	o1, err := Run("printenv", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	o2, err := Run("printenv", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got1 := string(o1.Result.Stdout.Bytes())
+	got2 := string(o2.Result.Stdout.Bytes())
+	got1 = strings.ReplaceAll(got1, o1.WorkDir, "$WD")
+	got2 = strings.ReplaceAll(got2, o2.WorkDir, "$WD")
+	if got1 != got2 {
+		t.Fatalf("non-deterministic env order:\nrun1:\n%s\nrun2:\n%s", got1, got2)
+	}
+	lines := strings.Split(strings.TrimSuffix(got1, "\n"), "\n")
+	if len(lines) < 3 {
+		t.Fatalf("too few env lines: %v", lines)
+	}
+	tail := lines[len(lines)-3:]
+	wantTail := []string{"A_VAR=first", "M_VAR=middle", "Z_VAR=last"}
+	if fmt.Sprint(tail) != fmt.Sprint(wantTail) {
+		t.Fatalf("tail env = %v, want %v", tail, wantTail)
+	}
+	tzCount := 0
+	for _, l := range lines {
+		if strings.HasPrefix(l, "TZ=") {
+			tzCount++
+			if l != "TZ=EST5" {
+				t.Fatalf("TZ = %q, want TZ=EST5", l)
+			}
+		}
+	}
+	if tzCount != 1 {
+		t.Fatalf("TZ appeared %d times, want 1", tzCount)
+	}
+}
+
+func TestRunCwdAndSymlink(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "pwd -L; pwd -P"},
+		Files: map[string]string{
+			"real/": "",
+			"link":  "[symlink -> real]\n",
+		},
+		Cwd: "link",
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := o.WorkDir + "/link\n" + o.WorkDir + "/real\n"
+	if got := string(o.Result.Stdout.Bytes()); got != want {
+		t.Fatalf("stdout = %q, want %q", got, want)
+	}
+}
+
+func TestRunCwdRejectsEscape(t *testing.T) {
+	for _, bad := range []string{"..", "../outside", "/tmp"} {
+		if _, err := Run("sh", &spec.Case{Args: []string{"-c", "pwd"}, Cwd: bad}, time.Second); err == nil {
+			t.Fatalf("expected error for cwd %q", bad)
+		}
+	}
+}

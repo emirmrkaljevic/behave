@@ -93,12 +93,19 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, command, append(pre, c.Args...)...)
-	cmd.Dir = wd
-	cmd.Env = baseEnv(wd)
-	for k, v := range c.Env {
-		cmd.Env = append(cmd.Env, k+"="+v)
+	runDir := wd
+	base := baseEnv(wd)
+	if c.Cwd != "" {
+		clean := filepath.Clean(filepath.FromSlash(c.Cwd))
+		if filepath.IsAbs(clean) || clean == ".." || strings.HasPrefix(clean, ".."+string(filepath.Separator)) {
+			return nil, fmt.Errorf("cwd %q must stay inside work dir", c.Cwd)
+		}
+		runDir = filepath.Join(wd, clean)
+		base = append(base, "PWD="+runDir)
 	}
+	cmd := exec.CommandContext(ctx, command, append(pre, c.Args...)...)
+	cmd.Dir = runDir
+	cmd.Env = mergeEnv(base, c.Env)
 	cmd.Stdin = bytes.NewReader(c.Stdin.Bytes())
 	var so, se capBuf
 	cmd.Stdout, cmd.Stderr = &so, &se
@@ -478,6 +485,35 @@ func baseEnv(wd string) []string {
 		"NO_COLOR=1", "TERM=dumb", "COLUMNS=80"}
 	if p := os.Getenv("PATH"); p != "" {
 		env = append(env, "PATH="+p)
+	}
+	return env
+}
+
+// mergeEnv applies case env overrides on top of base in sorted key order so
+// tools that iterate environ (such as printenv and env) see deterministic order.
+func mergeEnv(base []string, extra map[string]string) []string {
+	env := append([]string(nil), base...)
+	if len(extra) == 0 {
+		return env
+	}
+	index := make(map[string]int, len(env))
+	for i, kv := range env {
+		if k, _, ok := strings.Cut(kv, "="); ok {
+			index[k] = i
+		}
+	}
+	keys := make([]string, 0, len(extra))
+	for k := range extra {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		kv := k + "=" + extra[k]
+		if i, ok := index[k]; ok {
+			env[i] = kv
+		} else {
+			env = append(env, kv)
+		}
 	}
 	return env
 }

@@ -55,6 +55,7 @@ type ExecIn struct {
 	Stdin     string            `json:"stdin,omitempty" jsonschema:"standard input"`
 	Env       map[string]string `json:"env,omitempty" jsonschema:"environment variables, name to value"`
 	Files     map[string]string `json:"files,omitempty" jsonschema:"files to create in the work dir, name to content"`
+	Cwd       string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
 	TimeoutMS int               `json:"timeout_ms,omitempty" jsonschema:"timeout in milliseconds (default 5000)"`
 }
 
@@ -75,7 +76,7 @@ func execTool(_ context.Context, _ *mcp.CallToolRequest, in ExecIn) (*mcp.CallTo
 	if in.Command == "" {
 		return nil, ExecOut{}, errors.New("command is required")
 	}
-	c := &spec.Case{Args: in.Args, Env: in.Env, Files: in.Files, TimeoutMS: in.TimeoutMS}
+	c := &spec.Case{Args: in.Args, Env: in.Env, Files: in.Files, Cwd: in.Cwd, TimeoutMS: in.TimeoutMS}
 	if in.Stdin != "" {
 		c.Stdin = spec.NewBlob([]byte(in.Stdin))
 	}
@@ -152,6 +153,7 @@ type AddIn struct {
 	Stdin string            `json:"stdin,omitempty" jsonschema:"standard input"`
 	Env   map[string]string `json:"env,omitempty" jsonschema:"environment variables, name to value"`
 	Files map[string]string `json:"files,omitempty" jsonschema:"input files, name to content"`
+	Cwd   string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
 	Tags  []string          `json:"tags,omitempty" jsonschema:"extra tags to attach to the case (manual is always included)"`
 	Runs  *int              `json:"runs,omitempty" jsonschema:"run the case this many times while recording, 1 to 50 (default 3); any difference marks it flaky, 1 turns the check off"`
 }
@@ -181,7 +183,7 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 	if err != nil {
 		return nil, CaseOut{}, err
 	}
-	c := &spec.Case{Name: in.Name, Args: append([]string{}, in.Args...), Env: in.Env, Files: in.Files, Tags: []string{"manual"}}
+	c := &spec.Case{Name: in.Name, Args: append([]string{}, in.Args...), Env: in.Env, Files: in.Files, Cwd: in.Cwd, Tags: []string{"manual"}}
 	for _, t := range in.Tags {
 		if t != "" && !has(c.Tags, t) {
 			c.Tags = append(c.Tags, t)

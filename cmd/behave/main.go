@@ -277,6 +277,7 @@ func cmdAdd(args []string) error {
 	fs := flag.NewFlagSet("add", flag.ContinueOnError)
 	name := fs.String("name", "", "case name")
 	stdin := fs.String("stdin", "", "stdin content")
+	cwd := fs.String("cwd", "", "relative subdirectory inside the work dir to run in")
 	var files, envs, tags multi
 	fs.Var(&files, "file", "input file NAME=CONTENT, repeatable")
 	fs.Var(&envs, "env", "environment variable KEY=VALUE, repeatable")
@@ -287,7 +288,7 @@ func cmdAdd(args []string) error {
 		return err
 	}
 	if len(rest) < 1 || rest[0] == "--" {
-		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--env K=V] [--tag T] [--runs N] -- ARGS...")
+		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--env K=V] [--cwd DIR] [--tag T] [--runs N] -- ARGS...")
 	}
 	if err := checkRuns(*runs); err != nil {
 		return err
@@ -300,7 +301,7 @@ func cmdAdd(args []string) error {
 	if len(cargs) > 0 && cargs[0] == "--" {
 		cargs = cargs[1:]
 	}
-	c := &spec.Case{Name: *name, Args: append([]string{}, cargs...), Tags: []string{"manual"}}
+	c := &spec.Case{Name: *name, Args: append([]string{}, cargs...), Cwd: *cwd, Tags: []string{"manual"}}
 	for _, t := range tags {
 		if t != "" && !contains(c.Tags, t) {
 			c.Tags = append(c.Tags, t)
