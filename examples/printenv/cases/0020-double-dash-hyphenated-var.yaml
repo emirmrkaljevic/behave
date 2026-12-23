@@ -1,0 +1,11 @@
+name: double dash hyphenated var
+args:
+  - --
+  - "-0"
+env:
+  "-0": dash
+expect:
+  exit: 0
+  stdout: |
+    dash
+  stderr: ""

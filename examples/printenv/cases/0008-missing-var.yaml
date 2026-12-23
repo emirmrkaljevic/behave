@@ -1,0 +1,7 @@
+name: missing var
+args:
+  - NO_SUCH_VAR
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

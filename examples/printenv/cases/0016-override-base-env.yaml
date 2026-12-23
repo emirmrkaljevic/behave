@@ -1,0 +1,13 @@
+name: override base env
+args:
+  - TZ
+  - LC_ALL
+env:
+  LC_ALL: C
+  TZ: EST5
+expect:
+  exit: 0
+  stdout: |
+    EST5
+    C
+  stderr: ""

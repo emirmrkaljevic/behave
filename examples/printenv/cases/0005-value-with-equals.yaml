@@ -1,0 +1,10 @@
+name: value with equals
+args:
+  - EQ
+env:
+  EQ: a=b=c
+expect:
+  exit: 0
+  stdout: |
+    a=b=c
+  stderr: ""

@@ -1,0 +1,9 @@
+name: var name with equals
+args:
+  - FOO=bar
+env:
+  FOO: bar
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

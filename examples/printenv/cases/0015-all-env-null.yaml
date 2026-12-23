@@ -1,0 +1,11 @@
+name: all env null
+args:
+  - "-0"
+env:
+  ALPHA: "1"
+  PATH: /usr/bin:/bin
+expect:
+  exit: 0
+  stdout:
+    base64: SE9NRT0kV09SS0RJUgBUTVBESVI9JFdPUktESVIATEFORz1DLlVURi04AExDX0FMTD1DLlVURi04AFRaPVVUQwBOT19DT0xPUj0xAFRFUk09ZHVtYgBDT0xVTU5TPTgwAFBBVEg9L3Vzci9iaW46L2JpbgBBTFBIQT0xAA==
+  stderr: ""

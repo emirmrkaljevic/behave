@@ -1,0 +1,7 @@
+name: empty var name
+args:
+  - ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

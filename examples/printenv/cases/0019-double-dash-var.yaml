@@ -1,0 +1,11 @@
+name: double dash var
+args:
+  - --
+  - FOO
+env:
+  FOO: bar
+expect:
+  exit: 0
+  stdout: |
+    bar
+  stderr: ""

@@ -1,0 +1,10 @@
+name: utf8 value
+args:
+  - UTF
+env:
+  UTF: čćžšđ 日本語
+expect:
+  exit: 0
+  stdout: |
+    čćžšđ 日本語
+  stderr: ""

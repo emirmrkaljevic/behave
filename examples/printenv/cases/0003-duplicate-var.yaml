@@ -1,0 +1,12 @@
+name: duplicate var
+args:
+  - FOO
+  - FOO
+env:
+  FOO: x
+expect:
+  exit: 0
+  stdout: |
+    x
+    x
+  stderr: ""

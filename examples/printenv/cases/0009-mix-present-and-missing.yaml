@@ -1,0 +1,14 @@
+name: mix present and missing
+args:
+  - FOO
+  - MISSING
+  - BAR
+env:
+  BAR: "2"
+  FOO: "1"
+expect:
+  exit: 1
+  stdout: |
+    1
+    2
+  stderr: ""

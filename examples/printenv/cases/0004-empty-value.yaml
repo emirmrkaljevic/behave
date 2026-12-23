@@ -1,0 +1,9 @@
+name: empty value
+args:
+  - EMPTY
+env:
+  EMPTY: ""
+expect:
+  exit: 0
+  stdout: "\n"
+  stderr: ""

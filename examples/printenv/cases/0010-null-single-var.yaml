@@ -1,0 +1,11 @@
+name: null single var
+args:
+  - "-0"
+  - FOO
+env:
+  FOO: bar
+expect:
+  exit: 0
+  stdout:
+    base64: YmFyAA==
+  stderr: ""

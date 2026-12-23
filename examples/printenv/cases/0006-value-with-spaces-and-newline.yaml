@@ -1,0 +1,13 @@
+name: value with spaces and newline
+args:
+  - MULTI
+env:
+  MULTI: |-
+    line 1
+    line 2
+expect:
+  exit: 0
+  stdout: |
+    line 1
+    line 2
+  stderr: ""

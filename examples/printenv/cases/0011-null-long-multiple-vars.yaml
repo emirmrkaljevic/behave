@@ -1,0 +1,13 @@
+name: null long multiple vars
+args:
+  - --null
+  - FOO
+  - BAR
+env:
+  BAR: two
+  FOO: one
+expect:
+  exit: 0
+  stdout:
+    base64: b25lAHR3bwA=
+  stderr: ""

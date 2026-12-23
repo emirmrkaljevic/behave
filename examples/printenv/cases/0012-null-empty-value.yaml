@@ -1,0 +1,11 @@
+name: null empty value
+args:
+  - "-0"
+  - EMPTY
+env:
+  EMPTY: ""
+expect:
+  exit: 0
+  stdout:
+    base64: AA==
+  stderr: ""

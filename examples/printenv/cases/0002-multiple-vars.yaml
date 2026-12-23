@@ -1,0 +1,13 @@
+name: multiple vars
+args:
+  - FOO
+  - BAR
+env:
+  BAR: two
+  FOO: one
+expect:
+  exit: 0
+  stdout: |
+    one
+    two
+  stderr: ""

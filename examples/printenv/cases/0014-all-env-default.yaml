@@ -1,0 +1,21 @@
+name: all env default
+args: []
+env:
+  ALPHA: "1"
+  PATH: /usr/bin:/bin
+  ZETA: "2"
+expect:
+  exit: 0
+  stdout: |
+    HOME=$WORKDIR
+    TMPDIR=$WORKDIR
+    LANG=C.UTF-8
+    LC_ALL=C.UTF-8
+    TZ=UTC
+    NO_COLOR=1
+    TERM=dumb
+    COLUMNS=80
+    PATH=/usr/bin:/bin
+    ALPHA=1
+    ZETA=2
+  stderr: ""
