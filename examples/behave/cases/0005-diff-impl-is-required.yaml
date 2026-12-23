@@ -5,7 +5,7 @@ args:
 tags:
   - manual
 expect:
-  exit: 1
+  exit: 2
   stdout: ""
   stderr: |
     $CMD: usage: $CMD diff <spec-dir> --impl <bin> [flags]

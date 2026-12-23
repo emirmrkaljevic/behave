@@ -5,7 +5,7 @@ args:
 tags:
   - manual
 expect:
-  exit: 1
+  exit: 2
   stdout: ""
   stderr: |
     $CMD: not a $CMD spec (open does-not-exist/$CMD.yaml: no such file or directory)
