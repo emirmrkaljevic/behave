@@ -1,0 +1,10 @@
+name: adjustment without command errors
+args:
+  - -n
+  - "5"
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: a command must be given with an adjustment
+    Try '$CMD --help' for more information.

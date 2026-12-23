@@ -1,0 +1,14 @@
+name: non-executable file exits 126
+args:
+  - -n
+  - "1"
+  - ./noexec.sh
+files:
+  noexec.sh: |
+    #!/bin/sh
+    echo nope
+expect:
+  exit: 126
+  stdout: ""
+  stderr: |
+    $CMD: './noexec.sh': Permission denied

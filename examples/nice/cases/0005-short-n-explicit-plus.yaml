@@ -1,0 +1,10 @@
+name: short -n explicit plus sign
+args:
+  - -n
+  - "+3"
+  - nice
+expect:
+  exit: 0
+  stdout: |
+    3
+  stderr: ""

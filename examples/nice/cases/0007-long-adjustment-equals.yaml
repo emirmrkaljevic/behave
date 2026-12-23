@@ -1,0 +1,9 @@
+name: long --adjustment with equals
+args:
+  - --adjustment=7
+  - nice
+expect:
+  exit: 0
+  stdout: |
+    7
+  stderr: ""

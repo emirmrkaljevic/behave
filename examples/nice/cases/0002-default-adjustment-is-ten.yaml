@@ -1,0 +1,8 @@
+name: default adjustment is +10
+args:
+  - nice
+expect:
+  exit: 0
+  stdout: |
+    10
+  stderr: ""

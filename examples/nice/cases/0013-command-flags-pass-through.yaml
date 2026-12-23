@@ -1,0 +1,14 @@
+name: command arguments with dashes pass through
+args:
+  - -n
+  - "1"
+  - printf
+  - |
+    %s:%s
+  - -n
+  - -x
+expect:
+  exit: 0
+  stdout: |
+    -n:-x
+  stderr: ""

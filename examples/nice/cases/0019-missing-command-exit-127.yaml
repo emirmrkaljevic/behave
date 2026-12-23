@@ -1,0 +1,10 @@
+name: missing command exits 127
+args:
+  - -n
+  - "1"
+  - behave-no-such-command-xyz
+expect:
+  exit: 127
+  stdout: ""
+  stderr: |
+    $CMD: 'behave-no-such-command-xyz': No such file or directory

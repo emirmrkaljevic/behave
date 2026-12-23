@@ -1,0 +1,10 @@
+name: invalid adjustment string errors
+args:
+  - -n
+  - abc
+  - "true"
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: invalid adjustment 'abc'

@@ -1,0 +1,12 @@
+name: multiple -n flags last wins
+args:
+  - -n
+  - "2"
+  - -n
+  - "8"
+  - nice
+expect:
+  exit: 0
+  stdout: |
+    8
+  stderr: ""

@@ -1,0 +1,11 @@
+name: command nonzero exit code passes through
+args:
+  - -n
+  - "1"
+  - sh
+  - -c
+  - exit 42
+expect:
+  exit: 42
+  stdout: ""
+  stderr: ""

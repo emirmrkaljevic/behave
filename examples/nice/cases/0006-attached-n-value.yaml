@@ -1,0 +1,9 @@
+name: attached -n value
+args:
+  - -n4
+  - nice
+expect:
+  exit: 0
+  stdout: |
+    4
+  stderr: ""

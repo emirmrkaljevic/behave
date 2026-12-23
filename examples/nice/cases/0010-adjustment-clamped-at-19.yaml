@@ -1,0 +1,10 @@
+name: adjustment clamped at 19
+args:
+  - -n
+  - "25"
+  - nice
+expect:
+  exit: 0
+  stdout: |
+    19
+  stderr: ""

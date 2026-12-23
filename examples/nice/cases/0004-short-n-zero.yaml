@@ -1,0 +1,10 @@
+name: short -n zero adjustment
+args:
+  - -n
+  - "0"
+  - nice
+expect:
+  exit: 0
+  stdout: |
+    0
+  stderr: ""

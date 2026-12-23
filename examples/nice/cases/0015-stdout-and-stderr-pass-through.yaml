@@ -1,0 +1,13 @@
+name: command stdout and stderr pass through
+args:
+  - -n
+  - "1"
+  - sh
+  - -c
+  - echo out; echo err >&2
+expect:
+  exit: 0
+  stdout: |
+    out
+  stderr: |
+    err
