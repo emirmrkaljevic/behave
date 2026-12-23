@@ -1,0 +1,14 @@
+name: remove-symlink-to-directory
+args:
+  - dirlink
+files:
+  dirlink: |
+    [symlink -> realdir]
+  realdir/f.txt: |
+    inside
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - dirlink

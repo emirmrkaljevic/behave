@@ -1,0 +1,12 @@
+name: spaces-in-filename
+args:
+  - my file.txt
+files:
+  my file.txt: |
+    spaces
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - my file.txt

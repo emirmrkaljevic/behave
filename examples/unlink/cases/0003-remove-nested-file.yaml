@@ -1,0 +1,14 @@
+name: remove-nested-file
+args:
+  - sub/file.txt
+files:
+  sub/file.txt: |
+    nested
+  sub/other.txt: |
+    keep
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - sub/file.txt

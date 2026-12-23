@@ -1,0 +1,14 @@
+name: remove-regular-file
+args:
+  - a.txt
+files:
+  a.txt: |
+    bye
+  keep.txt: |
+    stay
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - a.txt

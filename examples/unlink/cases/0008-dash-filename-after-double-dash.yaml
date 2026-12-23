@@ -1,0 +1,13 @@
+name: dash-filename-after-double-dash
+args:
+  - --
+  - -weird
+files:
+  -weird: |
+    dashed
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - -weird

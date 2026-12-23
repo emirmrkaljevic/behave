@@ -1,0 +1,10 @@
+name: directory-error
+args:
+  - d
+files:
+  d/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot $CMD 'd': Is a directory

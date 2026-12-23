@@ -1,0 +1,11 @@
+name: nonempty-directory-error
+args:
+  - d
+files:
+  d/a.txt: |
+    inside
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot $CMD 'd': Is a directory

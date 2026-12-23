@@ -1,0 +1,13 @@
+name: unknown-option-error
+args:
+  - -f
+  - a
+files:
+  a: |
+    one
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'f'
+    Try '$CMD --help' for more information.

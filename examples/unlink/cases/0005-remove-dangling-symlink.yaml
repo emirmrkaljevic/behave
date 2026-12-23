@@ -1,0 +1,12 @@
+name: remove-dangling-symlink
+args:
+  - dangling
+files:
+  dangling: |
+    [symlink -> missing]
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - dangling

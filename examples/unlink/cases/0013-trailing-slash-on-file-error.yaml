@@ -1,0 +1,11 @@
+name: trailing-slash-on-file-error
+args:
+  - a.txt/
+files:
+  a.txt: |
+    plain
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot $CMD 'a.txt/': Not a directory

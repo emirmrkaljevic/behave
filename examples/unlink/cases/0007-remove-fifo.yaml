@@ -1,0 +1,12 @@
+name: remove-fifo
+args:
+  - pipe
+files:
+  pipe: |
+    [fifo]
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - pipe

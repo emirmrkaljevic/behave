@@ -1,0 +1,15 @@
+name: extra-operand-error
+args:
+  - a
+  - b
+files:
+  a: |
+    one
+  b: |
+    two
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'b'
+    Try '$CMD --help' for more information.

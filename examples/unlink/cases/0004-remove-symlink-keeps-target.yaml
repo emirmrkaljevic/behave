@@ -1,0 +1,14 @@
+name: remove-symlink-keeps-target
+args:
+  - sym
+files:
+  sym: |
+    [symlink -> target.txt]
+  target.txt: |
+    still here
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  removed:
+    - sym
