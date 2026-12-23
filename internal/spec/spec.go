@@ -40,6 +40,7 @@ type Case struct {
 	Stdin     *Blob             `yaml:"stdin,omitempty"`
 	Env       map[string]string `yaml:"env,omitempty"`
 	Files     FileMap           `yaml:"files,omitempty"` // input files created in the work dir
+	Modes     map[string]string `yaml:"modes,omitempty"` // initial octal modes for input files/dirs
 	Cwd       string            `yaml:"cwd,omitempty"`   // relative subdirectory inside the work dir to run in
 	TimeoutMS int               `yaml:"timeout_ms,omitempty"`
 	Tags      []string          `yaml:"tags,omitempty"`

@@ -13,7 +13,7 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 |---|---|
 | `behave probe <cmd>` | discover flags, generate and record cases (`--arg`, `--inputs text\|json\|both`, `--max`, `--skip-flag`, `--sample-files`, `--runs`, `--dry-run`) |
 | `behave record <spec>` | re-record expectations from the original (`--missing`, `--runs`, `--tag`, `--skip-tag`, `--case regexp`) |
-| `behave add <spec> -- ARGS` | add one hand-written case (`--name`, `--stdin`, `--file`, `--env`, `--cwd`, `--tag`, `--runs`) |
+| `behave add <spec> -- ARGS` | add one hand-written case (`--name`, `--stdin`, `--file`, `--mode`, `--env`, `--cwd`, `--tag`, `--runs`) |
 | `behave run <spec>` | replay against the original (takes the same filters as `diff`) |
 | `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--case regexp`, `--json`, `--junit file`, `--markdown file`, `-v`) |
 | `behave list <spec>` | list the cases in a spec without running them: file, recorded exit code, name, command line, flaky marker (`--tag`, `--skip-tag`, `--case regexp`, `--flaky`, `--unrecorded`, `--json`) |

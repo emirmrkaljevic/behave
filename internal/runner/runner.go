@@ -12,6 +12,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -76,6 +77,9 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	}
 	inputMtimes, err := writeFiles(wd, c.Files)
 	if err != nil {
+		return nil, err
+	}
+	if err := applyModes(wd, c.Modes); err != nil {
 		return nil, err
 	}
 	for _, d := range []string{wd, root} {
@@ -478,6 +482,64 @@ func writeFiles(wd string, files map[string]string) (map[string]time.Time, error
 		}
 	}
 	return mtimes, nil
+}
+
+
+// applyModes sets initial octal permission bits on input files or directories.
+// Deepest paths are updated first so making a parent directory read-only does
+// not block chmod on entries inside it.
+func applyModes(wd string, modes map[string]string) error {
+	if len(modes) == 0 {
+		return nil
+	}
+	names := make([]string, 0, len(modes))
+	for name := range modes {
+		names = append(names, name)
+	}
+	sort.Slice(names, func(i, j int) bool {
+		di := strings.Count(strings.TrimSuffix(names[i], "/"), "/")
+		dj := strings.Count(strings.TrimSuffix(names[j], "/"), "/")
+		if di != dj {
+			return di > dj
+		}
+		return names[i] < names[j]
+	})
+	for _, name := range names {
+		trimmed := strings.TrimSuffix(name, "/")
+		clean := filepath.Clean(filepath.FromSlash(trimmed))
+		if trimmed == "" || clean == "." || filepath.IsAbs(clean) || clean == ".." || strings.HasPrefix(clean, ".."+string(filepath.Separator)) {
+			return fmt.Errorf("mode path %q must stay inside work dir", name)
+		}
+		m, err := parseMode(modes[name])
+		if err != nil {
+			return fmt.Errorf("mode %q for %q: %w", modes[name], name, err)
+		}
+		if err := os.Chmod(filepath.Join(wd, clean), m); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func parseMode(s string) (fs.FileMode, error) {
+	if s == "" {
+		return 0, errors.New("empty mode")
+	}
+	v, err := strconv.ParseUint(s, 8, 32)
+	if err != nil || v > 0o7777 {
+		return 0, errors.New("want octal mode 0000..7777")
+	}
+	m := fs.FileMode(v & 0o777)
+	if v&0o4000 != 0 {
+		m |= fs.ModeSetuid
+	}
+	if v&0o2000 != 0 {
+		m |= fs.ModeSetgid
+	}
+	if v&0o1000 != 0 {
+		m |= fs.ModeSticky
+	}
+	return m, nil
 }
 
 func baseEnv(wd string) []string {

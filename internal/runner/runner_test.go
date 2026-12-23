@@ -391,3 +391,68 @@ func TestRunCwdRejectsEscape(t *testing.T) {
 		}
 	}
 }
+
+func TestRunInputModes(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "./run.sh; test ! -w ro.txt && echo readonly"},
+		Files: map[string]string{
+			"run.sh": "#!/bin/sh\necho ran\n",
+			"ro.txt": "locked\n",
+		},
+		Modes: map[string]string{
+			"run.sh": "0755",
+			"ro.txt": "0444",
+		},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o.Result.Exit != 0 {
+		t.Fatalf("exit %d, stderr %q", o.Result.Exit, o.Result.Stderr.Bytes())
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "ran\nreadonly\n" {
+		t.Fatalf("stdout = %q, want %q", got, "ran\nreadonly\n")
+	}
+	if o.Result.Modes["run.sh"] != "0755" || o.Result.Modes["ro.txt"] != "0444" {
+		t.Fatalf("modes = %v", o.Result.Modes)
+	}
+}
+
+func TestRunInputModesReadOnlyParentDir(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "test -x dir/run.sh && test ! -w dir && echo ok"},
+		Files: map[string]string{
+			"dir/run.sh": "#!/bin/sh\necho hi\n",
+		},
+		Modes: map[string]string{
+			"dir/":       "0555",
+			"dir/run.sh": "0755",
+		},
+	}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o.Result.Exit != 0 || string(o.Result.Stdout.Bytes()) != "ok\n" {
+		t.Fatalf("exit %d stdout %q stderr %q", o.Result.Exit, o.Result.Stdout.Bytes(), o.Result.Stderr.Bytes())
+	}
+}
+
+func TestRunInputModesRejectsInvalid(t *testing.T) {
+	for _, tc := range []map[string]string{
+		{"../escape": "0644"},
+		{"/tmp/x": "0644"},
+		{"a.txt": "999"},
+		{"a.txt": "rwx"},
+		{"a.txt": ""},
+	} {
+		if _, err := Run("sh", &spec.Case{
+			Args:  []string{"-c", "true"},
+			Files: map[string]string{"a.txt": "x"},
+			Modes: tc,
+		}, time.Second); err == nil {
+			t.Fatalf("expected error for modes %v", tc)
+		}
+	}
+}

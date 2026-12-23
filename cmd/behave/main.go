@@ -278,8 +278,9 @@ func cmdAdd(args []string) error {
 	name := fs.String("name", "", "case name")
 	stdin := fs.String("stdin", "", "stdin content")
 	cwd := fs.String("cwd", "", "relative subdirectory inside the work dir to run in")
-	var files, envs, tags multi
+	var files, modes, envs, tags multi
 	fs.Var(&files, "file", "input file NAME=CONTENT, repeatable")
+	fs.Var(&modes, "mode", "input file mode PATH=OCTAL, repeatable")
 	fs.Var(&envs, "env", "environment variable KEY=VALUE, repeatable")
 	fs.Var(&tags, "tag", "tag to attach to the case, repeatable")
 	runs := fs.Int("runs", engine.DefaultRuns, "run the case this many times; any difference marks it flaky")
@@ -288,7 +289,7 @@ func cmdAdd(args []string) error {
 		return err
 	}
 	if len(rest) < 1 || rest[0] == "--" {
-		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--env K=V] [--cwd DIR] [--tag T] [--runs N] -- ARGS...")
+		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--mode P=OCTAL] [--env K=V] [--cwd DIR] [--tag T] [--runs N] -- ARGS...")
 	}
 	if err := checkRuns(*runs); err != nil {
 		return err
@@ -322,6 +323,16 @@ func cmdAdd(args []string) error {
 			c.Files = map[string]string{}
 		}
 		c.Files[k] = v
+	}
+	for _, m := range modes {
+		k, v, ok := strings.Cut(m, "=")
+		if !ok || k == "" || v == "" {
+			return fmt.Errorf("--mode %q: want PATH=OCTAL", m)
+		}
+		if c.Modes == nil {
+			c.Modes = map[string]string{}
+		}
+		c.Modes[k] = v
 	}
 	for _, e := range envs {
 		k, v, ok := strings.Cut(e, "=")
