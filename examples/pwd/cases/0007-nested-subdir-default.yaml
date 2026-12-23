@@ -1,0 +1,10 @@
+name: nested subdir default
+args: []
+files:
+  a/b/c/: ""
+cwd: a/b/c
+expect:
+  exit: 0
+  stdout: |
+    a/b/c
+  stderr: ""

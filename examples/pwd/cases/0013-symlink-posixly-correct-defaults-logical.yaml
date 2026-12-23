@@ -1,0 +1,14 @@
+name: symlink posixly correct defaults logical
+args: []
+env:
+  POSIXLY_CORRECT: "1"
+files:
+  link: |
+    [symlink -> real]
+  real/: ""
+cwd: link
+expect:
+  exit: 0
+  stdout: |
+    link
+  stderr: ""

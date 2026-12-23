@@ -1,0 +1,8 @@
+name: physical long flag
+args:
+  - --physical
+expect:
+  exit: 0
+  stdout: |
+    $WORKDIR
+  stderr: ""

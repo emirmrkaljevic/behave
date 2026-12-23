@@ -1,0 +1,8 @@
+name: physical short flag
+args:
+  - -P
+expect:
+  exit: 0
+  stdout: |
+    $WORKDIR
+  stderr: ""

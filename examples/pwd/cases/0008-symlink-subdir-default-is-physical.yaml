@@ -1,0 +1,12 @@
+name: symlink subdir default is physical
+args: []
+files:
+  link: |
+    [symlink -> real]
+  real/: ""
+cwd: link
+expect:
+  exit: 0
+  stdout: |
+    real
+  stderr: ""

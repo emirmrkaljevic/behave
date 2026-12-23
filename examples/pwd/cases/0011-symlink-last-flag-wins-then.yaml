@@ -1,0 +1,14 @@
+name: symlink last flag wins L then P
+args:
+  - -L
+  - -P
+files:
+  link: |
+    [symlink -> real]
+  real/: ""
+cwd: link
+expect:
+  exit: 0
+  stdout: |
+    real
+  stderr: ""

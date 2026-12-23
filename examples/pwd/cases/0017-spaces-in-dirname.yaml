@@ -1,0 +1,11 @@
+name: spaces in dirname
+args:
+  - -L
+files:
+  dir with spaces/: ""
+cwd: dir with spaces
+expect:
+  exit: 0
+  stdout: |
+    dir with spaces
+  stderr: ""

@@ -1,0 +1,8 @@
+name: logical long without PWD
+args:
+  - --logical
+expect:
+  exit: 0
+  stdout: |
+    $WORKDIR
+  stderr: ""

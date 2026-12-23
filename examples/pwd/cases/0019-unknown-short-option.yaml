@@ -1,0 +1,9 @@
+name: unknown short option
+args:
+  - -x
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'x'
+    Try '$CMD --help' for more information.

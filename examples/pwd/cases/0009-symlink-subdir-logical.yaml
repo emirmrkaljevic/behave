@@ -1,0 +1,13 @@
+name: symlink subdir logical
+args:
+  - -L
+files:
+  link: |
+    [symlink -> real]
+  real/: ""
+cwd: link
+expect:
+  exit: 0
+  stdout: |
+    link
+  stderr: ""

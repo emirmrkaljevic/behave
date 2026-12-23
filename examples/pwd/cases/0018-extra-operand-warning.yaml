@@ -1,0 +1,9 @@
+name: extra operand warning
+args:
+  - ignored-arg
+expect:
+  exit: 0
+  stdout: |
+    $WORKDIR
+  stderr: |
+    $CMD: ignoring non-option arguments

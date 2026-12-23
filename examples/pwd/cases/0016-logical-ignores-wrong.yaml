@@ -1,0 +1,15 @@
+name: logical ignores wrong PWD
+args:
+  - -L
+env:
+  PWD: /tmp
+files:
+  link: |
+    [symlink -> real]
+  real/: ""
+cwd: link
+expect:
+  exit: 0
+  stdout: |
+    real
+  stderr: ""

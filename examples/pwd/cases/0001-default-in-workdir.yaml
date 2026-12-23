@@ -1,0 +1,7 @@
+name: default in workdir
+args: []
+expect:
+  exit: 0
+  stdout: |
+    $WORKDIR
+  stderr: ""

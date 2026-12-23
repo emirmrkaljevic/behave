@@ -1,0 +1,10 @@
+name: subdir default
+args: []
+files:
+  sub/: ""
+cwd: sub
+expect:
+  exit: 0
+  stdout: |
+    sub
+  stderr: ""
