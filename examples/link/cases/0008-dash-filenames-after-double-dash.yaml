@@ -1,0 +1,20 @@
+name: dash-filenames-after-double-dash
+args:
+  - --
+  - -src
+  - -dst
+files:
+  -src: |
+    dashed
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    -dst: |
+      dashed
+  mtimes:
+    -dst: "2024-03-01T12:00:00Z"
+  links:
+    - - -dst
+      - -src

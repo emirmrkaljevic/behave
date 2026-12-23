@@ -1,0 +1,19 @@
+name: nested-subdirectory-source
+args:
+  - sub/a.txt
+  - linked.txt
+files:
+  sub/a.txt: |
+    nested
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    linked.txt: |
+      nested
+  mtimes:
+    linked.txt: "2024-03-01T12:00:00Z"
+  links:
+    - - linked.txt
+      - sub/a.txt

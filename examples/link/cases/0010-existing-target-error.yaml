@@ -1,0 +1,14 @@
+name: existing-target-error
+args:
+  - a
+  - b
+files:
+  a: |
+    one
+  b: |
+    two
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create $CMD 'b' to 'a': File exists

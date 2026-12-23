@@ -1,0 +1,12 @@
+name: same-file-error
+args:
+  - a
+  - a
+files:
+  a: |
+    self
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create $CMD 'a' to 'a': File exists

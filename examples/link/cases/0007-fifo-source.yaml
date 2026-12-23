@@ -1,0 +1,19 @@
+name: fifo-source
+args:
+  - p1
+  - p2
+files:
+  p1: |
+    [fifo]
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    p2: |
+      [fifo]
+  mtimes:
+    p2: "2024-03-01T12:00:00Z"
+  links:
+    - - p1
+      - p2

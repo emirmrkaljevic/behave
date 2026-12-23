@@ -1,0 +1,19 @@
+name: spaces-in-filenames
+args:
+  - my file.txt
+  - other file.txt
+files:
+  my file.txt: |
+    with spaces
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    other file.txt: |
+      with spaces
+  mtimes:
+    other file.txt: "2024-03-01T12:00:00Z"
+  links:
+    - - my file.txt
+      - other file.txt

@@ -1,0 +1,17 @@
+name: dangling-symlink-source
+args:
+  - dangling
+  - dst
+files:
+  dangling: |
+    [symlink -> missing]
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dst: |
+      [symlink -> missing]
+  links:
+    - - dangling
+      - dst

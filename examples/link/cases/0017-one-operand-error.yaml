@@ -1,0 +1,12 @@
+name: one-operand-error
+args:
+  - a
+files:
+  a: |
+    data
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after 'a'
+    Try '$CMD --help' for more information.

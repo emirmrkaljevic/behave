@@ -1,0 +1,9 @@
+name: missing-source-error
+args:
+  - nope
+  - dst
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create $CMD 'dst' to 'nope': No such file or directory

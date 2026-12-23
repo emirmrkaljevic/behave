@@ -1,0 +1,19 @@
+name: symlink-source-regular-target
+args:
+  - sym
+  - dst
+files:
+  real: |
+    target body
+  sym: |
+    [symlink -> real]
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dst: |
+      [symlink -> real]
+  links:
+    - - dst
+      - sym

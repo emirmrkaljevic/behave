@@ -1,0 +1,19 @@
+name: basic-hard-link
+args:
+  - src
+  - dst
+files:
+  src: |
+    hello world
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dst: |
+      hello world
+  mtimes:
+    dst: "2024-03-01T12:00:00Z"
+  links:
+    - - dst
+      - src

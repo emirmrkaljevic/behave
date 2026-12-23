@@ -1,0 +1,13 @@
+name: target-is-directory-error
+args:
+  - a
+  - d
+files:
+  a: |
+    data
+  d/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create $CMD 'd' to 'a': File exists

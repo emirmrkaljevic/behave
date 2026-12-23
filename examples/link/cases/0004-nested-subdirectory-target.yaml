@@ -1,0 +1,20 @@
+name: nested-subdirectory-target
+args:
+  - a.txt
+  - dir/b.txt
+files:
+  a.txt: |
+    into dir
+  dir/: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    dir/b.txt: |
+      into dir
+  mtimes:
+    dir/b.txt: "2024-03-01T12:00:00Z"
+  links:
+    - - a.txt
+      - dir/b.txt

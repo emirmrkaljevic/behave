@@ -1,0 +1,11 @@
+name: directory-source-error
+args:
+  - d
+  - dst
+files:
+  d/: ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot create $CMD 'dst' to 'd': Operation not permitted

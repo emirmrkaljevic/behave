@@ -1,0 +1,17 @@
+name: empty-file
+args:
+  - empty
+  - copy
+files:
+  empty: ""
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    copy: ""
+  mtimes:
+    copy: "2024-03-01T12:00:00Z"
+  links:
+    - - copy
+      - empty
