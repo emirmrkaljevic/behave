@@ -1708,3 +1708,26 @@ behave diff examples/sleep --impl ./coreutils-0.12.0/sleep
 behave diff examples/sleep --impl ./coreutils-0.12.0/sleep --ignore-stderr
 # 33/34
 ```
+
+## `sha1sum/`: 27 recorded cases for GNU `sha1sum`
+
+Stdin (default, empty, `-`), single and multiple files, `-b`/`-t` mode markers,
+`--tag` BSD format, `-z` NUL-terminated lines, backslash-escaped filenames, `--`,
+`-c` verification (GNU lines, BSD tag lines, stdin, uppercase hex, mismatch,
+`--quiet`, `--status`, `--ignore-missing` including all-absent, `--strict`,
+`--warn`, all-malformed), and error paths (missing file, directory operand, unknown
+option). Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/sha1sum
+# sha1sum vs sha1sum: 27/27 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/sha1sum --impl ./coreutils-0.12.0/sha1sum
+# 26/27: only unknown option (-Q) differs on stderr
+behave diff examples/sha1sum --impl ./coreutils-0.12.0/sha1sum --ignore-stderr
+# 27/27
+```

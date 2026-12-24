@@ -1,0 +1,17 @@
+name: check fails on mismatched digest
+args:
+  - -c
+  - sums.txt
+files:
+  a.txt: |
+    changed
+  sums.txt: |
+    d046cd9b7ffb7661e449683313d41f6fc33e3130  a.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    a.txt: FAILED
+  stderr: |
+    $CMD: WARNING: 1 computed checksum did NOT match

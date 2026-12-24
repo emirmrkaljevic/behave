@@ -1,0 +1,19 @@
+name: check with --strict exits non-zero on malformed line
+args:
+  - -c
+  - --strict
+  - sums.txt
+files:
+  a.txt: |
+    alpha
+  sums.txt: |
+    not a checksum
+    d046cd9b7ffb7661e449683313d41f6fc33e3130  a.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    a.txt: OK
+  stderr: |
+    $CMD: WARNING: 1 line is improperly formatted

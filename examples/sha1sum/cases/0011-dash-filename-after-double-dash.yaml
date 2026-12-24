@@ -1,0 +1,14 @@
+name: filename starting with dash after double dash
+args:
+  - --
+  - -f
+files:
+  -f: |
+    alpha
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    d046cd9b7ffb7661e449683313d41f6fc33e3130  -f
+  stderr: ""

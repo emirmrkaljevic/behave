@@ -1,0 +1,16 @@
+name: check accepts uppercase hex digest
+args:
+  - -c
+  - sums.txt
+files:
+  a.txt: |
+    alpha
+  sums.txt: |
+    D046CD9B7FFB7661E449683313D41F6FC33E3130  a.txt
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+  stderr: ""

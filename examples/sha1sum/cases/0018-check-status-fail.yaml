@@ -1,0 +1,16 @@
+name: check with --status exits 1 silently on mismatch
+args:
+  - -c
+  - --status
+  - sums.txt
+files:
+  a.txt: |
+    changed
+  sums.txt: |
+    d046cd9b7ffb7661e449683313d41f6fc33e3130  a.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

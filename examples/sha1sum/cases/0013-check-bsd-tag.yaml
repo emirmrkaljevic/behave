@@ -1,0 +1,16 @@
+name: check accepts BSD-style tag lines
+args:
+  - -c
+  - sums.txt
+files:
+  a.txt: |
+    alpha
+  sums.txt: |
+    SHA1 (a.txt) = d046cd9b7ffb7661e449683313d41f6fc33e3130
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+  stderr: ""

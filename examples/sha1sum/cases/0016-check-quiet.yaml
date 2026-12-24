@@ -1,0 +1,19 @@
+name: check with --quiet suppresses OK lines
+args:
+  - -c
+  - --quiet
+  - sums.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+  sums.txt: |
+    d046cd9b7ffb7661e449683313d41f6fc33e3130  a.txt
+    6c007a14875d53d9bf0ef5a6fc0257c817f0fb83  b.txt
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

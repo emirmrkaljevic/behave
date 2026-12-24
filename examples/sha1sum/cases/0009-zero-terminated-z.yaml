@@ -1,0 +1,17 @@
+name: zero-terminated output without escaping
+args:
+  - -z
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout:
+    base64: ZDA0NmNkOWI3ZmZiNzY2MWU0NDk2ODMzMTNkNDFmNmZjMzNlMzEzMCAgYS50eHQANmMwMDdhMTQ4NzVkNTNkOWJmMGVmNWE2ZmMwMjU3YzgxN2YwZmI4MyAgYi50eHQA
+  stderr: ""
