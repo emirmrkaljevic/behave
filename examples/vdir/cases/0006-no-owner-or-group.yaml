@@ -1,0 +1,15 @@
+name: -g -G omits both owner and group
+args:
+  - -g
+  - -G
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    0123456789
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \n-rw-r--r-- 1  6 Mar  1  2024 a.txt\n-rw-r--r-- 1 11 Mar  1  2024 b.txt\n"
+  stderr: ""

@@ -1,0 +1,25 @@
+name: -F appends type indicators for dir, exec, symlink, fifo
+args:
+  - -F
+files:
+  link: |
+    [symlink -> run.sh]
+  pipe: |
+    [fifo]
+  plain.txt: |
+    hi
+  run.sh: |
+    #!/bin/sh
+  sub/: ""
+modes:
+  run.sh: "0755"
+mtimes:
+  link: "2024-03-01T12:00:00Z"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \nlrwxrwxrwx 1 $USER $GROUP 6 Mar  1  2024 link -> run.sh*\nprw-r--r-- 1 $USER $GROUP 0 Mar  1  2024 pipe|\n-rw-r--r-- 1 $USER $GROUP 3 Mar  1  2024 plain.txt\n-rwxr-xr-x 1 $USER $GROUP 10 Mar  1  2024 run.sh*\ndrwxr-xr-x 2 $USER $GROUP $DIRSIZE Mar  1  2024 sub/\n"
+  stderr: ""
+  modes:
+    run.sh: "0755"

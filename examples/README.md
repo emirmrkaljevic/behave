@@ -1778,3 +1778,30 @@ behave diff examples/sha512sum --impl ./coreutils-0.12.0/sha512sum
 behave diff examples/sha512sum --impl ./coreutils-0.12.0/sha512sum --ignore-stderr
 # 29/29
 ```
+
+## `vdir/`: 30 recorded cases for GNU `vdir`
+
+Default long listing with C-style escaping (spaces, backslashes, tabs), `-N`
+literal output, owner/group flags (`-g`, `-o`, `-g -G`, `-n`), sizes (`-h`,
+`--si`), timestamps (`--time-style=long-iso`, `--time-style=+FORMAT`),
+`-a`/`-A`, `-d`, `-F`/`--file-type` (with executable mode, symlink, and FIFO),
+sorting (`-r`, `-S`, `-t` with explicit `mtimes`, `-v`,
+`--group-directories-first`), `-R` recursion, `-I`, `-Q`, `-L` symlink
+dereference, seeded hard links (link count 2), `-1` override, `--`, and error
+paths. Uses `replace` rules in `behave.yaml` to normalize block totals,
+owner/group columns, and directory sizes across filesystems and runners.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/vdir
+# vdir vs vdir: 30/30 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/vdir --impl ./coreutils-0.12.0/vdir
+# 29/30: only unknown option (--bogus-flag) differs on stderr
+behave diff examples/vdir --impl ./coreutils-0.12.0/vdir --ignore-stderr
+# 30/30
+```

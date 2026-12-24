@@ -1,0 +1,16 @@
+name: --group-directories-first lists directories before files
+args:
+  - --group-directories-first
+files:
+  a.txt: |
+    a
+  adir/: ""
+  b.txt: |
+    b
+  zdir/: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \ndrwxr-xr-x 2 $USER $GROUP $DIRSIZE Mar  1  2024 adir\ndrwxr-xr-x 2 $USER $GROUP $DIRSIZE Mar  1  2024 zdir\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 a.txt\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 b.txt\n"
+  stderr: ""

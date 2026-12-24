@@ -1,0 +1,14 @@
+name: -d lists directory entry itself
+args:
+  - -d
+  - sub
+files:
+  sub/a.txt: |
+    a
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    drwxr-xr-x 2 $USER $GROUP $DIRSIZE Mar  1  2024 sub
+  stderr: ""

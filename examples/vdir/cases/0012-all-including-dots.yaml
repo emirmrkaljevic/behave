@@ -1,0 +1,14 @@
+name: -a includes . and .. and dotfiles
+args:
+  - -a
+files:
+  .hidden: |
+    h
+  a.txt: |
+    a
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \ndrwxr-xr-x 2 $USER $GROUP $DIRSIZE Mar  1  2024 .\ndrwx------ 3 $USER $GROUP $DIRSIZE Mar  1  2024 ..\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 .hidden\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 a.txt\n"
+  stderr: ""

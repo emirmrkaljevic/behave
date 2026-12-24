@@ -1,0 +1,16 @@
+name: -r reverses listing order
+args:
+  - -r
+files:
+  a.txt: |
+    1
+  b.txt: |
+    2
+  c.txt: |
+    3
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 c.txt\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 b.txt\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 a.txt\n"
+  stderr: ""

@@ -1,0 +1,13 @@
+name: default C-style escaping for backslash and tab
+args: []
+files:
+  a\b.txt: |
+    x
+  "c\td.txt": |
+    y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 a\\\\b.txt\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 c\\td.txt\n"
+  stderr: ""

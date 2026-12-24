@@ -1,0 +1,14 @@
+name: filename starting with dash after --
+args:
+  - --
+  - -f.txt
+files:
+  -f.txt: |
+    dash
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    -rw-r--r-- 1 $USER $GROUP 5 Mar  1  2024 -f.txt
+  stderr: ""

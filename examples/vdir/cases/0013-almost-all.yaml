@@ -1,0 +1,14 @@
+name: -A includes dotfiles without . and ..
+args:
+  - -A
+files:
+  .hidden: |
+    h
+  a.txt: |
+    a
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 .hidden\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 a.txt\n"
+  stderr: ""

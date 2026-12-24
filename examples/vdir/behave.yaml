@@ -1,0 +1,19 @@
+command: vdir
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+replace:
+  - pattern: (?m)^total \S+$
+    with: total $BLOCKS
+  - pattern: (?m)^([-bcdlps][-rwxstST]{9}[+.@]? +\d+ +)[^\s0-9]\S* +[^\s0-9]\S* +(\d+(?:\.\d+)?[KMGTPEZY]? )
+    with: ${1}$$USER $$GROUP ${2}
+  - pattern: (?m)^([-bcdlps][-rwxstST]{9}[+.@]? +\d+ +)[^\s0-9]\S* +(\d+(?:\.\d+)?[KMGTPEZY]? )
+    with: ${1}$$OWNER ${2}
+  - pattern: (?m)^([-bcdlps][-rwxstST]{9}[+.@]? +\d+ +)\d+ +\d+ +(\d+(?:\.\d+)?[KMGTPEZY]? )
+    with: ${1}$$UID $$GID ${2}
+  - pattern: (?m)^(d[-rwxstST]{9}[+.@]? +\d+ +(?:(?:\$USER \$GROUP|\$OWNER|\$UID \$GID) +)?)\d+(?:\.\d+)?[KMGTPEZY]?( )
+    with: ${1}$$DIRSIZE${2}
+recorded_from: vdir (GNU coreutils) 9.7

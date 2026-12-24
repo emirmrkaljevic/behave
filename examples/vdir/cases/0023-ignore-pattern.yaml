@@ -1,0 +1,15 @@
+name: -I skips names matching glob pattern
+args:
+  - -I
+  - '*.tmp'
+files:
+  drop.tmp: |
+    d
+  keep.txt: |
+    k
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 keep.txt\n"
+  stderr: ""

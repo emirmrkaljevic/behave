@@ -1,0 +1,20 @@
+name: -t sorts newest modification time first
+args:
+  - -t
+files:
+  mid.txt: |
+    2
+  new.txt: |
+    3
+  old.txt: |
+    1
+mtimes:
+  mid.txt: "2021-06-15T12:00:00Z"
+  new.txt: "2023-12-01T08:30:00Z"
+  old.txt: "2020-01-01T00:00:00Z"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \n-rw-r--r-- 1 $USER $GROUP 2 Dec  1  2023 new.txt\n-rw-r--r-- 1 $USER $GROUP 2 Jun 15  2021 mid.txt\n-rw-r--r-- 1 $USER $GROUP 2 Jan  1  2020 old.txt\n"
+  stderr: ""

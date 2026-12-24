@@ -1,0 +1,14 @@
+name: literal (-N) disables C-style escaping
+args:
+  - -N
+files:
+  a.txt: |
+    x
+  my file.txt: |
+    y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 a.txt\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 my file.txt\n"
+  stderr: ""

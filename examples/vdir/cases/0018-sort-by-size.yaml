@@ -1,0 +1,16 @@
+name: -S sorts largest file first
+args:
+  - -S
+files:
+  large.txt: |
+    0123456789abcdef
+  medium.txt: |
+    12345
+  small.txt: |
+    1
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "total \n-rw-r--r-- 1 $USER $GROUP 17 Mar  1  2024 large.txt\n-rw-r--r-- 1 $USER $GROUP 6 Mar  1  2024 medium.txt\n-rw-r--r-- 1 $USER $GROUP 2 Mar  1  2024 small.txt\n"
+  stderr: ""

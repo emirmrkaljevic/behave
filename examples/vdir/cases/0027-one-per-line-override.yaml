@@ -1,0 +1,16 @@
+name: -1 overrides default long listing
+args:
+  - "-1"
+files:
+  a.txt: |
+    a
+  b.txt: |
+    b
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt
+    b.txt
+  stderr: ""
