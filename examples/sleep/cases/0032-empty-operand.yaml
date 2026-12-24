@@ -1,0 +1,9 @@
+name: empty operand
+args:
+  - ""
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid time interval ''
+    Try '$CMD --help' for more information.

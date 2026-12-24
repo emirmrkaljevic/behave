@@ -1,0 +1,9 @@
+name: not a number
+args:
+  - nan
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid time interval 'nan'
+    Try '$CMD --help' for more information.

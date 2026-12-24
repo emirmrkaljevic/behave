@@ -1,0 +1,7 @@
+name: leading zeros
+args:
+  - "00"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

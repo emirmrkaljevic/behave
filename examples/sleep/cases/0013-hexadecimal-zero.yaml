@@ -1,0 +1,7 @@
+name: hexadecimal zero
+args:
+  - "0x0"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,9 @@
+name: zero with invalid suffix
+args:
+  - 0x
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid time interval '0x'
+    Try '$CMD --help' for more information.

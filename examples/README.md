@@ -1683,3 +1683,28 @@ behave diff examples/nproc --impl ./coreutils-0.12.0/nproc
 behave diff examples/nproc --impl ./coreutils-0.12.0/nproc --ignore-stderr
 # 31/31
 ```
+
+## `sleep/`: 34 recorded cases for GNU `sleep`
+
+Zero and small durations that return at once (`0`, `0.001`, `.01`, `0.`, `0.000001`,
+`00`), the `s`, `m`, `h` and `d` suffixes with a zero value, scientific notation
+(`1e-3`), hexadecimal zero, a leading `+`, leading and trailing whitespace, several
+operands that are summed (`0 0.001 0s`), `--` alone and before an operand, and error
+paths (`-1` and `-0`, which are parsed as options, `-- -1`, invalid numbers and
+suffixes, two decimal points, a decimal comma, `nan`, an empty operand, a missing
+operand, an unknown option). Every case finishes in well under 100 ms. Recorded with
+GNU coreutils 9.7.
+
+```sh
+behave run examples/sleep
+# sleep vs sleep: 34/34 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/sleep --impl ./coreutils-0.12.0/sleep
+# 29/34: `--` alone exits 1 instead of 0; the other four differ only on stderr (-1, -0, missing operand, unknown option)
+behave diff examples/sleep --impl ./coreutils-0.12.0/sleep --ignore-stderr
+# 33/34
+```

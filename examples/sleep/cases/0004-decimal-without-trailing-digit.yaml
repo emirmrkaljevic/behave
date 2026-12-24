@@ -1,0 +1,7 @@
+name: decimal without trailing digit
+args:
+  - "0."
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

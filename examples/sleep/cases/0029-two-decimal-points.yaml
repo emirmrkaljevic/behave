@@ -1,0 +1,9 @@
+name: two decimal points
+args:
+  - 0.0.1
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid time interval '0.0.1'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,7 @@
+name: double dash
+args:
+  - --
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

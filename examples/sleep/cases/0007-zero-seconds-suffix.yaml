@@ -1,0 +1,7 @@
+name: zero seconds suffix
+args:
+  - 0s
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,10 @@
+name: multiple zero suffixes summed
+args:
+  - "0"
+  - 0m
+  - 0h
+  - 0d
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

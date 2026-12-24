@@ -1,0 +1,7 @@
+name: microseconds
+args:
+  - "0.000001"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

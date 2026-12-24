@@ -1,0 +1,9 @@
+name: trailing whitespace
+args:
+  - '0 '
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid time interval '0 '
+    Try '$CMD --help' for more information.

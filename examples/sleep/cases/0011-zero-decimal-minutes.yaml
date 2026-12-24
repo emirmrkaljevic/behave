@@ -1,0 +1,7 @@
+name: zero decimal minutes
+args:
+  - 0.0m
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

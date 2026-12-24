@@ -1,0 +1,7 @@
+name: explicit plus sign
+args:
+  - "+0"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

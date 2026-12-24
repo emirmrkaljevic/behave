@@ -1,0 +1,9 @@
+name: invalid interval
+args:
+  - abc
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid time interval 'abc'
+    Try '$CMD --help' for more information.

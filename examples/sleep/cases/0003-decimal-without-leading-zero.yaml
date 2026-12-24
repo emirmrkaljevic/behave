@@ -1,0 +1,7 @@
+name: decimal without leading zero
+args:
+  - ".01"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,9 @@
+name: unknown long option
+args:
+  - --foo
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--foo'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,8 @@
+name: double dash before operand
+args:
+  - --
+  - "0"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

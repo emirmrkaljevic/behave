@@ -1,0 +1,7 @@
+name: scientific notation
+args:
+  - "1e-3"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

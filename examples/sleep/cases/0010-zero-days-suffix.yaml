@@ -1,0 +1,7 @@
+name: zero days suffix
+args:
+  - 0d
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

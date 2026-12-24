@@ -1,0 +1,9 @@
+name: decimal comma
+args:
+  - 0,001
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid time interval '0,001'
+    Try '$CMD --help' for more information.

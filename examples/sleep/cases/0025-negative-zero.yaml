@@ -1,0 +1,9 @@
+name: negative zero
+args:
+  - "-0"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- '0'
+    Try '$CMD --help' for more information.

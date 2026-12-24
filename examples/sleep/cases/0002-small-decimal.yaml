@@ -1,0 +1,7 @@
+name: small decimal
+args:
+  - "0.001"
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

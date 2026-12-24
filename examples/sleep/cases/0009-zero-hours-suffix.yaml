@@ -1,0 +1,7 @@
+name: zero hours suffix
+args:
+  - 0h
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

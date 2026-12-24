@@ -1,0 +1,9 @@
+name: multiple operands summed
+args:
+  - "0"
+  - "0.001"
+  - 0s
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
