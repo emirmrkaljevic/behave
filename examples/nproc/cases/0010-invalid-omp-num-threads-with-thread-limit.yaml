@@ -1,0 +1,10 @@
+name: invalid omp-num-threads with thread limit
+args: []
+env:
+  OMP_NUM_THREADS: abc
+  OMP_THREAD_LIMIT: "1"
+expect:
+  exit: 0
+  stdout: |
+    1
+  stderr: ""

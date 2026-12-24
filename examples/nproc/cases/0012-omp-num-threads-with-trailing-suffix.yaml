@@ -1,0 +1,10 @@
+name: omp-num-threads with trailing suffix
+args: []
+env:
+  OMP_NUM_THREADS: 3x
+  OMP_THREAD_LIMIT: "1"
+expect:
+  exit: 0
+  stdout: |
+    1
+  stderr: ""

@@ -1,0 +1,11 @@
+name: invalid short option
+args:
+  - -a
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'a'
+    Try '$CMD --help' for more information.

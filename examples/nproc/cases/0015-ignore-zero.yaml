@@ -1,0 +1,10 @@
+name: ignore zero
+args:
+  - --ignore=0
+env:
+  OMP_NUM_THREADS: "4"
+expect:
+  exit: 0
+  stdout: |
+    4
+  stderr: ""

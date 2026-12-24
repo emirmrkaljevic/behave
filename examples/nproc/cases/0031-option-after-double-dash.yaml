@@ -1,0 +1,12 @@
+name: option after double dash
+args:
+  - --
+  - --all
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand '--all'
+    Try '$CMD --help' for more information.

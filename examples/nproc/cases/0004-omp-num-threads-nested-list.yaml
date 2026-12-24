@@ -1,0 +1,9 @@
+name: omp-num-threads nested list
+args: []
+env:
+  OMP_NUM_THREADS: 2,4
+expect:
+  exit: 0
+  stdout: |
+    2
+  stderr: ""

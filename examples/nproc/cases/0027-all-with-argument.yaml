@@ -1,0 +1,11 @@
+name: all with argument
+args:
+  - --all=1
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: option '--all' doesn't allow an argument
+    Try '$CMD --help' for more information.

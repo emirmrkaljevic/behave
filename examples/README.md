@@ -1657,3 +1657,29 @@ behave diff examples/b2sum --impl ./coreutils-0.12.0/b2sum
 behave diff examples/b2sum --impl ./coreutils-0.12.0/b2sum --ignore-stderr
 # 25/25
 ```
+
+## `nproc/`: 31 recorded cases for GNU `nproc`
+
+`OMP_NUM_THREADS` (including a value above the available count, a nested list, `1`,
+overflow, and empty, zero, negative and invalid values), `OMP_THREAD_LIMIT` alone and
+combined with `OMP_NUM_THREADS`, `--ignore=N` (zero, one, equal to or above the count, a
+separate value, a leading `+`, a huge number), `--`, and error paths (negative, invalid
+and fractional `--ignore`, missing `--ignore` value, `--all=1`, extra operand, unknown
+options, an option after `--`). Every case pins the count with `OMP_NUM_THREADS` or
+`OMP_THREAD_LIMIT=1`, or ends in an error, so the results do not depend on the CPU count
+of the machine. Cases that succeed with `--all` are left out for the same reason.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/nproc
+# nproc vs nproc: 31/31 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/nproc --impl ./coreutils-0.12.0/nproc
+# 22/31: nine stderr-only errors (invalid --ignore values, missing --ignore value, --all=1, extra operands, unknown options)
+behave diff examples/nproc --impl ./coreutils-0.12.0/nproc --ignore-stderr
+# 31/31
+```

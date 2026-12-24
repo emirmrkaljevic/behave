@@ -1,0 +1,10 @@
+name: omp-num-threads below thread limit
+args: []
+env:
+  OMP_NUM_THREADS: "2"
+  OMP_THREAD_LIMIT: "5"
+expect:
+  exit: 0
+  stdout: |
+    2
+  stderr: ""

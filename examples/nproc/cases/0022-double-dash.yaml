@@ -1,0 +1,10 @@
+name: double dash
+args:
+  - --
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 0
+  stdout: |
+    3
+  stderr: ""

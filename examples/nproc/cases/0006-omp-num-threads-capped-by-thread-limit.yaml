@@ -1,0 +1,10 @@
+name: omp-num-threads capped by thread limit
+args: []
+env:
+  OMP_NUM_THREADS: "5"
+  OMP_THREAD_LIMIT: "2"
+expect:
+  exit: 0
+  stdout: |
+    2
+  stderr: ""

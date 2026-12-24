@@ -1,0 +1,9 @@
+name: omp-num-threads one
+args: []
+env:
+  OMP_NUM_THREADS: "1"
+expect:
+  exit: 0
+  stdout: |
+    1
+  stderr: ""

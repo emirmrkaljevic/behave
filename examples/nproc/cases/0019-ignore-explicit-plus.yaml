@@ -1,0 +1,10 @@
+name: ignore explicit plus
+args:
+  - --ignore=+1
+env:
+  OMP_NUM_THREADS: "6"
+expect:
+  exit: 0
+  stdout: |
+    5
+  stderr: ""

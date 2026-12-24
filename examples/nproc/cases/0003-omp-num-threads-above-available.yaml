@@ -1,0 +1,9 @@
+name: omp-num-threads above available
+args: []
+env:
+  OMP_NUM_THREADS: "100"
+expect:
+  exit: 0
+  stdout: |
+    100
+  stderr: ""

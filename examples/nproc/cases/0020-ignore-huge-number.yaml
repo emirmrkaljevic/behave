@@ -1,0 +1,10 @@
+name: ignore huge number
+args:
+  - --ignore=99999999999999999999
+env:
+  OMP_NUM_THREADS: "6"
+expect:
+  exit: 0
+  stdout: |
+    1
+  stderr: ""

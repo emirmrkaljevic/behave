@@ -1,0 +1,10 @@
+name: invalid ignore
+args:
+  - --ignore=abc
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid number: 'abc'

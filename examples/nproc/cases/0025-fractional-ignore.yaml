@@ -1,0 +1,10 @@
+name: fractional ignore
+args:
+  - --ignore=1.5
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid number: '1.5'

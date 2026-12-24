@@ -1,0 +1,11 @@
+name: ignore missing argument
+args:
+  - --ignore
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: option '--ignore' requires an argument
+    Try '$CMD --help' for more information.

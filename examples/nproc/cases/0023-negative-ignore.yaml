@@ -1,0 +1,10 @@
+name: negative ignore
+args:
+  - --ignore=-1
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid number: '-1'

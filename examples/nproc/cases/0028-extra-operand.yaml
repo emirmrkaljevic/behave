@@ -1,0 +1,11 @@
+name: extra operand
+args:
+  - x
+env:
+  OMP_NUM_THREADS: "3"
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'x'
+    Try '$CMD --help' for more information.

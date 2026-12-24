@@ -1,0 +1,10 @@
+name: negative omp-num-threads with thread limit
+args: []
+env:
+  OMP_NUM_THREADS: "-3"
+  OMP_THREAD_LIMIT: "1"
+expect:
+  exit: 0
+  stdout: |
+    1
+  stderr: ""

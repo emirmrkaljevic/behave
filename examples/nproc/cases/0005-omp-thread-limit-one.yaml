@@ -1,0 +1,9 @@
+name: omp-thread-limit one
+args: []
+env:
+  OMP_THREAD_LIMIT: "1"
+expect:
+  exit: 0
+  stdout: |
+    1
+  stderr: ""
