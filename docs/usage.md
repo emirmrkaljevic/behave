@@ -13,7 +13,7 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 |---|---|
 | `behave probe <cmd>` | discover flags, generate and record cases (`--arg`, `--inputs text\|json\|both`, `--max`, `--skip-flag`, `--sample-files`, `--runs`, `--dry-run`) |
 | `behave record <spec>` | re-record expectations from the original (`--missing`, `--runs`, `--tag`, `--skip-tag`, `--case regexp`) |
-| `behave add <spec> -- ARGS` | add one hand-written case (`--name`, `--stdin`, `--file`, `--mode`, `--env`, `--cwd`, `--tag`, `--runs`) |
+| `behave add <spec> -- ARGS` | add one hand-written case (`--name`, `--stdin`, `--file`, `--mode`, `--mtime`, `--env`, `--cwd`, `--tag`, `--runs`) |
 | `behave run <spec>` | replay against the original (takes the same filters as `diff`) |
 | `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--case regexp`, `--json`, `--junit file`, `--markdown file`, `-v`) |
 | `behave list <spec>` | list the cases in a spec without running them: file, recorded exit code, name, command line, flaky marker (`--tag`, `--skip-tag`, `--case regexp`, `--flaky`, `--unrecorded`, `--json`) |
@@ -99,7 +99,7 @@ expect:
   stderr: ""
 ```
 
-Cases can also set `env`, `files` (created in a fresh temp dir), and `timeout_ms`. Add your own with `behave add behave-cut --stdin 'a,b' -- -d, -f2`. `behave.yaml` stores the version of the tool you recorded (`recorded_from`), and `run` / `diff` print it next to the version being replayed.
+Cases can also set `env`, `files` (created in a fresh temp dir), `modes` (initial octal modes for input files or directories), `mtimes` (initial modification times for input files or directories, as UTC RFC3339 timestamps such as `"2020-01-02T03:04:05Z"`), `cwd`, and `timeout_ms`. Add your own with `behave add behave-cut --stdin 'a,b' -- -d, -f2`. `behave.yaml` stores the version of the tool you recorded (`recorded_from`), and `run` / `diff` print it next to the version being replayed.
 
 Files the command writes are part of the result. A case that creates or changes files in its temp dir gets them under `expect.files` (name and content), and input files it deletes under `expect.removed`, so `split`, `csplit`, `tee` or `sed -i` are checked on what they write, not only on what they print. Binary files are stored as their size and SHA-256, symlinks as `[symlink -> target]` (which can also be used under input `files` to seed symlinks), empty directories as `[dir]` (keys ending in `/`, which can also be used under input `files` to seed empty directories), named pipes as `[fifo]` (which can also be used under input `files` to seed FIFOs), and text over 64 KiB is cut. Non-default permission bits (4-digit octal, for regular files and FIFOs other than `0644` and directories other than `0755`) are recorded under `expect.modes`, so tools like `chmod` are checked on permissions too. Explicit non-current modification times (UTC RFC3339 timestamps set away from the run time and different from an input's seeded time) are recorded under `expect.mtimes`, so tools like `touch` are checked on timestamps too. Hard-link groups (two or more paths sharing an inode) are recorded under `expect.links`, so tools like `link` or `ln` are checked on shared inodes too. Files, modes, mtimes, and hard links are compared only when the expectation lists some, so specs recorded with older versions replay as before; record again to pick them up. The spec's normalizers also apply to file names and contents.
 

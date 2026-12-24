@@ -456,3 +456,91 @@ func TestRunInputModesRejectsInvalid(t *testing.T) {
 		}
 	}
 }
+
+func TestRunInputMtimes(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "stat -c '%y' a.txt d b.txt | cut -c1-19; TZ=UTC stat -c '%y' link | cut -c1-19"},
+		Files: map[string]string{
+			"a.txt":              "a\n",
+			"b.txt":              "b\n",
+			"d/":                 "[dir]\n",
+			"link":               "[symlink -> a.txt]\n",
+		},
+		Mtimes: map[string]string{
+			"a.txt": "2020-01-02T03:04:05Z",
+			"d/":    "2021-05-06T07:08:09.5Z",
+			"link":  "2019-03-04T05:06:07Z",
+		},
+	}
+	o, err := Run("sh", c, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "2020-01-02 03:04:05\n2021-05-06 07:08:09\n2024-03-01 13:00:00\n2019-03-04 05:06:07\n"
+	if got := string(o.Result.Stdout.Bytes()); got != want {
+		t.Fatalf("stdout = %q, want %q (stderr %q)", got, want, o.Result.Stderr.Bytes())
+	}
+	// Unchanged inputs keep their initial times, so nothing is reported.
+	if len(o.Result.Mtimes) != 0 {
+		t.Fatalf("mtimes = %v, want none", o.Result.Mtimes)
+	}
+}
+
+func TestRunInputMtimesChangedByCommand(t *testing.T) {
+	c := &spec.Case{
+		Args:   []string{"-c", "touch -d '2022-02-02T02:02:02Z' a.txt; touch -h -d '2023-03-03T03:03:03Z' link"},
+		Files:  map[string]string{"a.txt": "a\n", "link": "[symlink -> a.txt]\n"},
+		Mtimes: map[string]string{"a.txt": "2020-01-02T03:04:05Z", "link": "2019-03-04T05:06:07Z"},
+	}
+	o, err := Run("sh", c, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o.Result.Exit != 0 {
+		t.Fatalf("exit %d, stderr %q", o.Result.Exit, o.Result.Stderr.Bytes())
+	}
+	if o.Result.Mtimes["a.txt"] != "2022-02-02T02:02:02Z" || o.Result.Mtimes["link"] != "2023-03-03T03:03:03Z" {
+		t.Fatalf("mtimes = %v", o.Result.Mtimes)
+	}
+	if len(o.Result.Mtimes) != 2 {
+		t.Fatalf("mtimes = %v, want a.txt and link", o.Result.Mtimes)
+	}
+}
+
+func TestRunInputMtimesRejectsInvalid(t *testing.T) {
+	for _, tc := range []map[string]string{
+		{"../escape": "2020-01-02T03:04:05Z"},
+		{"/tmp/x": "2020-01-02T03:04:05Z"},
+		{".": "2020-01-02T03:04:05Z"},
+		{"a.txt": "yesterday"},
+		{"a.txt": "2020-01-02 03:04:05"},
+		{"a.txt": ""},
+		{"missing.txt": "2020-01-02T03:04:05Z"},
+	} {
+		if _, err := Run("sh", &spec.Case{
+			Args:   []string{"-c", "true"},
+			Files:  map[string]string{"a.txt": "x"},
+			Mtimes: tc,
+		}, time.Second); err == nil {
+			t.Fatalf("expected error for mtimes %v", tc)
+		}
+	}
+}
+
+func TestRunInputMtimesDirWithoutSlash(t *testing.T) {
+	c := &spec.Case{
+		Args:   []string{"-c", "TZ=UTC stat -c '%y' d | cut -c1-19"},
+		Files:  map[string]string{"d/f": "x\n", "d/g": "y\n"},
+		Mtimes: map[string]string{"d": "2021-05-06T07:08:09Z"},
+	}
+	o, err := Run("sh", c, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "2021-05-06 07:08:09\n" {
+		t.Fatalf("stdout = %q", got)
+	}
+	if len(o.Result.Mtimes) != 0 {
+		t.Fatalf("mtimes = %v, want none", o.Result.Mtimes)
+	}
+}

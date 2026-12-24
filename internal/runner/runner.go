@@ -18,6 +18,8 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/emirmrkaljevic/behave/internal/spec"
 )
 
@@ -86,6 +88,9 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 		if err := os.Chtimes(d, FileTime, FileTime); err != nil {
 			return nil, err
 		}
+	}
+	if err := applyMtimes(wd, c.Mtimes, inputMtimes); err != nil {
+		return nil, err
 	}
 	timeout := defTimeout
 	if c.TimeoutMS > 0 {
@@ -484,7 +489,6 @@ func writeFiles(wd string, files map[string]string) (map[string]time.Time, error
 	return mtimes, nil
 }
 
-
 // applyModes sets initial octal permission bits on input files or directories.
 // Deepest paths are updated first so making a parent directory read-only does
 // not block chmod on entries inside it.
@@ -540,6 +544,53 @@ func parseMode(s string) (fs.FileMode, error) {
 		m |= fs.ModeSticky
 	}
 	return m, nil
+}
+
+// applyMtimes sets initial modification times (RFC3339) on input files or
+// directories and records them as the seeded times, so an unchanged input is
+// not reported under expect.mtimes. Symlinks get their own time, not the
+// target's.
+func applyMtimes(wd string, mtimes map[string]string, seeded map[string]time.Time) error {
+	if len(mtimes) == 0 {
+		return nil
+	}
+	names := make([]string, 0, len(mtimes))
+	for name := range mtimes {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		trimmed := strings.TrimSuffix(name, "/")
+		clean := filepath.Clean(filepath.FromSlash(trimmed))
+		if trimmed == "" || clean == "." || filepath.IsAbs(clean) || clean == ".." || strings.HasPrefix(clean, ".."+string(filepath.Separator)) {
+			return fmt.Errorf("mtime path %q must stay inside work dir", name)
+		}
+		t, err := time.Parse(time.RFC3339Nano, mtimes[name])
+		if err != nil {
+			return fmt.Errorf("mtime %q for %q: want an RFC3339 time", mtimes[name], name)
+		}
+		p := filepath.Join(wd, clean)
+		fi, err := os.Lstat(p)
+		if err != nil {
+			return fmt.Errorf("mtime for %q: %w", name, err)
+		}
+		if err := lutimes(p, t); err != nil {
+			return err
+		}
+		key := filepath.ToSlash(clean)
+		if fi.IsDir() {
+			key += "/"
+		}
+		seeded[key] = t
+	}
+	return nil
+}
+
+// lutimes sets the access and modification times of p itself, without
+// following a symlink.
+func lutimes(p string, t time.Time) error {
+	ts := []unix.Timespec{unix.NsecToTimespec(t.UnixNano()), unix.NsecToTimespec(t.UnixNano())}
+	return unix.UtimesNanoAt(unix.AT_FDCWD, p, ts, unix.AT_SYMLINK_NOFOLLOW)
 }
 
 func baseEnv(wd string) []string {
