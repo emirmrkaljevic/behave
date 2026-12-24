@@ -1,0 +1,36 @@
+name: -L follows symlink to target
+args:
+  - "-1"
+  - -L
+  - link
+  - dirlink
+files:
+  .hidden: |
+    secret
+  a.txt: |
+    short
+  b.log: |
+    a much longer line of text for size sorting
+  backup.txt~: |
+    old
+  c.txt: |
+    mid length
+  dangling: |
+    [symlink -> missing.txt]
+  dirlink: |
+    [symlink -> sub]
+  empty/: ""
+  link: |
+    [symlink -> a.txt]
+  sub/x.txt: |
+    inside
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    link
+
+    dirlink:
+    x.txt
+  stderr: ""

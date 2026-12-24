@@ -1,0 +1,18 @@
+name: default multi-column listing with C-style space escaping
+args: []
+files:
+  .hidden: |
+    4
+  a.txt: |
+    1
+  hello world.txt: |
+    2
+  sub/x: |
+    3
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt  hello\ world.txt  sub
+  stderr: ""

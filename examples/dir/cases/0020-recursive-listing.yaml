@@ -1,0 +1,27 @@
+name: -R lists subdirectories recursively
+args:
+  - "-1"
+  - -R
+files:
+  sub/a.txt: |
+    2
+  sub/deep/b.txt: |
+    3
+  top.txt: |
+    1
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    .:
+    sub
+    top.txt
+
+    ./sub:
+    a.txt
+    deep
+
+    ./sub/deep:
+    b.txt
+  stderr: ""

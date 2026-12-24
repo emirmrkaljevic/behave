@@ -1,0 +1,27 @@
+name: -t sorts by explicit modification times newest first
+args:
+  - "-1"
+  - -t
+  - old.txt
+  - mid.txt
+  - new.txt
+files:
+  mid.txt: |
+    2
+  new.txt: |
+    3
+  old.txt: |
+    1
+mtimes:
+  mid.txt: "2022-06-01T00:00:00Z"
+  new.txt: "2024-12-01T00:00:00Z"
+  old.txt: "2020-01-01T00:00:00Z"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    new.txt
+    mid.txt
+    old.txt
+  stderr: ""

@@ -1,0 +1,21 @@
+name: --hide is overridden by -A
+args:
+  - "-1"
+  - --hide=*.txt
+  - -A
+files:
+  .dot: |
+    3
+  a.txt: |
+    1
+  b.log: |
+    2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    .dot
+    a.txt
+    b.log
+  stderr: ""

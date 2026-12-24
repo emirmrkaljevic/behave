@@ -1,0 +1,11 @@
+name: unknown option exits 2
+args:
+  - --no-such-flag
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--no-such-flag'
+    Try '$CMD --help' for more information.

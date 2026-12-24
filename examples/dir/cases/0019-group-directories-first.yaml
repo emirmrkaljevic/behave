@@ -1,0 +1,39 @@
+name: --group-directories-first puts directories before files
+args:
+  - "-1"
+  - --group-directories-first
+files:
+  .hidden: |
+    secret
+  a.txt: |
+    short
+  b.log: |
+    a much longer line of text for size sorting
+  backup.txt~: |
+    old
+  c.txt: |
+    mid length
+  dangling: |
+    [symlink -> missing.txt]
+  dirlink: |
+    [symlink -> sub]
+  empty/: ""
+  link: |
+    [symlink -> a.txt]
+  sub/x.txt: |
+    inside
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    dirlink
+    empty
+    sub
+    a.txt
+    b.log
+    backup.txt~
+    c.txt
+    dangling
+    link
+  stderr: ""

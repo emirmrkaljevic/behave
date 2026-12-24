@@ -1,0 +1,21 @@
+name: -w 24 wraps multi-column layout
+args:
+  - -w
+  - "24"
+files:
+  alpha.txt: |
+    1
+  beta.txt: |
+    2
+  delta.txt: |
+    4
+  gamma.txt: |
+    3
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    alpha.txt  delta.txt
+    beta.txt   gamma.txt
+  stderr: ""

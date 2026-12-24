@@ -1,0 +1,21 @@
+name: -v sorts version numbers naturally
+args:
+  - "-1"
+  - -v
+files:
+  f1.10.txt: ""
+  f1.2.txt: ""
+  f1.txt: ""
+  f10.txt: ""
+  f2.txt: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    f1.txt
+    f1.2.txt
+    f1.10.txt
+    f2.txt
+    f10.txt
+  stderr: ""

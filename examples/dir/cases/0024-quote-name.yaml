@@ -1,0 +1,17 @@
+name: -Q wraps entries in double quotes
+args:
+  - "-1"
+  - -Q
+files:
+  a.txt: |
+    1
+  hello world.txt: |
+    2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    "a.txt"
+    "hello world.txt"
+  stderr: ""

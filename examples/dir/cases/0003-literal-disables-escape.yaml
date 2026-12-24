@@ -1,0 +1,17 @@
+name: -N literal prints spaces without backslash
+args:
+  - "-1"
+  - -N
+files:
+  hello world.txt: |
+    1
+  plain.txt: |
+    2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hello world.txt
+    plain.txt
+  stderr: ""

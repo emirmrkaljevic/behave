@@ -1731,3 +1731,26 @@ behave diff examples/sha1sum --impl ./coreutils-0.12.0/sha1sum
 behave diff examples/sha1sum --impl ./coreutils-0.12.0/sha1sum --ignore-stderr
 # 27/27
 ```
+
+## `dir/`: 30 recorded cases for GNU `dir`
+
+Default multi-column layout with C-style escaping (spaces, backslashes, tabs), `-N`
+literal output, `-w` width wrapping, `-x` across layout, `-m` comma-separated, `-1`,
+`-a`/`-A`, `-d`, `-F`/`-p`/`--file-type` (with executable mode and FIFO), sorting
+(`-r`, `-S`, `-t` with explicit `mtimes`, `-X`, `-v`, `--group-directories-first`),
+`-R` recursion, `-B`/`-I`/`--hide`, `-Q`, `-L` symlink dereference (valid and
+dangling), seeded hard links, `--`, and error paths. Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/dir
+# dir vs dir: 30/30 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/dir --impl ./coreutils-0.12.0/dir
+# 28/30: default column padding uses a tab instead of spaces (case 0001); unknown option differs on stderr
+behave diff examples/dir --impl ./coreutils-0.12.0/dir --ignore-stderr
+# 29/30
+```

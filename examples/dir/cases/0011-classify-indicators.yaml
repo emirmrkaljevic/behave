@@ -1,0 +1,29 @@
+name: -F appends type indicators including executable and fifo
+args:
+  - "-1"
+  - -F
+files:
+  a.txt: |
+    x
+  link: |
+    [symlink -> a.txt]
+  pipe: |
+    [fifo]
+  run.sh: |
+    #!/bin/sh
+  sub/: ""
+modes:
+  run.sh: "0755"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt
+    link@
+    pipe|
+    run.sh*
+    sub/
+  stderr: ""
+  modes:
+    run.sh: "0755"

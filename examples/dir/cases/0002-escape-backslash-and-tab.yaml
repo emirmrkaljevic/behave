@@ -1,0 +1,19 @@
+name: default C-style escaping for backslash and tab
+args:
+  - "-1"
+files:
+  "a\tb.txt": |
+    2
+  a\b.txt: |
+    1
+  plain.txt: |
+    3
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a\tb.txt
+    a\\b.txt
+    plain.txt
+  stderr: ""

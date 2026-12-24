@@ -1,0 +1,10 @@
+name: missing file exits 2
+args:
+  - nope.txt
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: cannot access 'nope.txt': No such file or directory

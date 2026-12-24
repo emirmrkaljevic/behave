@@ -1,0 +1,19 @@
+name: lists seeded hardlink alongside original
+args:
+  - "-1"
+files:
+  a.txt: |
+    shared
+  b.txt: |
+    [hardlink -> a.txt]
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt
+    b.txt
+  stderr: ""
+  links:
+    - - a.txt
+      - b.txt

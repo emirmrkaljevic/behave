@@ -1,0 +1,22 @@
+name: -x lists entries across lines instead of down
+args:
+  - -x
+  - -w
+  - "24"
+files:
+  alpha.txt: |
+    1
+  beta.txt: |
+    2
+  delta.txt: |
+    4
+  gamma.txt: |
+    3
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    alpha.txt  beta.txt
+    delta.txt  gamma.txt
+  stderr: ""
