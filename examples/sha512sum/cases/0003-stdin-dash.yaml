@@ -1,0 +1,12 @@
+name: hash stdin via dash operand
+args:
+  - '-'
+stdin: |
+  alpha
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    62d0791d22f871ef4b4e8f6fa1374091f6d540ba5e3e9bc23b0e6fd2e3d6534f9087b8c195634c7627fc26a33f17576b4e107da4ab421d486acc2636538bb58f  -
+  stderr: ""

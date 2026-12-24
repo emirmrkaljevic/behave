@@ -1,0 +1,17 @@
+name: NUL-terminated output (-z)
+args:
+  - -z
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout:
+    base64: NjJkMDc5MWQyMmY4NzFlZjRiNGU4ZjZmYTEzNzQwOTFmNmQ1NDBiYTVlM2U5YmMyM2IwZTZmZDJlM2Q2NTM0ZjkwODdiOGMxOTU2MzRjNzYyN2ZjMjZhMzNmMTc1NzZiNGUxMDdkYTRhYjQyMWQ0ODZhY2MyNjM2NTM4YmI1OGYgIGEudHh0ADhmMzg5MTJmNWQwMTI0NTlkMmI2MGE1MGJiYTU5YTU1NTVhNmQyNTdlMTgzZmEzZmFmYmMwMmRkNjUzNzJjMTlhNzNmZjRlYmRiYjBiZDVkODgwMzczZmY1ZTRmZjM2ZDgyMWRjOTdiOWJkMWIwMDE4ZjMxZjVkMWJlMGVhZWI5ICBiLnR4dAA=
+  stderr: ""

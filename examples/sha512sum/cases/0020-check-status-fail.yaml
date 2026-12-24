@@ -1,0 +1,16 @@
+name: check --status outputs nothing and exits 1 on mismatch
+args:
+  - -c
+  - --status
+  - sums.txt
+files:
+  a.txt: |
+    alpha
+  sums.txt: |
+    00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000  a.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

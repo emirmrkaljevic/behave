@@ -1754,3 +1754,27 @@ behave diff examples/dir --impl ./coreutils-0.12.0/dir
 behave diff examples/dir --impl ./coreutils-0.12.0/dir --ignore-stderr
 # 29/30
 ```
+
+## `sha512sum/`: 29 recorded cases for GNU `sha512sum`
+
+Stdin (default, empty, `-`), single and multiple files, binary input seeded via
+`[base64: ...]`, `-b`/`-t` mode markers, `--tag` BSD format, `-z` NUL-terminated
+lines, backslash-escaped filenames, `--`, `-c` verification (GNU lines, binary
+file with `*` marker, BSD tag lines, stdin, uppercase hex, mismatch, `--quiet`,
+`--status`, `--ignore-missing` including all-absent, `--strict`, `--warn`,
+all-malformed), and error paths (missing file, directory operand, unknown option).
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/sha512sum
+# sha512sum vs sha512sum: 29/29 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/sha512sum --impl ./coreutils-0.12.0/sha512sum
+# 28/29: only unknown option (-Q) differs on stderr
+behave diff examples/sha512sum --impl ./coreutils-0.12.0/sha512sum --ignore-stderr
+# 29/29
+```
