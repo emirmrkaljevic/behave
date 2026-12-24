@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -291,7 +292,11 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 			return nil
 		}
 		if in, ok := resolveInput(inputs, rel); ok {
-			if _, isLink := symlinkTarget(in); !isLink && !isFIFOInput(in) && in == string(b) {
+			if inBytes, isB64, err := base64Input(in); isB64 {
+				if err == nil && bytes.Equal(inBytes, b) {
+					return nil
+				}
+			} else if _, isLink := symlinkTarget(in); !isLink && !isFIFOInput(in) && in == string(b) {
 				return nil
 			}
 		}
@@ -357,6 +362,25 @@ func formatMode(m fs.FileMode) string {
 
 // isFIFOInput reports whether an input file value uses the "[fifo]" notation
 // (with an optional trailing newline).
+// base64Input reports whether an input file value uses the "[base64: ...]"
+// notation (with an optional trailing newline) for binary file contents and
+// decodes its standard base64 payload.
+func base64Input(v string) ([]byte, bool, error) {
+	s := strings.TrimSuffix(v, "\n")
+	if strings.HasPrefix(s, "[base64: ") && strings.HasSuffix(s, "]") {
+		payload := s[len("[base64: ") : len(s)-1]
+		if strings.ContainsRune(payload, '\n') {
+			return nil, true, errors.New("base64 payload must be a single line")
+		}
+		b, err := base64.StdEncoding.DecodeString(payload)
+		if err != nil {
+			return nil, true, err
+		}
+		return b, true, nil
+	}
+	return nil, false, nil
+}
+
 func isFIFOInput(v string) bool {
 	return strings.TrimSuffix(v, "\n") == "[fifo]"
 }
@@ -506,6 +530,22 @@ func writeFiles(wd string, files map[string]string) (map[string]time.Time, error
 			if err := os.Symlink(target, p); err != nil {
 				return nil, err
 			}
+		} else if data, isB64, err := base64Input(files[name]); isB64 {
+			if err != nil {
+				return nil, fmt.Errorf("base64 input %q: %w", name, err)
+			}
+			p := filepath.Join(wd, filepath.FromSlash(name))
+			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+				return nil, err
+			}
+			if err := os.WriteFile(p, data, 0o644); err != nil {
+				return nil, err
+			}
+			t := FileTime.Add(time.Duration(i) * time.Hour)
+			if err := os.Chtimes(p, t, t); err != nil {
+				return nil, err
+			}
+			mtimes[name] = t
 		} else if isFIFOInput(files[name]) {
 			p := filepath.Join(wd, filepath.FromSlash(name))
 			if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {

@@ -269,10 +269,10 @@ func TestRunTracksMtimes(t *testing.T) {
 	c := &spec.Case{
 		Args: []string{"-c", "touch -t 202001020304.05 created existing d; touch -h -t 202001020304.05 lnk; touch nowfile"},
 		Files: map[string]string{
-			"existing": "keep",
+			"existing":  "keep",
 			"untouched": "keep",
-			"d/":       "",
-			"lnk":      "[symlink -> existing]\n",
+			"d/":        "",
+			"lnk":       "[symlink -> existing]\n",
 		},
 	}
 	o, err := Run("sh", c, time.Second)
@@ -461,10 +461,10 @@ func TestRunInputMtimes(t *testing.T) {
 	c := &spec.Case{
 		Args: []string{"-c", "stat -c '%y' a.txt d b.txt | cut -c1-19; TZ=UTC stat -c '%y' link | cut -c1-19"},
 		Files: map[string]string{
-			"a.txt":              "a\n",
-			"b.txt":              "b\n",
-			"d/":                 "[dir]\n",
-			"link":               "[symlink -> a.txt]\n",
+			"a.txt": "a\n",
+			"b.txt": "b\n",
+			"d/":    "[dir]\n",
+			"link":  "[symlink -> a.txt]\n",
 		},
 		Mtimes: map[string]string{
 			"a.txt": "2020-01-02T03:04:05Z",
@@ -616,6 +616,67 @@ func TestRunInputHardlinksRejectsInvalid(t *testing.T) {
 			Files: files,
 		}, time.Second); err == nil {
 			t.Fatalf("expected error for hardlinks %v", files)
+		}
+	}
+}
+
+func TestRunInputBase64(t *testing.T) {
+	// Bytes: 0x00, 0x01, 0xff, 0x80 (base64: AAH/gA==)
+	c := &spec.Case{
+		Args: []string{"-c", "od -An -tx1 bin.dat link.dat | tr -d ' \n'"},
+		Files: map[string]string{
+			"bin.dat":  "[base64: AAH/gA==]\n",
+			"link.dat": "[hardlink -> bin.dat]\n",
+		},
+	}
+	o, err := Run("sh", c, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o.Result.Exit != 0 {
+		t.Fatalf("exit %d, stderr %q", o.Result.Exit, o.Result.Stderr.Bytes())
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "0001ff800001ff80" {
+		t.Fatalf("stdout = %q, want 0001ff800001ff80", got)
+	}
+	if len(o.Result.Files) != 0 {
+		t.Fatalf("files = %v, want none (unchanged binary input)", o.Result.Files)
+	}
+}
+
+func TestRunInputBase64Modified(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "printf '\\0\\2\\377' > bin.dat; printf 'plain\\n' > text.dat"},
+		Files: map[string]string{
+			"bin.dat":  "[base64: AAH/gA==]\n",
+			"text.dat": "[base64: AAH/gA==]",
+		},
+	}
+	o, err := Run("sh", c, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o.Result.Exit != 0 {
+		t.Fatalf("exit %d, stderr %q", o.Result.Exit, o.Result.Stderr.Bytes())
+	}
+	if !strings.HasPrefix(o.Result.Files["bin.dat"], "[binary, 3 bytes, sha256 ") {
+		t.Fatalf("bin.dat = %q, want binary summary", o.Result.Files["bin.dat"])
+	}
+	if o.Result.Files["text.dat"] != "plain\n" {
+		t.Fatalf("text.dat = %q, want plain\n", o.Result.Files["text.dat"])
+	}
+}
+
+func TestRunInputBase64RejectsInvalid(t *testing.T) {
+	for _, val := range []string{
+		"[base64: !!!not-base64!!!]\n",
+		"[base64: AAH/\ngA==]\n",
+	} {
+		if _, err := Run("sh", &spec.Case{
+			Args:  []string{"-c", "true"},
+			Files: map[string]string{"bin.dat": val},
+		}, time.Second); err == nil {
+			t.Fatalf("expected error for base64 value %q", val)
 		}
 	}
 }
