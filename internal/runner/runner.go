@@ -92,6 +92,15 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	if err := applyMtimes(wd, c.Mtimes, inputMtimes); err != nil {
 		return nil, err
 	}
+	for name, v := range c.Files {
+		if _, isHard := hardlinkTarget(v); isHard {
+			if target, err := resolveHardlinkTarget(c.Files, name); err == nil {
+				if t, ok := inputMtimes[target]; ok {
+					inputMtimes[name] = t
+				}
+			}
+		}
+	}
 	timeout := defTimeout
 	if c.TimeoutMS > 0 {
 		timeout = time.Duration(c.TimeoutMS) * time.Millisecond
@@ -246,7 +255,7 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 			if err != nil {
 				return nil
 			}
-			if in, ok := inputs[rel]; ok {
+			if in, ok := resolveInput(inputs, rel); ok {
 				if wantTarget, isLink := symlinkTarget(in); isLink && wantTarget == target {
 					return nil
 				}
@@ -263,7 +272,7 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 				recordMtime(rel, fi.ModTime())
 				recordInode(rel, fi)
 			}
-			if in, ok := inputs[rel]; ok && isFIFOInput(in) {
+			if in, ok := resolveInput(inputs, rel); ok && isFIFOInput(in) {
 				return nil
 			}
 			if files == nil {
@@ -281,7 +290,7 @@ func changedFiles(wd string, inputs map[string]string, inputMtimes map[string]ti
 		if err != nil {
 			return nil
 		}
-		if in, ok := inputs[rel]; ok {
+		if in, ok := resolveInput(inputs, rel); ok {
 			if _, isLink := symlinkTarget(in); !isLink && !isFIFOInput(in) && in == string(b) {
 				return nil
 			}
@@ -365,6 +374,60 @@ func symlinkTarget(v string) (string, bool) {
 	return "", false
 }
 
+// hardlinkTarget reports whether an input file value uses the "[hardlink -> target]"
+// notation (with an optional trailing newline) and returns its link target.
+func hardlinkTarget(v string) (string, bool) {
+	s := strings.TrimSuffix(v, "\n")
+	if strings.HasPrefix(s, "[hardlink -> ") && strings.HasSuffix(s, "]") {
+		target := s[len("[hardlink -> ") : len(s)-1]
+		if target != "" && !strings.ContainsRune(target, '\n') {
+			return target, true
+		}
+	}
+	return "", false
+}
+
+// resolveInput returns the initial content spec for name, following any
+// "[hardlink -> target]" entries to their underlying input definition.
+func resolveInput(inputs map[string]string, name string) (string, bool) {
+	cur := name
+	for step := 0; step <= len(inputs); step++ {
+		v, ok := inputs[cur]
+		if !ok {
+			return "", false
+		}
+		target, isHard := hardlinkTarget(v)
+		if !isHard {
+			return v, true
+		}
+		cur = filepath.ToSlash(filepath.Clean(filepath.FromSlash(target)))
+	}
+	return "", false
+}
+
+// resolveHardlinkTarget validates and follows "[hardlink -> target]" chains
+// to the final work-dir-relative path of the target file.
+func resolveHardlinkTarget(files map[string]string, name string) (string, error) {
+	seen := map[string]bool{name: true}
+	cur := name
+	for {
+		target, ok := hardlinkTarget(files[cur])
+		if !ok {
+			return cur, nil
+		}
+		clean := filepath.Clean(filepath.FromSlash(target))
+		if strings.HasSuffix(target, "/") || clean == "." || filepath.IsAbs(clean) || clean == ".." || strings.HasPrefix(clean, ".."+string(filepath.Separator)) {
+			return "", fmt.Errorf("hardlink target %q for %q must stay inside work dir", target, name)
+		}
+		next := filepath.ToSlash(clean)
+		if seen[next] {
+			return "", fmt.Errorf("hardlink cycle involving %q", name)
+		}
+		seen[next] = true
+		cur = next
+	}
+}
+
 func fileText(b []byte) string {
 	if utf8.Valid(b) && !bytes.ContainsRune(b, 0) {
 		if len(b) > MaxFileBytes {
@@ -423,8 +486,13 @@ func writeFiles(wd string, files map[string]string) (map[string]time.Time, error
 	}
 	mtimes := map[string]time.Time{}
 	pending := map[string]bool{}
+	var hardlinks []string
 	for i := len(names) - 1; i >= 0; i-- {
 		name := names[i]
+		if _, isHard := hardlinkTarget(files[name]); isHard && !strings.HasSuffix(name, "/") {
+			hardlinks = append(hardlinks, name)
+			continue
+		}
 		if strings.HasSuffix(name, "/") {
 			p := filepath.Join(wd, filepath.FromSlash(strings.TrimSuffix(name, "/")))
 			if err := os.MkdirAll(p, 0o755); err != nil {
@@ -483,6 +551,31 @@ func writeFiles(wd string, files map[string]string) (map[string]time.Time, error
 					mtimes[filepath.ToSlash(rel)+"/"] = FileTime
 				}
 				delete(pending, d)
+			}
+		}
+	}
+	for i := len(hardlinks) - 1; i >= 0; i-- {
+		name := hardlinks[i]
+		target, err := resolveHardlinkTarget(files, name)
+		if err != nil {
+			return nil, err
+		}
+		p := filepath.Join(wd, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			return nil, err
+		}
+		if err := os.Link(filepath.Join(wd, filepath.FromSlash(target)), p); err != nil {
+			return nil, fmt.Errorf("hardlink %q -> %q: %w", name, target, err)
+		}
+		if t, ok := mtimes[target]; ok {
+			mtimes[name] = t
+		}
+		for _, d := range parents(name) {
+			if err := os.Chtimes(d, FileTime, FileTime); err != nil {
+				return nil, err
+			}
+			if rel, err := filepath.Rel(wd, d); err == nil {
+				mtimes[filepath.ToSlash(rel)+"/"] = FileTime
 			}
 		}
 	}

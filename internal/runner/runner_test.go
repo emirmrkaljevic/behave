@@ -544,3 +544,78 @@ func TestRunInputMtimesDirWithoutSlash(t *testing.T) {
 		t.Fatalf("mtimes = %v, want none", o.Result.Mtimes)
 	}
 }
+
+func TestRunInputHardlinks(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "stat -c '%h' a.txt z.txt sub/mid.txt"},
+		Files: map[string]string{
+			"a.txt":       "[hardlink -> z.txt]\n",
+			"sub/mid.txt": "[hardlink -> a.txt]\n",
+			"z.txt":       "shared\n",
+		},
+		Mtimes: map[string]string{"z.txt": "2020-01-02T03:04:05Z"},
+	}
+	o, err := Run("sh", c, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o.Result.Exit != 0 {
+		t.Fatalf("exit %d, stderr %q", o.Result.Exit, o.Result.Stderr.Bytes())
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "3\n3\n3\n" {
+		t.Fatalf("stdout = %q, want 3 links each", got)
+	}
+	if len(o.Result.Files) != 0 {
+		t.Fatalf("files = %v, want none (unchanged hardlinks)", o.Result.Files)
+	}
+	if len(o.Result.Mtimes) != 0 {
+		t.Fatalf("mtimes = %v, want none (shared seeded mtime)", o.Result.Mtimes)
+	}
+	if len(o.Result.Links) != 1 || strings.Join(o.Result.Links[0], ",") != "a.txt,sub/mid.txt,z.txt" {
+		t.Fatalf("links = %v, want [[a.txt sub/mid.txt z.txt]]", o.Result.Links)
+	}
+}
+
+func TestRunInputHardlinkModifiedAndRemoved(t *testing.T) {
+	c := &spec.Case{
+		Args: []string{"-c", "printf 'updated\n' > b.txt; rm a.txt"},
+		Files: map[string]string{
+			"a.txt": "orig\n",
+			"b.txt": "[hardlink -> a.txt]\n",
+		},
+	}
+	o, err := Run("sh", c, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o.Result.Exit != 0 {
+		t.Fatalf("exit %d, stderr %q", o.Result.Exit, o.Result.Stderr.Bytes())
+	}
+	if o.Result.Files["b.txt"] != "updated\n" || len(o.Result.Files) != 1 {
+		t.Fatalf("files = %v, want only updated b.txt", o.Result.Files)
+	}
+	if strings.Join(o.Result.Removed, ",") != "a.txt" {
+		t.Fatalf("removed = %v, want [a.txt]", o.Result.Removed)
+	}
+	if len(o.Result.Links) != 0 {
+		t.Fatalf("links = %v, want none after removing one link", o.Result.Links)
+	}
+}
+
+func TestRunInputHardlinksRejectsInvalid(t *testing.T) {
+	for _, files := range []map[string]string{
+		{"a.txt": "[hardlink -> ../escape]\n"},
+		{"a.txt": "[hardlink -> /etc/passwd]\n"},
+		{"a.txt": "[hardlink -> .]\n"},
+		{"a.txt": "[hardlink -> missing.txt]\n"},
+		{"d/": "", "a.txt": "[hardlink -> d/]\n"},
+		{"a.txt": "[hardlink -> b.txt]\n", "b.txt": "[hardlink -> a.txt]\n"},
+	} {
+		if _, err := Run("sh", &spec.Case{
+			Args:  []string{"-c", "true"},
+			Files: files,
+		}, time.Second); err == nil {
+			t.Fatalf("expected error for hardlinks %v", files)
+		}
+	}
+}
