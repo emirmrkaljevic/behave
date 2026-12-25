@@ -1829,3 +1829,27 @@ behave diff examples/sha224sum --impl ./coreutils-0.12.0/sha224sum
 behave diff examples/sha224sum --impl ./coreutils-0.12.0/sha224sum --ignore-stderr
 # 29/29
 ```
+
+## `sha384sum/`: 29 recorded cases for GNU `sha384sum`
+
+Stdin (default, empty, `-`), single and multiple files, binary input seeded via
+`[base64: ...]`, `-b`/`-t` mode markers, `--tag` BSD format, `-z` NUL-terminated
+lines, backslash-escaped filenames, `--`, `-c` verification (GNU lines, binary
+file with `*` marker, BSD tag lines, stdin, uppercase hex, mismatch, `--quiet`,
+`--status`, `--ignore-missing` including all-absent, `--strict`, `--warn`,
+all-malformed), and error paths (missing file, directory operand, unknown option).
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/sha384sum
+# sha384sum vs sha384sum: 29/29 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/sha384sum --impl ./coreutils-0.12.0/sha384sum
+# 28/29: only unknown option (-Q) differs on stderr
+behave diff examples/sha384sum --impl ./coreutils-0.12.0/sha384sum --ignore-stderr
+# 29/29
+```

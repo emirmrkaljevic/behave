@@ -1,0 +1,14 @@
+name: --tag prints BSD-style checksum line
+args:
+  - --tag
+  - a.txt
+files:
+  a.txt: |
+    alpha
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    SHA384 (a.txt) = c186fccb11e85363edbb872e2426dc1de5826946fd1130465391e76ec3744350343fa502fabc4be3ac76d6737e01071b
+  stderr: ""

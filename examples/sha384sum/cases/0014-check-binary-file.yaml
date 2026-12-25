@@ -1,0 +1,16 @@
+name: check verifies binary file with asterisk marker
+args:
+  - -c
+  - sums.txt
+files:
+  bin.dat: |
+    [base64: AAH/gA==]
+  sums.txt: |
+    12d4a7df30fa3088c655b522c9509ab1f2c2194b59a3825f4d2be6fe8c091efc55427e6a8ec44ad11dcbf719847324bf *bin.dat
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    bin.dat: OK
+  stderr: ""

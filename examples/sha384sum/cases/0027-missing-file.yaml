@@ -1,0 +1,10 @@
+name: missing input file reports error and exits 1
+args:
+  - nonexistent.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: nonexistent.txt: No such file or directory

@@ -1,0 +1,15 @@
+name: check --ignore-missing fails when no listed files exist
+args:
+  - -c
+  - --ignore-missing
+  - sums.txt
+files:
+  sums.txt: |
+    c186fccb11e85363edbb872e2426dc1de5826946fd1130465391e76ec3744350343fa502fabc4be3ac76d6737e01071b  absent.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: sums.txt: no file was verified

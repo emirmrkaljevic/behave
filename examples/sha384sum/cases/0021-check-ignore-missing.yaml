@@ -1,0 +1,18 @@
+name: check --ignore-missing skips absent files
+args:
+  - -c
+  - --ignore-missing
+  - sums.txt
+files:
+  a.txt: |
+    alpha
+  sums.txt: |
+    c186fccb11e85363edbb872e2426dc1de5826946fd1130465391e76ec3744350343fa502fabc4be3ac76d6737e01071b  a.txt
+    fef563b691df841de1d283021b9f2a768ede5d7b1ab319743596a3eb43435cdac4f2ebbda09307a21d1026ff30ce02b4  absent.txt
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+  stderr: ""

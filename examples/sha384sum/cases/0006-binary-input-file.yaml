@@ -1,0 +1,13 @@
+name: hash a binary file seeded via base64
+args:
+  - bin.dat
+files:
+  bin.dat: |
+    [base64: AAH/gA==]
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    12d4a7df30fa3088c655b522c9509ab1f2c2194b59a3825f4d2be6fe8c091efc55427e6a8ec44ad11dcbf719847324bf  bin.dat
+  stderr: ""
