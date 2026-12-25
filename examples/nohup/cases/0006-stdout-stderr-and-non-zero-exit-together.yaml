@@ -1,0 +1,13 @@
+name: stdout, stderr and non-zero exit together
+args:
+  - sh
+  - -c
+  - echo out; echo err >&2; exit 7
+tags:
+  - manual
+expect:
+  exit: 7
+  stdout: |
+    out
+  stderr: |
+    err

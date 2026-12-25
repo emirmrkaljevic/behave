@@ -1,0 +1,12 @@
+name: unknown long option (exit 125)
+args:
+  - --no-such-flag
+  - "true"
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--no-such-flag'
+    Try '$CMD --help' for more information.

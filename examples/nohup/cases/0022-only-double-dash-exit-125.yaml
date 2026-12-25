@@ -1,0 +1,11 @@
+name: only double dash (exit 125)
+args:
+  - --
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: missing operand
+    Try '$CMD --help' for more information.

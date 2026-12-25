@@ -1910,3 +1910,22 @@ behave diff examples/id --impl ./coreutils-0.12.0/id
 behave diff examples/id --impl ./coreutils-0.12.0/id --ignore-stderr
 # 31/31
 ```
+
+## `nohup/`: 27 recorded cases for GNU `nohup`
+
+Child exit codes, stdout/stderr/stdin passthrough without creating `nohup.out` when piped, SIGHUP ignored in the child, `--` and flags after the command, local executable scripts, exit 126/127 on non-executable/directory/missing commands, and exit 125 vs 127 under `POSIXLY_CORRECT`.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/nohup
+# nohup vs nohup: 27/27 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/nohup --impl ./coreutils-0.12.0/nohup
+# 21/27: stderr wording on missing operand and unknown option
+behave diff examples/nohup --impl ./coreutils-0.12.0/nohup --ignore-stderr
+# 27/27
+```

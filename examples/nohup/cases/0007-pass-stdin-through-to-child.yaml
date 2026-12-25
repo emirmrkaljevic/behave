@@ -1,0 +1,10 @@
+name: pass stdin through to child
+args:
+  - cat
+stdin: "line1\\nline2\\n"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "line1\\nline2\\n"
+  stderr: ""

@@ -1,0 +1,12 @@
+name: capture stdout when piped (no nohup.out)
+args:
+  - sh
+  - -c
+  - echo hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hello
+  stderr: ""

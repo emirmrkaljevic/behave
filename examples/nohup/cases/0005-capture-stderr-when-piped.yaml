@@ -1,0 +1,12 @@
+name: capture stderr when piped
+args:
+  - sh
+  - -c
+  - echo err >&2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: |
+    err

@@ -1,0 +1,9 @@
+name: run false
+args:
+  - "false"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

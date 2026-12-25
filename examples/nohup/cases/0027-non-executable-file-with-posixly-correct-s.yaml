@@ -1,0 +1,16 @@
+name: non-executable file with POSIXLY_CORRECT (still 126)
+args:
+  - ./noexec.sh
+env:
+  POSIXLY_CORRECT: "1"
+files:
+  noexec.sh: |
+    #!/bin/sh
+    echo no
+tags:
+  - manual
+expect:
+  exit: 126
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command './noexec.sh': Permission denied

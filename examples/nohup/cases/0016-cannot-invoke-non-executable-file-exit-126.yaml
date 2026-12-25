@@ -1,0 +1,14 @@
+name: cannot invoke non-executable file (exit 126)
+args:
+  - ./noexec.sh
+files:
+  noexec.sh: |
+    #!/bin/sh
+    echo no
+tags:
+  - manual
+expect:
+  exit: 126
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command './noexec.sh': Permission denied

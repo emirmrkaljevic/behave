@@ -1,0 +1,12 @@
+name: no operands with POSIXLY_CORRECT (exit 127)
+args: []
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+expect:
+  exit: 127
+  stdout: ""
+  stderr: |
+    $CMD: missing operand
+    Try '$CMD --help' for more information.

@@ -1,0 +1,12 @@
+name: double dash before command
+args:
+  - --
+  - echo
+  - ok
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ok
+  stderr: ""

@@ -1,0 +1,10 @@
+name: command not found in PATH (exit 127)
+args:
+  - no_such_command_xyz
+tags:
+  - manual
+expect:
+  exit: 127
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command 'no_such_command_xyz': No such file or directory

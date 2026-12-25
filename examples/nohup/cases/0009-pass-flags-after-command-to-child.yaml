@@ -1,0 +1,11 @@
+name: pass flags after command to child
+args:
+  - echo
+  - -n
+  - hi
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "hi"
+  stderr: ""

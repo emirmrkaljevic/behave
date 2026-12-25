@@ -1,0 +1,9 @@
+name: run true
+args:
+  - "true"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

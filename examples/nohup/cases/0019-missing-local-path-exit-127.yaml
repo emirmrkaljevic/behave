@@ -1,0 +1,10 @@
+name: missing local path (exit 127)
+args:
+  - ./missing.sh
+tags:
+  - manual
+expect:
+  exit: 127
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command './missing.sh': No such file or directory

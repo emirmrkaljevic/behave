@@ -1,0 +1,12 @@
+name: ignore SIGHUP in child
+args:
+  - sh
+  - -c
+  - kill -HUP $$; echo survived
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    survived
+  stderr: ""

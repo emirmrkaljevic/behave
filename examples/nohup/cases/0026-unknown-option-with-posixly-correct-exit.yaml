@@ -1,0 +1,14 @@
+name: unknown option with POSIXLY_CORRECT (exit 127)
+args:
+  - --no-such-flag
+  - "true"
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+expect:
+  exit: 127
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--no-such-flag'
+    Try '$CMD --help' for more information.

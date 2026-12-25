@@ -1,0 +1,14 @@
+name: child writes a file in work dir
+args:
+  - sh
+  - -c
+  - echo data > out.txt
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    out.txt: |
+      data

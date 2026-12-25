@@ -1,0 +1,14 @@
+name: preserve environment variable
+args:
+  - sh
+  - -c
+  - printf "%s\n" "$MY_VAR"
+env:
+  MY_VAR: hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hello
+  stderr: ""

@@ -1,0 +1,11 @@
+name: propagate child exit code
+args:
+  - sh
+  - -c
+  - exit 42
+tags:
+  - manual
+expect:
+  exit: 42
+  stdout: ""
+  stderr: ""

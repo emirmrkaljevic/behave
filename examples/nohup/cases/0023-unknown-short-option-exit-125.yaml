@@ -1,0 +1,12 @@
+name: unknown short option (exit 125)
+args:
+  - -z
+  - "true"
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'z'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,12 @@
+name: cannot invoke directory (exit 126)
+args:
+  - ./adir
+files:
+  adir/: ""
+tags:
+  - manual
+expect:
+  exit: 126
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command './adir': Permission denied

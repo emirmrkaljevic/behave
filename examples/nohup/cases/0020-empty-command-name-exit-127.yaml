@@ -1,0 +1,10 @@
+name: empty command name (exit 127)
+args:
+  - ""
+tags:
+  - manual
+expect:
+  exit: 127
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command '': No such file or directory
