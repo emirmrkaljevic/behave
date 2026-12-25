@@ -79,7 +79,7 @@ A spec is a directory you can commit and review:
 
 ```
 behave-cut/
-  behave.yaml           # command, timeout, normalizers, recorded_from (--version line)
+  behave.yaml           # command, timeout, env/unset_env, normalizers, recorded_from (--version line)
   cases/
     0001-help.yaml
     0135-flag-output-delimiter-value-1-arg-f1.yaml
@@ -99,7 +99,7 @@ expect:
   stderr: ""
 ```
 
-Cases can also set `env`, `unset_env` (a list of default variables such as `TZ`, `HOME` or `NO_COLOR` to remove, so the tool runs as if they were never set; a name that is also in `env` keeps that value), `files` (created in a fresh temp dir), `modes` (initial octal modes for input files or directories), `mtimes` (initial modification times for input files or directories, as UTC RFC3339 timestamps such as `"2020-01-02T03:04:05Z"`), `cwd`, per-case `normalize` / `replace`, and `timeout_ms`. Add your own with `behave add behave-cut --stdin 'a,b' -- -d, -f2`. `behave.yaml` stores the version of the tool you recorded (`recorded_from`), and `run` / `diff` print it next to the version being replayed.
+`behave.yaml` can set spec-wide `env` and `unset_env` defaults for every case; individual cases can override or unset them. Cases can also set `env`, `unset_env` (a list of default variables such as `TZ`, `HOME` or `NO_COLOR` to remove, so the tool runs as if they were never set; a name that is also in `env` keeps that value), `files` (created in a fresh temp dir), `modes` (initial octal modes for input files or directories), `mtimes` (initial modification times for input files or directories, as UTC RFC3339 timestamps such as `"2020-01-02T03:04:05Z"`), `cwd`, per-case `normalize` / `replace`, and `timeout_ms`. Add your own with `behave add behave-cut --stdin 'a,b' -- -d, -f2`. `behave.yaml` stores the version of the tool you recorded (`recorded_from`), and `run` / `diff` print it next to the version being replayed.
 
 Files the command writes are part of the result. A case that creates or changes files in its temp dir gets them under `expect.files` (name and content), and input files it deletes under `expect.removed`, so `split`, `csplit`, `tee` or `sed -i` are checked on what they write, not only on what they print. Binary files are stored as their size and SHA-256, symlinks as `[symlink -> target]` (which can also be used under input `files` to seed symlinks), empty directories as `[dir]` (keys ending in `/`, which can also be used under input `files` to seed empty directories), named pipes as `[fifo]` (which can also be used under input `files` to seed FIFOs), hard links can be seeded under input `files` with `[hardlink -> target]`, binary input files with `[base64: ...]`, and text over 64 KiB is cut. Non-default permission bits (4-digit octal, for regular files and FIFOs other than `0644` and directories other than `0755`) are recorded under `expect.modes`, so tools like `chmod` are checked on permissions too. Explicit non-current modification times (UTC RFC3339 timestamps set away from the run time and different from an input's seeded time) are recorded under `expect.mtimes`, so tools like `touch` are checked on timestamps too. Hard-link groups (two or more paths sharing an inode) are recorded under `expect.links`, so tools like `link` or `ln` are checked on shared inodes too. Files, modes, mtimes, and hard links are compared only when the expectation lists some, so specs recorded with older versions replay as before; record again to pick them up. The spec's normalizers also apply to file names and contents.
 

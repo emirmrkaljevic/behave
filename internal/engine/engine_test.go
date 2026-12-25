@@ -277,3 +277,69 @@ func TestPerCaseNormalizeRejectsInvalid(t *testing.T) {
 		}
 	}
 }
+
+func TestSpecWideEnvAndUnsetEnv(t *testing.T) {
+	dir := t.TempDir()
+	cmd := script(t, dir, "showenv", "printf 'A=%s B=%s NO_COLOR=%s TZ=%s\\n' \"${A-<unset>}\" \"${B-<unset>}\" \"${NO_COLOR-<unset>}\" \"${TZ-<unset>}\"\n")
+	s := &spec.Spec{
+		Dir: filepath.Join(dir, "spec"),
+		Meta: spec.Meta{
+			Command:   cmd,
+			Env:       map[string]string{"A": "specA", "B": "specB"},
+			UnsetEnv:  []string{"NO_COLOR"},
+			Normalize: normalize.Default,
+		},
+	}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	cDefault := &spec.Case{Name: "default", Args: []string{}}
+	cOverride := &spec.Case{Name: "override", Args: []string{}, Env: map[string]string{"A": "caseA", "NO_COLOR": "0"}}
+	cUnset := &spec.Case{Name: "unset", Args: []string{}, UnsetEnv: []string{"B", "TZ"}}
+	for _, c := range []*spec.Case{cDefault, cOverride, cUnset} {
+		if err := s.SaveCase(c); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s, err := spec.Load(s.Dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	st, err := Record(s, RecordOptions{Runs: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.Recorded != 3 || st.Flaky != 0 {
+		t.Fatalf("record stats: %+v", st)
+	}
+	want := map[string]string{
+		"default":  "A=specA B=specB NO_COLOR=<unset> TZ=UTC\n",
+		"override": "A=caseA B=specB NO_COLOR=0 TZ=UTC\n",
+		"unset":    "A=specA B=<unset> NO_COLOR=<unset> TZ=<unset>\n",
+	}
+	for _, c := range s.Cases {
+		got := string(c.Expect.Stdout.Bytes())
+		if got != want[c.Name] {
+			t.Errorf("%s: got %q, want %q", c.Name, got, want[c.Name])
+		}
+	}
+	if len(s.Cases[0].Env) != 0 || len(s.Cases[0].UnsetEnv) != 0 {
+		t.Fatalf("default case mutated: env=%v unset=%v", s.Cases[0].Env, s.Cases[0].UnsetEnv)
+	}
+	s, err = spec.Load(s.Dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rep, err := Replay(s, cmd, diff.Options{})
+	if err != nil || rep.Pass != 3 || rep.Fail != 0 {
+		t.Fatalf("replay: %+v %v", rep, err)
+	}
+	bad := &spec.Spec{
+		Dir:   filepath.Join(dir, "bad"),
+		Meta:  spec.Meta{Command: cmd, UnsetEnv: []string{"BAD=1"}},
+		Cases: []*spec.Case{{Name: "one"}},
+	}
+	if _, err := Record(bad, RecordOptions{Runs: 1}); err == nil {
+		t.Fatalf("expected error for invalid Meta.UnsetEnv")
+	}
+}

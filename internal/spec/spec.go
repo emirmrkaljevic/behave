@@ -18,8 +18,10 @@ import (
 type Meta struct {
 	Command    string   `yaml:"command"`              // program recorded from (name or path)
 	TimeoutMS  int      `yaml:"timeout_ms,omitempty"` // default per-case timeout
-	Normalize  []string `yaml:"normalize,omitempty"`  // built-in normalizers to apply
-	Replace    []Rule   `yaml:"replace,omitempty"`    // extra regex replacements
+	Env        map[string]string `yaml:"env,omitempty"`        // default env vars for every case
+	UnsetEnv   []string          `yaml:"unset_env,omitempty"`  // default env vars removed for every case
+	Normalize  []string          `yaml:"normalize,omitempty"`  // built-in normalizers to apply
+	Replace    []Rule            `yaml:"replace,omitempty"`    // extra regex replacements
 	RecordedBy string   `yaml:"recorded_by,omitempty"`
 	// RecordedFrom is the first line of `<command> --version` at record time,
 	// e.g. "tail (GNU coreutils) 9.7", so a reader knows which release the

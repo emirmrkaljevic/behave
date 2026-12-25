@@ -28,13 +28,43 @@ func Exec(s *spec.Spec, n *normalize.Normalizer, command string, c *spec.Case) (
 }
 
 func execCtx(s *spec.Spec, n *normalize.Normalizer, command string, c *spec.Case) (*spec.Result, normalize.Context, time.Duration, error) {
-	o, err := runner.Run(command, c, time.Duration(s.Meta.TimeoutMS)*time.Millisecond)
+	o, err := runner.Run(command, effectiveCase(s.Meta, c), time.Duration(s.Meta.TimeoutMS)*time.Millisecond)
 	if err != nil {
 		return nil, normalize.Context{}, 0, err
 	}
 	ctx := normalize.Context{WorkDir: o.WorkDir, Command: command}
 	n.Result(&o.Result, ctx)
 	return &o.Result, ctx, o.Elapsed, nil
+}
+
+// effectiveCase merges spec-wide env and unset_env defaults with case-level
+// overrides without mutating c. Precedence: base env -> spec unset_env ->
+// spec env -> case unset_env -> case env.
+func effectiveCase(m spec.Meta, c *spec.Case) *spec.Case {
+	if len(m.Env) == 0 && len(m.UnsetEnv) == 0 {
+		return c
+	}
+	cp := *c
+	if len(m.UnsetEnv) > 0 || len(c.UnsetEnv) > 0 {
+		unset := make([]string, 0, len(m.UnsetEnv)+len(c.UnsetEnv))
+		unset = append(unset, m.UnsetEnv...)
+		unset = append(unset, c.UnsetEnv...)
+		cp.UnsetEnv = unset
+	}
+	if len(m.Env) > 0 || len(c.Env) > 0 {
+		env := make(map[string]string, len(m.Env)+len(c.Env))
+		for k, v := range m.Env {
+			env[k] = v
+		}
+		for _, k := range c.UnsetEnv {
+			delete(env, k)
+		}
+		for k, v := range c.Env {
+			env[k] = v
+		}
+		cp.Env = env
+	}
+	return &cp
 }
 
 type caseNorm struct {

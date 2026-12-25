@@ -177,3 +177,28 @@ func TestUnsetEnvRoundTrip(t *testing.T) {
 		t.Fatalf("unset_env = %v", u)
 	}
 }
+
+func TestMetaEnvRoundTrip(t *testing.T) {
+	dir := t.TempDir()
+	s := &Spec{
+		Dir: dir,
+		Meta: Meta{
+			Command:  "env",
+			Env:      map[string]string{"FOO": "bar", "EMPTY": ""},
+			UnsetEnv: []string{"NO_COLOR", "TZ"},
+		},
+	}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	got, err := Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Meta.Env["FOO"] != "bar" || got.Meta.Env["EMPTY"] != "" || len(got.Meta.Env) != 2 {
+		t.Fatalf("Meta.Env = %#v", got.Meta.Env)
+	}
+	if len(got.Meta.UnsetEnv) != 2 || got.Meta.UnsetEnv[0] != "NO_COLOR" || got.Meta.UnsetEnv[1] != "TZ" {
+		t.Fatalf("Meta.UnsetEnv = %#v", got.Meta.UnsetEnv)
+	}
+}
