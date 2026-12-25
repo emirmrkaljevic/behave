@@ -124,6 +124,10 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	}
 	cmd := exec.CommandContext(ctx, command, append(pre, c.Args...)...)
 	cmd.Dir = runDir
+	base, err = unsetEnv(base, c.UnsetEnv)
+	if err != nil {
+		return nil, err
+	}
 	cmd.Env = mergeEnv(base, c.Env)
 	cmd.Stdin = bytes.NewReader(c.Stdin.Bytes())
 	var so, se capBuf
@@ -733,6 +737,25 @@ func baseEnv(wd string) []string {
 		env = append(env, "PATH="+p)
 	}
 	return env
+}
+
+// unsetEnv drops the named variables from the base environment. It runs before
+// mergeEnv, so a name that is also listed in the case env keeps that value.
+func unsetEnv(base, names []string) ([]string, error) {
+	drop := make(map[string]bool, len(names))
+	for _, n := range names {
+		if n == "" || strings.Contains(n, "=") {
+			return nil, fmt.Errorf("unset_env: invalid variable name %q", n)
+		}
+		drop[n] = true
+	}
+	env := make([]string, 0, len(base))
+	for _, kv := range base {
+		if k, _, _ := strings.Cut(kv, "="); !drop[k] {
+			env = append(env, kv)
+		}
+	}
+	return env, nil
 }
 
 // mergeEnv applies case env overrides on top of base in sorted key order so

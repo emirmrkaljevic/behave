@@ -680,3 +680,33 @@ func TestRunInputBase64RejectsInvalid(t *testing.T) {
 		}
 	}
 }
+
+func TestRunUnsetEnv(t *testing.T) {
+	c := &spec.Case{
+		UnsetEnv: []string{"NO_COLOR", "TZ", "TERM", "NOT_SET_ANYWHERE"},
+		Env:      map[string]string{"TERM": "vt100"},
+	}
+	o, err := Run("printenv", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := "\n" + string(o.Result.Stdout.Bytes())
+	for _, gone := range []string{"\nNO_COLOR=", "\nTZ="} {
+		if strings.Contains(got, gone) {
+			t.Errorf("%q still set:%s", gone[1:], got)
+		}
+	}
+	for _, kept := range []string{"\nTERM=vt100\n", "\nLC_ALL=C.UTF-8\n"} {
+		if !strings.Contains(got, kept) {
+			t.Errorf("missing %q:%s", kept[1:], got)
+		}
+	}
+}
+
+func TestRunUnsetEnvRejectsBadName(t *testing.T) {
+	for _, bad := range []string{"", "TZ=UTC"} {
+		if _, err := Run("printenv", &spec.Case{UnsetEnv: []string{bad}}, time.Second); err == nil {
+			t.Fatalf("expected error for name %q", bad)
+		}
+	}
+}

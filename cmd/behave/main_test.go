@@ -356,3 +356,28 @@ func TestRunAndDiffExitStatus(t *testing.T) {
 		})
 	}
 }
+
+func TestCmdAddUnsetEnv(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "spec")
+	s := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "printenv", TimeoutMS: 5000}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	if err := cmdAdd([]string{dir, "--unset-env", "TZ=UTC", "--", "TZ"}); err == nil {
+		t.Fatal("--unset-env with a value accepted")
+	}
+	if err := cmdAdd([]string{dir, "--unset-env", "TZ", "--", "TZ"}); err != nil {
+		t.Fatal(err)
+	}
+	s, err := spec.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(s.Cases) != 1 {
+		t.Fatalf("got %d cases", len(s.Cases))
+	}
+	c := s.Cases[0]
+	if !reflect.DeepEqual(c.UnsetEnv, []string{"TZ"}) || c.Expect.Exit != 1 {
+		t.Fatalf("unset_env %v exit %d", c.UnsetEnv, c.Expect.Exit)
+	}
+}

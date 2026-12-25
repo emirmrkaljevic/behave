@@ -39,9 +39,10 @@ type Case struct {
 	Args      []string          `yaml:"args"`
 	Stdin     *Blob             `yaml:"stdin,omitempty"`
 	Env       map[string]string `yaml:"env,omitempty"`
-	Files     FileMap           `yaml:"files,omitempty"` // input files created in the work dir
-	Modes     map[string]string `yaml:"modes,omitempty"` // initial octal modes for input files/dirs
-	Mtimes    map[string]string `yaml:"mtimes,omitempty"` // initial modification times (RFC3339) for input files/dirs
+	UnsetEnv  []string          `yaml:"unset_env,omitempty"` // default variables to remove from the environment
+	Files     FileMap           `yaml:"files,omitempty"`     // input files created in the work dir
+	Modes     map[string]string `yaml:"modes,omitempty"`     // initial octal modes for input files/dirs
+	Mtimes    map[string]string `yaml:"mtimes,omitempty"`    // initial modification times (RFC3339) for input files/dirs
 	Cwd       string            `yaml:"cwd,omitempty"`       // relative subdirectory inside the work dir to run in
 	Normalize []string          `yaml:"normalize,omitempty"` // extra built-in normalizers for this case
 	Replace   []Rule            `yaml:"replace,omitempty"`   // extra regex replacements for this case
@@ -62,8 +63,8 @@ type Result struct {
 	// Files the command created or changed in the work dir, and the input
 	// files it removed. They are compared only when the expectation lists
 	// any, so specs recorded before file tracking replay unchanged.
-	Files   FileMap           `yaml:"files,omitempty"`
-	Removed []string          `yaml:"removed,omitempty"`
+	Files   FileMap  `yaml:"files,omitempty"`
+	Removed []string `yaml:"removed,omitempty"`
 	// Modes records non-default permission bits (4-digit octal, e.g. "0755")
 	// for regular files and FIFOs (default 0644) and directories (default 0755).
 	// Compared only when the expectation lists any.

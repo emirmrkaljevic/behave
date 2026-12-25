@@ -160,3 +160,20 @@ func TestCaseNormalizeReplaceRoundTrip(t *testing.T) {
 		t.Fatalf("replace = %+v", g.Replace)
 	}
 }
+
+func TestUnsetEnvRoundTrip(t *testing.T) {
+	s := &Spec{Dir: t.TempDir(), Meta: Meta{Command: "printenv"}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SaveCase(&Case{Name: "unset", Args: []string{"TZ"}, UnsetEnv: []string{"TZ", "HOME"}}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := Load(s.Dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if u := got.Cases[0].UnsetEnv; len(u) != 2 || u[0] != "TZ" || u[1] != "HOME" {
+		t.Fatalf("unset_env = %v", u)
+	}
+}

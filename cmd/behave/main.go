@@ -278,11 +278,12 @@ func cmdAdd(args []string) error {
 	name := fs.String("name", "", "case name")
 	stdin := fs.String("stdin", "", "stdin content")
 	cwd := fs.String("cwd", "", "relative subdirectory inside the work dir to run in")
-	var files, modes, mtimes, envs, tags multi
+	var files, modes, mtimes, envs, unsetEnvs, tags multi
 	fs.Var(&files, "file", "input file NAME=CONTENT, repeatable")
 	fs.Var(&modes, "mode", "input file mode PATH=OCTAL, repeatable")
 	fs.Var(&mtimes, "mtime", "input file modification time PATH=RFC3339, repeatable")
 	fs.Var(&envs, "env", "environment variable KEY=VALUE, repeatable")
+	fs.Var(&unsetEnvs, "unset-env", "default environment variable to remove, repeatable")
 	fs.Var(&tags, "tag", "tag to attach to the case, repeatable")
 	runs := fs.Int("runs", engine.DefaultRuns, "run the case this many times; any difference marks it flaky")
 	rest, err := parse(fs, args)
@@ -290,7 +291,7 @@ func cmdAdd(args []string) error {
 		return err
 	}
 	if len(rest) < 1 || rest[0] == "--" {
-		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--mode P=OCTAL] [--mtime P=TIME] [--env K=V] [--cwd DIR] [--tag T] [--runs N] -- ARGS...")
+		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--mode P=OCTAL] [--mtime P=TIME] [--env K=V] [--unset-env K] [--cwd DIR] [--tag T] [--runs N] -- ARGS...")
 	}
 	if err := checkRuns(*runs); err != nil {
 		return err
@@ -303,7 +304,7 @@ func cmdAdd(args []string) error {
 	if len(cargs) > 0 && cargs[0] == "--" {
 		cargs = cargs[1:]
 	}
-	c := &spec.Case{Name: *name, Args: append([]string{}, cargs...), Cwd: *cwd, Tags: []string{"manual"}}
+	c := &spec.Case{Name: *name, Args: append([]string{}, cargs...), Cwd: *cwd, UnsetEnv: unsetEnvs, Tags: []string{"manual"}}
 	for _, t := range tags {
 		if t != "" && !contains(c.Tags, t) {
 			c.Tags = append(c.Tags, t)
@@ -354,6 +355,11 @@ func cmdAdd(args []string) error {
 			c.Env = map[string]string{}
 		}
 		c.Env[k] = v
+	}
+	for _, k := range unsetEnvs {
+		if k == "" || strings.Contains(k, "=") {
+			return fmt.Errorf("--unset-env %q: want a variable name", k)
+		}
 	}
 	if err := s.SaveCase(c); err != nil {
 		return err
