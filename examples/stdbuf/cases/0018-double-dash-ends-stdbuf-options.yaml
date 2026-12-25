@@ -1,0 +1,13 @@
+name: double dash ends stdbuf options
+args:
+  - -oL
+  - --
+  - echo
+  - hi
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    hi
+  stderr: ""

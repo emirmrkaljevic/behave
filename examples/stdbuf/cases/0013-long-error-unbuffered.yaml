@@ -1,0 +1,13 @@
+name: long --error unbuffered
+args:
+  - --error
+  - "0"
+  - printenv
+  - _STDBUF_E
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0
+  stderr: ""

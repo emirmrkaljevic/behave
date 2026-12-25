@@ -1,0 +1,12 @@
+name: long --output=L
+args:
+  - --output=L
+  - printenv
+  - _STDBUF_O
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    L
+  stderr: ""

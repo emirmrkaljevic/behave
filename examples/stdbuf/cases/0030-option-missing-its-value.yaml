@@ -1,0 +1,11 @@
+name: option missing its value
+args:
+  - -o
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: option requires an argument -- 'o'
+    Try '$CMD --help' for more information.

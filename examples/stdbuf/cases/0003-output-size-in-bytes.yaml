@@ -1,0 +1,13 @@
+name: output size in bytes
+args:
+  - -o
+  - "4096"
+  - printenv
+  - _STDBUF_O
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    4096
+  stderr: ""

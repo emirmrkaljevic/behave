@@ -1,0 +1,13 @@
+name: last output mode wins
+args:
+  - -o0
+  - -oL
+  - printenv
+  - _STDBUF_O
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    L
+  stderr: ""

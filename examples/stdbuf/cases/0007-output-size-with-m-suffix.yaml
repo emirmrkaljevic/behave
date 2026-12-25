@@ -1,0 +1,12 @@
+name: output size with M suffix
+args:
+  - -o2M
+  - printenv
+  - _STDBUF_O
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    2097152
+  stderr: ""

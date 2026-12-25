@@ -1,0 +1,12 @@
+name: command exit status is returned
+args:
+  - -oL
+  - sh
+  - -c
+  - exit 7
+tags:
+  - manual
+expect:
+  exit: 7
+  stdout: ""
+  stderr: ""

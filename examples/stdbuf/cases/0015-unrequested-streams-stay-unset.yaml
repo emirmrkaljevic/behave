@@ -1,0 +1,11 @@
+name: unrequested streams stay unset
+args:
+  - -oL
+  - printenv
+  - _STDBUF_E
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

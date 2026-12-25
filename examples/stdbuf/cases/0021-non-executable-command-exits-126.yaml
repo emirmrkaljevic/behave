@@ -1,0 +1,14 @@
+name: non-executable command exits 126
+args:
+  - -oL
+  - ./script
+files:
+  script: |
+    echo hi
+tags:
+  - manual
+expect:
+  exit: 126
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command './script': Permission denied

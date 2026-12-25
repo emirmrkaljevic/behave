@@ -1,0 +1,11 @@
+name: missing command file exits 127
+args:
+  - -oL
+  - ./no-such-command
+tags:
+  - manual
+expect:
+  exit: 127
+  stdout: ""
+  stderr: |
+    $CMD: failed to run command './no-such-command': No such file or directory

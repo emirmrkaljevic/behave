@@ -1853,3 +1853,22 @@ behave diff examples/sha384sum --impl ./coreutils-0.12.0/sha384sum
 behave diff examples/sha384sum --impl ./coreutils-0.12.0/sha384sum --ignore-stderr
 # 29/29
 ```
+
+## `stdbuf/`: 30 recorded cases for GNU `stdbuf`
+
+Buffer modes and size suffixes (seen through the variables stdbuf sets for the command), stdin passthrough, argument splitting, exit statuses 125, 126 and 127, and option errors.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/stdbuf
+# stdbuf vs stdbuf: 30/30 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/stdbuf --impl ./coreutils-0.12.0/stdbuf
+# 19/30: a repeated -o is rejected, plus stderr wording on usage and exec errors
+behave diff examples/stdbuf --impl ./coreutils-0.12.0/stdbuf --ignore-stderr
+# 29/30: only the repeated -o fails (GNU uses the last one)
+```

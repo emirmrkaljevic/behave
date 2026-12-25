@@ -1,0 +1,12 @@
+name: line buffering stdin is rejected
+args:
+  - -iL
+  - cat
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: line buffering stdin is meaningless
+    Try '$CMD --help' for more information.

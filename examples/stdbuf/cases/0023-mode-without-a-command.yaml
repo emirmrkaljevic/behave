@@ -1,0 +1,11 @@
+name: mode without a command
+args:
+  - -oL
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: missing operand
+    Try '$CMD --help' for more information.

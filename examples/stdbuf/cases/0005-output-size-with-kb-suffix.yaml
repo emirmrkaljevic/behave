@@ -1,0 +1,12 @@
+name: output size with KB suffix
+args:
+  - -o1KB
+  - printenv
+  - _STDBUF_O
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1000
+  stderr: ""

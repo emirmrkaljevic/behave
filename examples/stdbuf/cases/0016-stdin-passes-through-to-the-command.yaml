@@ -1,0 +1,16 @@
+name: stdin passes through to the command
+args:
+  - -i0
+  - -o0
+  - cat
+stdin: |
+  one
+  two
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    one
+    two
+  stderr: ""

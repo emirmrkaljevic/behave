@@ -1,0 +1,12 @@
+name: error line buffered sets _STDBUF_E
+args:
+  - -eL
+  - printenv
+  - _STDBUF_E
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    L
+  stderr: ""

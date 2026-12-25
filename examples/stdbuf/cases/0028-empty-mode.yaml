@@ -1,0 +1,12 @@
+name: empty mode
+args:
+  - -o
+  - ""
+  - echo
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: invalid mode ''

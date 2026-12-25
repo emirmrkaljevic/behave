@@ -1,0 +1,12 @@
+name: size with an unknown suffix
+args:
+  - -o
+  - 1x
+  - echo
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: invalid mode '1x'

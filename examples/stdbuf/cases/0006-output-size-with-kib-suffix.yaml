@@ -1,0 +1,12 @@
+name: output size with KiB suffix
+args:
+  - -o1KiB
+  - printenv
+  - _STDBUF_O
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    1024
+  stderr: ""

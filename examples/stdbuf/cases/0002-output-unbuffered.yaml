@@ -1,0 +1,12 @@
+name: output unbuffered
+args:
+  - -o0
+  - printenv
+  - _STDBUF_O
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0
+  stderr: ""

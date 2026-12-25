@@ -1,0 +1,13 @@
+name: options after the command belong to it
+args:
+  - -oL
+  - echo
+  - -o0
+  - --help
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    -o0 --help
+  stderr: ""

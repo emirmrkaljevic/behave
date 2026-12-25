@@ -1,0 +1,18 @@
+name: all three streams at once
+args:
+  - -i0
+  - -oL
+  - -e512
+  - printenv
+  - _STDBUF_I
+  - _STDBUF_O
+  - _STDBUF_E
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0
+    L
+    512
+  stderr: ""

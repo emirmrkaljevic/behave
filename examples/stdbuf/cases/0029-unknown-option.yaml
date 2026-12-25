@@ -1,0 +1,12 @@
+name: unknown option
+args:
+  - -q
+  - echo
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'q'
+    Try '$CMD --help' for more information.

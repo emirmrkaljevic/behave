@@ -1,0 +1,12 @@
+name: long --input with size
+args:
+  - --input=8192
+  - printenv
+  - _STDBUF_I
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    8192
+  stderr: ""

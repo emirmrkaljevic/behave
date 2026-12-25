@@ -1,0 +1,12 @@
+name: input unbuffered sets _STDBUF_I
+args:
+  - -i0
+  - printenv
+  - _STDBUF_I
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0
+  stderr: ""

@@ -1,0 +1,12 @@
+name: invalid mode word
+args:
+  - -o
+  - fast
+  - echo
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: invalid mode 'fast'

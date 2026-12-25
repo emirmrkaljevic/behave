@@ -1,0 +1,12 @@
+name: command without a mode option
+args:
+  - echo
+  - hi
+tags:
+  - manual
+expect:
+  exit: 125
+  stdout: ""
+  stderr: |
+    $CMD: you must specify a buffering mode option
+    Try '$CMD --help' for more information.

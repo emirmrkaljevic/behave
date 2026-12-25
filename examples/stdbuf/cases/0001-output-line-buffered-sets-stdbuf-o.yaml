@@ -1,0 +1,12 @@
+name: output line buffered sets _STDBUF_O
+args:
+  - -oL
+  - printenv
+  - _STDBUF_O
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    L
+  stderr: ""
