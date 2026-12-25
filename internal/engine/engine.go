@@ -37,6 +37,37 @@ func execCtx(s *spec.Spec, n *normalize.Normalizer, command string, c *spec.Case
 	return &o.Result, ctx, o.Elapsed, nil
 }
 
+type caseNorm struct {
+	norm *normalize.Normalizer
+	used []string
+}
+
+func buildCaseNormalizers(s *spec.Spec) ([]caseNorm, error) {
+	base, err := normalize.New(s.Meta.Normalize, s.Meta.Replace)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]caseNorm, len(s.Cases))
+	for i, c := range s.Cases {
+		if len(c.Normalize) == 0 && len(c.Replace) == 0 {
+			out[i] = caseNorm{norm: base, used: s.Meta.Normalize}
+			continue
+		}
+		names := make([]string, 0, len(s.Meta.Normalize)+len(c.Normalize))
+		names = append(names, s.Meta.Normalize...)
+		names = append(names, c.Normalize...)
+		rules := make([]spec.Rule, 0, len(s.Meta.Replace)+len(c.Replace))
+		rules = append(rules, s.Meta.Replace...)
+		rules = append(rules, c.Replace...)
+		n, err := normalize.New(names, rules)
+		if err != nil {
+			return nil, fmt.Errorf("case %q: %w", c.Name, err)
+		}
+		out[i] = caseNorm{norm: n, used: names}
+	}
+	return out, nil
+}
+
 // fixers returns the built-in normalizers, not already in use, that each on
 // their own make two differing runs of a case compare equal.
 func fixers(used []string, a, b *spec.Result, ca, cb normalize.Context, o diff.Options) []string {
@@ -133,7 +164,7 @@ func Record(s *spec.Spec, o RecordOptions) (RecordStats, error) {
 		return st, err
 	}
 	onlyMissing := o.OnlyMissing
-	n, err := normalize.New(s.Meta.Normalize, s.Meta.Replace)
+	norms, err := buildCaseNormalizers(s)
 	if err != nil {
 		return st, err
 	}
@@ -142,20 +173,21 @@ func Record(s *spec.Spec, o RecordOptions) (RecordStats, error) {
 	}
 	var mu sync.Mutex
 	var firstErr error
-	each(s.Cases, func(_ int, c *spec.Case) {
+	each(s.Cases, func(i int, c *spec.Case) {
 		if onlyMissing && c.Expect != nil {
 			return
 		}
-		r1, c1, _, err := execCtx(s, n, s.Meta.Command, c)
+		cn := norms[i]
+		r1, c1, _, err := execCtx(s, cn.norm, s.Meta.Command, c)
 		flaky := false
 		var fix []string
 		for k := 1; k < runs && err == nil && !flaky; k++ {
 			var r2 *spec.Result
 			var c2 normalize.Context
-			if r2, c2, _, err = execCtx(s, n, s.Meta.Command, c); err == nil {
+			if r2, c2, _, err = execCtx(s, cn.norm, s.Meta.Command, c); err == nil {
 				flaky = diff.Compare(r1, r2, diff.Options{}) != nil
 				if flaky {
-					fix = fixers(s.Meta.Normalize, r1, r2, c1, c2, diff.Options{})
+					fix = fixers(cn.used, r1, r2, c1, c2, diff.Options{})
 				}
 			}
 		}
@@ -266,7 +298,7 @@ func Replay(s *spec.Spec, command string, o diff.Options) (*Report, error) {
 		return nil, err
 	}
 	_ = path
-	n, err := normalize.New(s.Meta.Normalize, s.Meta.Replace)
+	norms, err := buildCaseNormalizers(s)
 	if err != nil {
 		return nil, err
 	}
@@ -276,6 +308,7 @@ func Replay(s *spec.Spec, command string, o diff.Options) (*Report, error) {
 	var mu sync.Mutex
 	each(s.Cases, func(i int, c *spec.Case) {
 		cr := CaseResult{Case: c}
+		cn := norms[i]
 		var fix []string
 		switch {
 		case c.Expect == nil:
@@ -284,13 +317,13 @@ func Replay(s *spec.Spec, command string, o diff.Options) (*Report, error) {
 			cr.Skipped = "flaky"
 		default:
 			var ctx normalize.Context
-			cr.Got, ctx, cr.Elapsed, cr.Err = execCtx(s, n, command, c)
+			cr.Got, ctx, cr.Elapsed, cr.Err = execCtx(s, cn.norm, command, c)
 			if cr.Err == nil {
 				cr.Mismatches = diff.Compare(c.Expect, cr.Got, o)
 				if len(cr.Mismatches) > 0 {
 					// The expectation is already normalized; give its side
 					// the recorded command so cmd still has a name to replace.
-					fix = fixers(s.Meta.Normalize, c.Expect, cr.Got, normalize.Context{Command: s.Meta.Command}, ctx, o)
+					fix = fixers(cn.used, c.Expect, cr.Got, normalize.Context{Command: s.Meta.Command}, ctx, o)
 				}
 			}
 		}

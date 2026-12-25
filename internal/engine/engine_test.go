@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 
@@ -205,5 +206,74 @@ func TestReplayNamesNormalizerFixes(t *testing.T) {
 	}
 	if rep, _ := Replay(s, "", diff.Options{}); rep.Fixes != nil {
 		t.Fatalf("passing replay has fixes: %v", rep.Fixes)
+	}
+}
+
+func TestPerCaseNormalizeAndReplace(t *testing.T) {
+	dir := t.TempDir()
+	counter := filepath.Join(dir, "seq")
+	orig := script(t, dir, "orig", "case \"$1\" in\nordered|unordered) printf \"b\\na\\n\" ;;\ndynamic) n=$(cat "+counter+" 2>/dev/null || echo 0); n=$((n+1)); echo $n >"+counter+"; echo \"id=$n ok\" ;;\nesac\n")
+	alt := script(t, dir, "alt", "case \"$1\" in\nordered|unordered) printf \"a\\nb\\n\" ;;\ndynamic) echo \"id=999 ok\" ;;\nesac\n")
+	s := &spec.Spec{Dir: filepath.Join(dir, "spec"), Meta: spec.Meta{Command: orig, Normalize: normalize.Default}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	s.SaveCase(&spec.Case{Name: "ordered", Args: []string{"ordered"}})
+	s.SaveCase(&spec.Case{Name: "unordered", Args: []string{"unordered"}, Normalize: []string{"sortlines"}})
+	s.SaveCase(&spec.Case{Name: "dynamic", Args: []string{"dynamic"}, Replace: []spec.Rule{{Pattern: "id=[0-9]+", With: "id=$$ID"}}})
+
+	s, err := spec.Load(s.Dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	st, err := Record(s, RecordOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.Recorded != 3 || st.Flaky != 0 {
+		t.Fatalf("record stats: %+v", st)
+	}
+	s, err = spec.Load(s.Dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rep, err := Replay(s, alt, diff.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rep.Pass != 2 || rep.Fail != 1 {
+		t.Fatalf("replay pass=%d fail=%d (want 2, 1)", rep.Pass, rep.Fail)
+	}
+	for _, r := range rep.Results {
+		if r.Case.Name == "ordered" && len(r.Mismatches) == 0 {
+			t.Fatalf("ordered case should have failed when lines were reversed")
+		}
+		if (r.Case.Name == "unordered" || r.Case.Name == "dynamic") && len(r.Mismatches) != 0 {
+			t.Fatalf("%s unexpectedly failed: %+v", r.Case.Name, r.Mismatches)
+		}
+	}
+}
+
+func TestPerCaseNormalizeRejectsInvalid(t *testing.T) {
+	dir := t.TempDir()
+	cmd := script(t, dir, "echoer", "echo ok\n")
+	for _, tc := range []struct {
+		name string
+		c    *spec.Case
+	}{
+		{"bad-norm", &spec.Case{Name: "bad-norm", Normalize: []string{"nope"}}},
+		{"bad-regex", &spec.Case{Name: "bad-regex", Replace: []spec.Rule{{Pattern: "[unclosed", With: "x"}}}},
+	} {
+		s := &spec.Spec{
+			Dir:   filepath.Join(dir, tc.name),
+			Meta:  spec.Meta{Command: cmd, Normalize: normalize.Default},
+			Cases: []*spec.Case{tc.c},
+		}
+		if _, err := Record(s, RecordOptions{}); err == nil || !strings.Contains(err.Error(), tc.name) {
+			t.Fatalf("%s Record err = %v", tc.name, err)
+		}
+		if _, err := Replay(s, cmd, diff.Options{}); err == nil || !strings.Contains(err.Error(), tc.name) {
+			t.Fatalf("%s Replay err = %v", tc.name, err)
+		}
 	}
 }

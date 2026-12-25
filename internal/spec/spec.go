@@ -42,7 +42,9 @@ type Case struct {
 	Files     FileMap           `yaml:"files,omitempty"` // input files created in the work dir
 	Modes     map[string]string `yaml:"modes,omitempty"` // initial octal modes for input files/dirs
 	Mtimes    map[string]string `yaml:"mtimes,omitempty"` // initial modification times (RFC3339) for input files/dirs
-	Cwd       string            `yaml:"cwd,omitempty"`   // relative subdirectory inside the work dir to run in
+	Cwd       string            `yaml:"cwd,omitempty"`       // relative subdirectory inside the work dir to run in
+	Normalize []string          `yaml:"normalize,omitempty"` // extra built-in normalizers for this case
+	Replace   []Rule            `yaml:"replace,omitempty"`   // extra regex replacements for this case
 	TimeoutMS int               `yaml:"timeout_ms,omitempty"`
 	Tags      []string          `yaml:"tags,omitempty"`
 	Flaky     bool              `yaml:"flaky,omitempty"` // non-deterministic; skipped by diff

@@ -131,3 +131,32 @@ func TestFileContentsRoundTrip(t *testing.T) {
 		}
 	}
 }
+
+func TestCaseNormalizeReplaceRoundTrip(t *testing.T) {
+	dir := t.TempDir()
+	s := &Spec{Dir: dir, Meta: Meta{Command: "x"}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	c := &Case{
+		Name:      "scoped",
+		Args:      []string{"-a"},
+		Normalize: []string{"sortlines", "trailspace"},
+		Replace:   []Rule{{Pattern: "id=[0-9]+", With: "id=$ID"}},
+		Expect:    &Result{Stdout: NewBlob([]byte("ok\n")), Stderr: NewBlob(nil)},
+	}
+	if err := s.SaveCase(c); err != nil {
+		t.Fatal(err)
+	}
+	got, err := Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	g := got.Cases[0]
+	if len(g.Normalize) != 2 || g.Normalize[0] != "sortlines" || g.Normalize[1] != "trailspace" {
+		t.Fatalf("normalize = %v", g.Normalize)
+	}
+	if len(g.Replace) != 1 || g.Replace[0].Pattern != "id=[0-9]+" || g.Replace[0].With != "id=$ID" {
+		t.Fatalf("replace = %+v", g.Replace)
+	}
+}
