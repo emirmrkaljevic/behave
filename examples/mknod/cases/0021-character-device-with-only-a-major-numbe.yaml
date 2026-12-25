@@ -1,0 +1,13 @@
+name: character device with only a major number
+args:
+  - dev
+  - c
+  - "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after '1'
+    Try '$CMD --help' for more information.

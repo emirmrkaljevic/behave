@@ -1,0 +1,16 @@
+name: mode 666 is not reduced by umask
+args:
+  - -m666
+  - pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]
+  modes:
+    pipe: "0666"

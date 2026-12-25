@@ -1,0 +1,16 @@
+name: long --mode=0400
+args:
+  - --mode=0400
+  - pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]
+  modes:
+    pipe: "0400"

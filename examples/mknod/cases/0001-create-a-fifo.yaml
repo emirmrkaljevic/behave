@@ -1,0 +1,13 @@
+name: create a fifo
+args:
+  - pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]

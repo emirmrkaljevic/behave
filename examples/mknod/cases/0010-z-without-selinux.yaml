@@ -1,0 +1,14 @@
+name: -Z without SELinux
+args:
+  - -Z
+  - pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]

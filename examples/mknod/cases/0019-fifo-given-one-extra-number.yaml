@@ -1,0 +1,13 @@
+name: fifo given one extra number
+args:
+  - pipe
+  - p
+  - "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand '1'
+    Try '$CMD --help' for more information.

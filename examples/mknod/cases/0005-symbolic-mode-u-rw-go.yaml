@@ -1,0 +1,17 @@
+name: symbolic mode u=rw,go=
+args:
+  - -m
+  - u=rw,go=
+  - pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]
+  modes:
+    pipe: "0600"

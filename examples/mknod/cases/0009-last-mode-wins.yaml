@@ -1,0 +1,19 @@
+name: last mode wins
+args:
+  - -m
+  - "600"
+  - -m
+  - "640"
+  - pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]
+  modes:
+    pipe: "0640"

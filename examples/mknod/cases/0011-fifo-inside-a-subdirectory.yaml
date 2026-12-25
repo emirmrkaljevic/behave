@@ -1,0 +1,15 @@
+name: fifo inside a subdirectory
+args:
+  - sub/pipe
+  - p
+files:
+  sub/: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    sub/pipe: |
+      [fifo]

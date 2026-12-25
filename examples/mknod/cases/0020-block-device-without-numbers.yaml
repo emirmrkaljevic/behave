@@ -1,0 +1,13 @@
+name: block device without numbers
+args:
+  - dev
+  - b
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after 'b'
+    Special files require major and minor device numbers.
+    Try '$CMD --help' for more information.

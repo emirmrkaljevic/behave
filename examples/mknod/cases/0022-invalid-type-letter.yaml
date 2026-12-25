@@ -1,0 +1,14 @@
+name: invalid type letter
+args:
+  - dev
+  - x
+  - "1"
+  - "2"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid device type 'x'
+    Try '$CMD --help' for more information.

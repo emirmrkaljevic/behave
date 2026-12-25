@@ -1,0 +1,17 @@
+name: symbolic mode a-w applies to 666
+args:
+  - -m
+  - a-w
+  - pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]
+  modes:
+    pipe: "0444"

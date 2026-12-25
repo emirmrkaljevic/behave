@@ -1,0 +1,13 @@
+name: invalid minor number
+args:
+  - dev
+  - c
+  - "1"
+  - two
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid minor device number 'two'

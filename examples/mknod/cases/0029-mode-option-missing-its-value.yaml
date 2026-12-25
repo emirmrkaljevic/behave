@@ -1,0 +1,11 @@
+name: mode option missing its value
+args:
+  - -m
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: option requires an argument -- 'm'
+    Try '$CMD --help' for more information.

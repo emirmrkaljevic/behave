@@ -1,0 +1,11 @@
+name: name without a type
+args:
+  - pipe
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after 'pipe'
+    Try '$CMD --help' for more information.

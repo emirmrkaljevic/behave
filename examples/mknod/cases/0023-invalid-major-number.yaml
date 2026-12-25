@@ -1,0 +1,13 @@
+name: invalid major number
+args:
+  - dev
+  - c
+  - one
+  - "2"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid major device number 'one'

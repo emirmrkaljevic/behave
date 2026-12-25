@@ -1,0 +1,17 @@
+name: fifo with octal mode 600
+args:
+  - -m
+  - "600"
+  - pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]
+  modes:
+    pipe: "0600"

@@ -1872,3 +1872,22 @@ behave diff examples/stdbuf --impl ./coreutils-0.12.0/stdbuf
 behave diff examples/stdbuf --impl ./coreutils-0.12.0/stdbuf --ignore-stderr
 # 29/30: only the repeated -o fails (GNU uses the last one)
 ```
+
+## `mknod/`: 29 recorded cases for GNU `mknod`
+
+FIFO creation with octal and symbolic modes, existing and missing paths, operand count and device number errors, and invalid modes. No case creates a device node, so it runs without root.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/mknod
+# mknod vs mknod: 29/29 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/mknod --impl ./coreutils-0.12.0/mknod
+# 12/29: a repeated -m is rejected, creation errors exit 255 without the file name, plus stderr wording on usage errors
+behave diff examples/mknod --impl ./coreutils-0.12.0/mknod --ignore-stderr
+# 25/29: a repeated -m and the three creation errors (exit 255, GNU exits 1)
+```

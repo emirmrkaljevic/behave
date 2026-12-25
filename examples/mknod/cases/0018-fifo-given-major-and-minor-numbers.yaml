@@ -1,0 +1,15 @@
+name: fifo given major and minor numbers
+args:
+  - pipe
+  - p
+  - "1"
+  - "2"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand '1'
+    Fifos do not have major and minor device numbers.
+    Try '$CMD --help' for more information.

@@ -1,0 +1,14 @@
+name: name starting with a dash after double dash
+args:
+  - --
+  - -pipe
+  - p
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    -pipe: |
+      [fifo]

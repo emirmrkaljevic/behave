@@ -1,0 +1,17 @@
+name: mode after the operands
+args:
+  - pipe
+  - p
+  - -m
+  - "700"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  files:
+    pipe: |
+      [fifo]
+  modes:
+    pipe: "0700"

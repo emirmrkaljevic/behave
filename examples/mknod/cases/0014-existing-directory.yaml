@@ -1,0 +1,13 @@
+name: existing directory
+args:
+  - sub
+  - p
+files:
+  sub/: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: sub: File exists

@@ -1,0 +1,14 @@
+name: existing file is left alone
+args:
+  - taken
+  - p
+files:
+  taken: |
+    data
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: taken: File exists
