@@ -1,0 +1,11 @@
+name: user name (-un)
+args:
+  - -un
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    root
+  stderr: ""

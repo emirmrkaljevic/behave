@@ -1,0 +1,11 @@
+name: -z in default format
+args:
+  - -z
+  - root
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: option --zero not permitted in default format

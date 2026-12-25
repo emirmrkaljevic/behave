@@ -1,0 +1,11 @@
+name: zero-terminated group name (-gnz)
+args:
+  - -gnz
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout:
+    base64: cm9vdAA=
+  stderr: ""

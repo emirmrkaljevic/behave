@@ -1,0 +1,12 @@
+name: valid user followed by unknown user
+args:
+  - root
+  - no_such_user_xyz
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    uid=0(root) gid=0(root) groups=0(root)
+  stderr: |
+    $CMD: 'no_such_user_xyz': no such user

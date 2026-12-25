@@ -1,0 +1,11 @@
+name: ignored compatibility flag (-a)
+args:
+  - -a
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    uid=0(root) gid=0(root) groups=0(root)
+  stderr: ""

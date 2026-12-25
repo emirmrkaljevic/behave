@@ -1891,3 +1891,22 @@ behave diff examples/mknod --impl ./coreutils-0.12.0/mknod
 behave diff examples/mknod --impl ./coreutils-0.12.0/mknod --ignore-stderr
 # 25/29: a repeated -m and the three creation errors (exit 255, GNU exits 1)
 ```
+
+## `id/`: 31 recorded cases for GNU `id`
+
+Default format, `-u`/`-g`/`-G` with `-n`/`-r`/`-z`, multiple users, unknown users, numeric uid lookup, conflicting options, and usage errors, all using `root` so the spec replays identically on any Linux host.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/id
+# id vs id: 31/31 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/id --impl ./coreutils-0.12.0/id
+# 27/31: stderr wording on conflicting -u/-g/-G flags and unknown options
+behave diff examples/id --impl ./coreutils-0.12.0/id --ignore-stderr
+# 31/31
+```

@@ -1,0 +1,11 @@
+name: zero-terminated user id (-uz)
+args:
+  - -uz
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout:
+    base64: MAA=
+  stderr: ""

@@ -1,0 +1,11 @@
+name: double dash before user
+args:
+  - --
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    uid=0(root) gid=0(root) groups=0(root)
+  stderr: ""

@@ -1,0 +1,12 @@
+name: repeated -u flag
+args:
+  - -u
+  - -u
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0
+  stderr: ""

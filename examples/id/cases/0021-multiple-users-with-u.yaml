@@ -1,0 +1,13 @@
+name: multiple users with -u
+args:
+  - -u
+  - root
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0
+    0
+  stderr: ""

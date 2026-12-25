@@ -1,0 +1,11 @@
+name: group name (-gn)
+args:
+  - -gn
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    root
+  stderr: ""

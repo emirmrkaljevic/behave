@@ -1,0 +1,11 @@
+name: long --group
+args:
+  - --group
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    0
+  stderr: ""

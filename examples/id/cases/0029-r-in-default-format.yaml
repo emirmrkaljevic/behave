@@ -1,0 +1,11 @@
+name: -r in default format
+args:
+  - -r
+  - root
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: printing only names or real IDs requires -u, -g, or -G

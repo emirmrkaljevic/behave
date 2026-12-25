@@ -1,0 +1,12 @@
+name: conflicting -g and -G
+args:
+  - -g
+  - -G
+  - root
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot print "only" of more than one choice
