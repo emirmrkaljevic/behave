@@ -1,0 +1,14 @@
+name: check exits 1 when no properly formatted lines are found
+args:
+  - -c
+  - sums.txt
+files:
+  sums.txt: |
+    not a valid line
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: sums.txt: no properly formatted checksum lines found

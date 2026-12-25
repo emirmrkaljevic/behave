@@ -1,0 +1,20 @@
+name: check --warn warns about malformed lines on stderr
+args:
+  - -c
+  - --warn
+  - sums.txt
+files:
+  a.txt: |
+    alpha
+  sums.txt: |
+    de83f7a1e5142382528e31d7473ba6b5c81a2a8a1175cd8e8a9ba8ec  a.txt
+    not a valid line
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+  stderr: |
+    $CMD: sums.txt: 2: improperly formatted SHA224 checksum line
+    $CMD: WARNING: 1 line is improperly formatted

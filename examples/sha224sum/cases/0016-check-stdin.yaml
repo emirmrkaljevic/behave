@@ -1,0 +1,15 @@
+name: check reads checksum list from stdin
+args:
+  - -c
+stdin: |
+  de83f7a1e5142382528e31d7473ba6b5c81a2a8a1175cd8e8a9ba8ec  a.txt
+files:
+  a.txt: |
+    alpha
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+  stderr: ""

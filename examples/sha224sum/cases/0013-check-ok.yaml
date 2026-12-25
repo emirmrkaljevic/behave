@@ -1,0 +1,20 @@
+name: check succeeds for matching files
+args:
+  - -c
+  - sums.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+  sums.txt: |
+    de83f7a1e5142382528e31d7473ba6b5c81a2a8a1175cd8e8a9ba8ec  a.txt
+    502dbcada28d4be60052a3787725d541b8fefeb3d020afb4b889bc58  b.txt
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    a.txt: OK
+    b.txt: OK
+  stderr: ""

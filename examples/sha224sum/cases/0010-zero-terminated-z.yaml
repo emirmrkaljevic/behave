@@ -1,0 +1,17 @@
+name: -z ends each output line with NUL
+args:
+  - -z
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    alpha
+  b.txt: |
+    beta
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout:
+    base64: ZGU4M2Y3YTFlNTE0MjM4MjUyOGUzMWQ3NDczYmE2YjVjODFhMmE4YTExNzVjZDhlOGE5YmE4ZWMgIGEudHh0ADUwMmRiY2FkYTI4ZDRiZTYwMDUyYTM3ODc3MjVkNTQxYjhmZWZlYjNkMDIwYWZiNGI4ODliYzU4ICBiLnR4dAA=
+  stderr: ""
