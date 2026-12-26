@@ -1,0 +1,15 @@
+name: works with USER and LOGNAME unset
+args: []
+unset_env:
+  - USER
+  - LOGNAME
+replace:
+  - pattern: (?m)^.+$
+    with: USER
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    USER
+  stderr: ""

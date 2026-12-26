@@ -1,0 +1,14 @@
+name: ignores stdin
+args: []
+stdin: |
+  ignored
+replace:
+  - pattern: (?m)^.+$
+    with: USER
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    USER
+  stderr: ""

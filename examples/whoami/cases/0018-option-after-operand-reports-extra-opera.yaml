@@ -1,0 +1,14 @@
+name: option after operand reports extra operand under POSIXLY_CORRECT
+args:
+  - extra
+  - -Z
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'extra'
+    Try '$CMD --help' for more information.

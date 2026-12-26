@@ -1986,3 +1986,22 @@ behave diff examples/sync --impl ./coreutils-0.12.0/sync
 behave diff examples/sync --impl ./coreutils-0.12.0/sync --ignore-stderr
 # 30/33: uutils rejects repeated -d -d and -f -f (exit 1) and parses -d after an operand under POSIXLY_CORRECT
 ```
+
+## `whoami/`: 20 recorded cases for GNU `whoami`
+
+Effective username with no arguments and `--`, ignoring stdin, `USER`/`LOGNAME` env overrides and unsetting them, `cwd`, extra operands (single, multiple, empty, `-`, and after `--`), unknown short and long options, and `POSIXLY_CORRECT` option parsing after operands. Per-case `replace` rules mask the current user's name.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/whoami
+# whoami vs whoami: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/whoami --impl ./coreutils-0.12.0/whoami
+# 8/20: all twelve failures are stderr wording on extra operands and unknown options
+behave diff examples/whoami --impl ./coreutils-0.12.0/whoami --ignore-stderr
+# 20/20
+```

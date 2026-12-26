@@ -1,0 +1,11 @@
+name: ambiguous or unknown short flag cluster
+args:
+  - -ab
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'a'
+    Try '$CMD --help' for more information.

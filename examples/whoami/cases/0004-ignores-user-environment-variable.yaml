@@ -1,0 +1,14 @@
+name: ignores USER environment variable
+args: []
+env:
+  USER: nobody
+replace:
+  - pattern: (?m)^.+$
+    with: USER
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    USER
+  stderr: ""

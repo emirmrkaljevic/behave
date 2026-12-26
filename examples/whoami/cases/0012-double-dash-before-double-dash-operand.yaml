@@ -1,0 +1,12 @@
+name: double dash before double-dash operand
+args:
+  - --
+  - --help
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand '--help'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,12 @@
+name: no arguments prints effective username
+args: []
+replace:
+  - pattern: (?m)^.+$
+    with: USER
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    USER
+  stderr: ""

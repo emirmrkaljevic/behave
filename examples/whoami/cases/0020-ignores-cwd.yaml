@@ -1,0 +1,15 @@
+name: ignores cwd
+args: []
+files:
+  sub/: '[dir]'
+cwd: sub
+replace:
+  - pattern: (?m)^.+$
+    with: USER
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    USER
+  stderr: ""

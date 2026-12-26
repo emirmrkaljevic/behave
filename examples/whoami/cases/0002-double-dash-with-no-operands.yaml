@@ -1,0 +1,13 @@
+name: double dash with no operands
+args:
+  - --
+replace:
+  - pattern: (?m)^.+$
+    with: USER
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    USER
+  stderr: ""

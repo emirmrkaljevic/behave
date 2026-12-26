@@ -1,0 +1,14 @@
+name: ignores LOGNAME environment variable
+args: []
+env:
+  LOGNAME: nobody
+replace:
+  - pattern: (?m)^.+$
+    with: USER
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    USER
+  stderr: ""
