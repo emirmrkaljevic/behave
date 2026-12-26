@@ -396,3 +396,58 @@ func TestAddCaseTimeout(t *testing.T) {
 		t.Fatalf("loaded cases: %+v, err=%v", loaded, err)
 	}
 }
+
+func TestProbeEnvAndUnsetEnv(t *testing.T) {
+	ctx := context.Background()
+	st, ct := mcp.NewInMemoryTransports()
+	if _, err := NewServer("test").Connect(ctx, st, nil); err != nil {
+		t.Fatal(err)
+	}
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "t", Version: "0"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cs.Close()
+
+	dir := t.TempDir()
+	bin := filepath.Join(dir, "showenv")
+	body := "#!/bin/sh\nif [ \"$1\" = \"--help\" ]; then echo 'usage: showenv'; exit 0; fi\nprintf 'FOO=%s TZ=%s\\n' \"${FOO-<unset>}\" \"${TZ-<unset>}\"\n"
+	if err := os.WriteFile(bin, []byte(body), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	specDir := filepath.Join(dir, "spec")
+	res, err := cs.CallTool(ctx, &mcp.CallToolParams{
+		Name:      "behave_probe",
+		Arguments: map[string]any{"command": bin, "dir": specDir, "unset_env": []string{"TZ=UTC"}, "max": 2, "runs": 1},
+	})
+	if err == nil && !res.IsError {
+		t.Fatal("expected error for invalid unset_env")
+	}
+
+	var out ProbeOut
+	call(t, cs, "behave_probe", map[string]any{
+		"command":   bin,
+		"dir":       specDir,
+		"env":       map[string]string{"FOO": "bar"},
+		"unset_env": []string{"TZ"},
+		"max":       2,
+		"runs":      1,
+	}, &out)
+	loaded, err := spec.Load(specDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if loaded.Meta.Env["FOO"] != "bar" || len(loaded.Meta.UnsetEnv) != 1 || loaded.Meta.UnsetEnv[0] != "TZ" {
+		t.Fatalf("meta env=%v unset_env=%v", loaded.Meta.Env, loaded.Meta.UnsetEnv)
+	}
+	found := false
+	for _, c := range loaded.Cases {
+		if c.Expect != nil && string(c.Expect.Stdout.Bytes()) == "FOO=bar TZ=<unset>\n" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Fatalf("expected at least one case observing FOO=bar TZ=<unset>")
+	}
+}

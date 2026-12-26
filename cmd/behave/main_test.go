@@ -462,3 +462,41 @@ func TestCmdAddTimeout(t *testing.T) {
 		t.Fatalf("timeout_ms=%d timed_out=%v, want 100 and true", c.TimeoutMS, c.Expect.TimedOut)
 	}
 }
+
+func TestCmdProbeEnvAndUnsetEnv(t *testing.T) {
+	dir := t.TempDir()
+	bin := filepath.Join(dir, "showenv")
+	body := "#!/bin/sh\nif [ \"$1\" = \"--help\" ]; then echo 'usage: showenv'; exit 0; fi\nprintf 'FOO=%s TZ=%s\\n' \"${FOO-<unset>}\" \"${TZ-<unset>}\"\n"
+	if err := os.WriteFile(bin, []byte(body), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	specDir := filepath.Join(dir, "spec")
+	if err := cmdProbe([]string{bin, "--out", specDir, "--env", "BAD", "--runs", "1"}); err == nil {
+		t.Fatal("invalid --env should fail")
+	}
+	if err := cmdProbe([]string{bin, "--out", specDir, "--unset-env", "TZ=UTC", "--runs", "1"}); err == nil {
+		t.Fatal("invalid --unset-env should fail")
+	}
+	if _, err := captureStdout(t, func() error {
+		return cmdProbe([]string{bin, "--out", specDir, "--env", "FOO=bar", "--unset-env", "TZ", "--no-file-input", "--max", "2", "--runs", "1"})
+	}); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := spec.Load(specDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if loaded.Meta.Env["FOO"] != "bar" || len(loaded.Meta.UnsetEnv) != 1 || loaded.Meta.UnsetEnv[0] != "TZ" {
+		t.Fatalf("meta env=%v unset_env=%v", loaded.Meta.Env, loaded.Meta.UnsetEnv)
+	}
+	found := false
+	for _, c := range loaded.Cases {
+		if c.Expect != nil && string(c.Expect.Stdout.Bytes()) == "FOO=bar TZ=<unset>\n" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Fatalf("expected at least one case observing FOO=bar TZ=<unset>")
+	}
+}

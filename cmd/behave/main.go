@@ -141,10 +141,12 @@ func splitDashDash(fs *flag.FlagSet, args []string) (before, rest []string) {
 func cmdProbe(args []string) error {
 	fs := flag.NewFlagSet("probe", flag.ContinueOnError)
 	out := fs.String("out", "", "spec directory to write (default: behave-<cmd>)")
-	var argSamples, skip, helpArgs multi
+	var argSamples, skip, helpArgs, envs, unsetEnvs multi
 	fs.Var(&argSamples, "arg", "positional argument sample, repeatable (e.g. a jq filter)")
 	fs.Var(&skip, "skip-flag", "never use this flag, repeatable")
 	fs.Var(&helpArgs, "help-arg", "argument that prints help (default --help, then -h)")
+	fs.Var(&envs, "env", "spec-wide environment variable KEY=VALUE, repeatable")
+	fs.Var(&unsetEnvs, "unset-env", "default environment variable to remove for every case, repeatable")
 	inputs := fs.String("inputs", "auto", "stdin samples: text, json, both, auto")
 	max := fs.Int("max", 500, "maximum number of cases")
 	timeout := fs.Int("timeout", 5000, "per-case timeout in ms")
@@ -161,6 +163,25 @@ func cmdProbe(args []string) error {
 	}
 	if err := checkRuns(*runs); err != nil {
 		return err
+	}
+	if *timeout < 0 {
+		return fmt.Errorf("--timeout %d: must be >= 0", *timeout)
+	}
+	var envMap map[string]string
+	for _, e := range envs {
+		k, v, ok := strings.Cut(e, "=")
+		if !ok || k == "" {
+			return fmt.Errorf("--env %q: want KEY=VALUE", e)
+		}
+		if envMap == nil {
+			envMap = map[string]string{}
+		}
+		envMap[k] = v
+	}
+	for _, k := range unsetEnvs {
+		if k == "" || strings.Contains(k, "=") {
+			return fmt.Errorf("--unset-env %q: want a variable name", k)
+		}
 	}
 	command := pos[0]
 	if _, err := engine.Resolve(command); err != nil {
@@ -204,7 +225,13 @@ func cmdProbe(args []string) error {
 	if dir == "" {
 		dir = "behave-" + spec.Slug(filepath.Base(command))
 	}
-	sp, st, err := engine.Create(dir, command, *timeout, "behave "+version, cases, *runs)
+	sp, st, err := engine.Create(dir, command, cases, engine.CreateOptions{
+		TimeoutMS:  *timeout,
+		RecordedBy: "behave " + version,
+		Env:        envMap,
+		UnsetEnv:   unsetEnvs,
+		Runs:       *runs,
+	})
 	if err != nil {
 		return err
 	}

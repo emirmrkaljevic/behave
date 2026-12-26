@@ -131,7 +131,7 @@ func TestRecordRejectsBadRuns(t *testing.T) {
 			t.Fatalf("runs %d accepted", n)
 		}
 	}
-	if _, _, err := Create(filepath.Join(dir, "new"), "cat", 1000, "test", nil, -2); err == nil {
+	if _, _, err := Create(filepath.Join(dir, "new"), "cat", nil, CreateOptions{TimeoutMS: 1000, RecordedBy: "test", Runs: -2}); err == nil {
 		t.Fatal("Create accepted runs -2")
 	}
 }
@@ -341,5 +341,39 @@ func TestSpecWideEnvAndUnsetEnv(t *testing.T) {
 	}
 	if _, err := Record(bad, RecordOptions{Runs: 1}); err == nil {
 		t.Fatalf("expected error for invalid Meta.UnsetEnv")
+	}
+}
+
+func TestCreateWithEnvAndUnsetEnv(t *testing.T) {
+	dir := t.TempDir()
+	cmd := script(t, dir, "showenv", "printf 'X=%s TZ=%s\\n' \"${X-<unset>}\" \"${TZ-<unset>}\"\n")
+	badDir := filepath.Join(dir, "bad")
+	if _, _, err := Create(badDir, cmd, nil, CreateOptions{UnsetEnv: []string{"BAD=1"}, Runs: 1}); err == nil {
+		t.Fatal("expected error for invalid UnsetEnv")
+	}
+	if _, err := os.Stat(badDir); !os.IsNotExist(err) {
+		t.Fatalf("invalid Create left directory behind: err=%v", err)
+	}
+	specDir := filepath.Join(dir, "spec")
+	cases := []*spec.Case{{Name: "default", Args: []string{}}}
+	sp, st, err := Create(specDir, cmd, cases, CreateOptions{
+		TimeoutMS:  2000,
+		RecordedBy: "test",
+		Env:        map[string]string{"X": "hi"},
+		UnsetEnv:   []string{"TZ"},
+		Runs:       1,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.Recorded != 1 || sp.Meta.Env["X"] != "hi" || len(sp.Meta.UnsetEnv) != 1 || sp.Meta.UnsetEnv[0] != "TZ" {
+		t.Fatalf("unexpected spec/stats: meta=%+v st=%+v", sp.Meta, st)
+	}
+	loaded, err := spec.Load(specDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(loaded.Cases[0].Expect.Stdout.Bytes()); got != "X=hi TZ=<unset>\n" {
+		t.Fatalf("stdout = %q, want %q", got, "X=hi TZ=<unset>\n")
 	}
 }
