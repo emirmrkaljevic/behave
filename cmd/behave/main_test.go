@@ -431,3 +431,34 @@ func TestCmdAddNormalizeAndReplace(t *testing.T) {
 		t.Fatalf("stdout = %q, want %q", got, "id=N\n")
 	}
 }
+
+func TestCmdAddTimeout(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "spec")
+	s := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "sleep", TimeoutMS: 5000}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	if err := cmdAdd([]string{dir, "--timeout", "-1", "--", "0"}); err == nil {
+		t.Fatal("negative --timeout should fail")
+	}
+	if loaded, err := spec.Load(dir); err != nil || len(loaded.Cases) != 0 {
+		t.Fatalf("invalid add wrote cases: %d, err=%v", len(loaded.Cases), err)
+	}
+
+	if _, err := captureStdout(t, func() error {
+		return cmdAdd([]string{dir, "--name", "short timeout", "--timeout", "100", "--runs", "1", "--", "5"})
+	}); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := spec.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(loaded.Cases) != 1 {
+		t.Fatalf("got %d cases, want 1", len(loaded.Cases))
+	}
+	c := loaded.Cases[0]
+	if c.TimeoutMS != 100 || !c.Expect.TimedOut {
+		t.Fatalf("timeout_ms=%d timed_out=%v, want 100 and true", c.TimeoutMS, c.Expect.TimedOut)
+	}
+}

@@ -168,8 +168,9 @@ type AddIn struct {
 	Cwd       string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
 	Normalize []string          `json:"normalize,omitempty" jsonschema:"extra built-in normalizers for this case"`
 	Replace   []ReplaceRule     `json:"replace,omitempty" jsonschema:"extra regex replacements for this case"`
+	TimeoutMS int               `json:"timeout_ms,omitempty" jsonschema:"per-case timeout in milliseconds (0 uses spec default)"`
 	Tags      []string          `json:"tags,omitempty" jsonschema:"extra tags to attach to the case (manual is always included)"`
-	Runs     *int              `json:"runs,omitempty" jsonschema:"run the case this many times while recording, 1 to 50 (default 3); any difference marks it flaky, 1 turns the check off"`
+	Runs      *int              `json:"runs,omitempty" jsonschema:"run the case this many times while recording, 1 to 50 (default 3); any difference marks it flaky, 1 turns the check off"`
 }
 
 type CaseOut struct {
@@ -177,6 +178,7 @@ type CaseOut struct {
 	Name       string            `json:"name"`
 	Args       []string          `json:"args"`
 	Exit       int               `json:"exit"`
+	TimedOut   bool              `json:"timed_out,omitempty"`
 	Flaky      bool              `json:"flaky,omitempty"`
 	Unrecorded bool              `json:"unrecorded,omitempty"`
 	Stdout     string            `json:"stdout,omitempty"`
@@ -193,11 +195,14 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 	if err != nil {
 		return nil, CaseOut{}, err
 	}
+	if in.TimeoutMS < 0 {
+		return nil, CaseOut{}, fmt.Errorf("timeout_ms %d: must be >= 0", in.TimeoutMS)
+	}
 	s, err := spec.Load(in.Dir)
 	if err != nil {
 		return nil, CaseOut{}, err
 	}
-	c := &spec.Case{Name: in.Name, Args: append([]string{}, in.Args...), Env: in.Env, UnsetEnv: in.UnsetEnv, Files: in.Files, Modes: in.Modes, Mtimes: in.Mtimes, Cwd: in.Cwd, Normalize: in.Normalize, Tags: []string{"manual"}}
+	c := &spec.Case{Name: in.Name, Args: append([]string{}, in.Args...), Env: in.Env, UnsetEnv: in.UnsetEnv, Files: in.Files, Modes: in.Modes, Mtimes: in.Mtimes, Cwd: in.Cwd, Normalize: in.Normalize, TimeoutMS: in.TimeoutMS, Tags: []string{"manual"}}
 	for _, t := range in.Tags {
 		if t != "" && !has(c.Tags, t) {
 			c.Tags = append(c.Tags, t)
@@ -229,7 +234,7 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 	if _, err := engine.Record(s, engine.RecordOptions{OnlyMissing: true, Runs: runs}); err != nil {
 		return nil, CaseOut{}, err
 	}
-	return nil, CaseOut{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Exit: c.Expect.Exit, Flaky: c.Flaky,
+	return nil, CaseOut{File: filepath.Base(c.File), Name: c.Name, Args: c.Args, Exit: c.Expect.Exit, TimedOut: c.Expect.TimedOut, Flaky: c.Flaky,
 		Stdout: clip(c.Expect.Stdout.Bytes()), Stderr: clip(c.Expect.Stderr.Bytes()),
 		Files: clipFiles(c.Expect.Files), Removed: c.Expect.Removed, Modes: c.Expect.Modes, Mtimes: c.Expect.Mtimes, Links: c.Expect.Links}, nil
 }
