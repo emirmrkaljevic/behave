@@ -1,0 +1,12 @@
+name: multiple extra operands report first
+args:
+  - first
+  - second
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'first'
+    Try '$CMD --help' for more information.

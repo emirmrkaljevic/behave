@@ -1,0 +1,14 @@
+name: ignores HOSTTYPE environment variable
+args: []
+env:
+  HOSTTYPE: fake-host
+replace:
+  - pattern: (?m)^[A-Za-z0-9_.-]+$
+    with: ARCH
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ARCH
+  stderr: ""

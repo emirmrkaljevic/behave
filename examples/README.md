@@ -1998,21 +1998,21 @@ behave run examples/whoami
 ```
 
 Against uutils 0.12.0:
-## `tty/`: 32 recorded cases for GNU `tty`
+## `arch/`: 20 recorded cases for GNU `arch`
 
-Non-tty default output and exit status 1, `--`, `-s`/`--silent`/`--quiet` (including repeated `-s -s`, clustered `-ss`, combined flags, and unambiguous long prefixes), ignoring stdin and `cwd`, `POSIXLY_CORRECT` option parsing after operands, extra operands (single, multiple, empty, `-`, after `-s`, and after `--`), and unknown or argument-bearing options exiting 2.
+Machine architecture output with no arguments and `--`, ignoring stdin, `ARCH`/`HOSTTYPE` environment overrides, and `cwd`, extra operands (single, multiple, empty, `-`, and after `--`), unknown short and long options, and `POSIXLY_CORRECT` option parsing after operands. Per-case `replace` rules mask the host architecture name.
 Recorded with GNU coreutils 9.7.
 
 ```sh
-behave run examples/tty
-# tty vs tty: 32/32 passed, 0 failed, 0 skipped
+behave run examples/arch
+# arch vs arch: 20/20 passed, 0 failed, 0 skipped
 ```
 
 Against uutils 0.12.0:
 
 ```sh
-behave diff examples/tty --impl ./coreutils-0.12.0/tty
-# 15/32: fourteen stderr-only error wording differences, plus repeated -s/--silent/--quiet
-behave diff examples/tty --impl ./coreutils-0.12.0/tty --ignore-stderr
-# 29/32: uutils rejects repeated -s -s, clustered -ss, and combined -s --silent --quiet (exit 2)
+behave diff examples/arch --impl ./coreutils-0.12.0/arch
+# 7/20: all thirteen failures are stderr wording on extra operands and unknown options
+behave diff examples/arch --impl ./coreutils-0.12.0/arch --ignore-stderr
+# 20/20
 ```

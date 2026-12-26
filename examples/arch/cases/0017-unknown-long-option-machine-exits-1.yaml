@@ -1,0 +1,11 @@
+name: unknown long option --machine exits 1
+args:
+  - --machine
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--machine'
+    Try '$CMD --help' for more information.

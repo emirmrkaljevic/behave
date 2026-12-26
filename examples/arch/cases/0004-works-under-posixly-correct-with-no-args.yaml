@@ -1,0 +1,14 @@
+name: works under POSIXLY_CORRECT with no args
+args: []
+env:
+  POSIXLY_CORRECT: "1"
+replace:
+  - pattern: (?m)^[A-Za-z0-9_.-]+$
+    with: ARCH
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ARCH
+  stderr: ""

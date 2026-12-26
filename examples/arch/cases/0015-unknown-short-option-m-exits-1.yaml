@@ -1,0 +1,11 @@
+name: unknown short option -m exits 1
+args:
+  - -m
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'm'
+    Try '$CMD --help' for more information.

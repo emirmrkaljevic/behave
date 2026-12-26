@@ -1,0 +1,14 @@
+name: ignores ARCH environment variable
+args: []
+env:
+  ARCH: fake-arch
+replace:
+  - pattern: (?m)^[A-Za-z0-9_.-]+$
+    with: ARCH
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ARCH
+  stderr: ""

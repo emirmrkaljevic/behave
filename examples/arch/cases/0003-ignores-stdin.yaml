@@ -1,0 +1,14 @@
+name: ignores stdin
+args: []
+stdin: |
+  ignored
+replace:
+  - pattern: (?m)^[A-Za-z0-9_.-]+$
+    with: ARCH
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ARCH
+  stderr: ""
