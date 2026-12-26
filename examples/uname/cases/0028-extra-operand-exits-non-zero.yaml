@@ -1,0 +1,11 @@
+name: extra operand exits non-zero
+args:
+  - foo
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'foo'
+    Try '$CMD --help' for more information.

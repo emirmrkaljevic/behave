@@ -1,0 +1,13 @@
+name: -i prints hardware platform
+args:
+  - -i
+replace:
+  - pattern: (?m)^(unknown|x86_64|aarch64|arm64)$
+    with: PLATFORM
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    PLATFORM
+  stderr: ""

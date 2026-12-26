@@ -1,0 +1,13 @@
+name: -m prints machine hardware name
+args:
+  - -m
+replace:
+  - pattern: (?m)^(x86_64|aarch64|arm64)$
+    with: ARCH
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ARCH
+  stderr: ""

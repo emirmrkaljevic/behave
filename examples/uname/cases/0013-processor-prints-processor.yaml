@@ -1,0 +1,13 @@
+name: --processor prints processor
+args:
+  - --processor
+replace:
+  - pattern: (?m)^(unknown|x86_64|aarch64|arm64)$
+    with: PROC
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    PROC
+  stderr: ""

@@ -1,0 +1,13 @@
+name: -r prints kernel release
+args:
+  - -r
+replace:
+  - pattern: (?m)^[0-9]+\.[0-9]+[^[:space:]]*$
+    with: RELEASE
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    RELEASE
+  stderr: ""

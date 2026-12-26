@@ -1,0 +1,13 @@
+name: combined -sm follows canonical field order
+args:
+  - -sm
+replace:
+  - pattern: (?m)^Linux (x86_64|aarch64|arm64)$
+    with: Linux ARCH
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Linux ARCH
+  stderr: ""

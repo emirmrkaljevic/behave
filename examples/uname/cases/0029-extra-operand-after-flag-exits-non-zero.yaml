@@ -1,0 +1,12 @@
+name: extra operand after flag exits non-zero
+args:
+  - -s
+  - foo
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'foo'
+    Try '$CMD --help' for more information.

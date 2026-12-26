@@ -1,0 +1,11 @@
+name: repeated -s -s prints field once
+args:
+  - -s
+  - -s
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Linux
+  stderr: ""

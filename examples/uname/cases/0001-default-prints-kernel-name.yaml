@@ -1,0 +1,9 @@
+name: default prints kernel name
+args: []
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Linux
+  stderr: ""

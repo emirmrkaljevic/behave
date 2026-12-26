@@ -1,0 +1,10 @@
+name: --operating-system prints operating system
+args:
+  - --operating-system
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    GNU/Linux
+  stderr: ""

@@ -1929,3 +1929,22 @@ behave diff examples/nohup --impl ./coreutils-0.12.0/nohup
 behave diff examples/nohup --impl ./coreutils-0.12.0/nohup --ignore-stderr
 # 27/27
 ```
+
+## `uname/`: 31 recorded cases for GNU `uname`
+
+Default kernel name, individual short and long flags (`-s`/`--kernel-name`, `-n`/`--nodename`, `-r`/`--kernel-release`, `-v`/`--kernel-version`, `-m`/`--machine`, `-p`/`--processor`, `-i`/`--hardware-platform`, `-o`/`--operating-system`, `-a`/`--all`), canonical field ordering for combined flags (`-sm`, `-ms`, `-sro`, `-sn`), repeated flags (`-s -s`), `--`, stdin ignored, extra operands, and unknown options. Per-case `replace` rules mask host-specific values.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/uname
+# uname vs uname: 31/31 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/uname --impl ./coreutils-0.12.0/uname
+# 26/31: four stderr wording errors, plus uutils rejects repeated -s -s (exit 1)
+behave diff examples/uname --impl ./coreutils-0.12.0/uname --ignore-stderr
+# 30/31: remaining miss is repeated -s -s
+```

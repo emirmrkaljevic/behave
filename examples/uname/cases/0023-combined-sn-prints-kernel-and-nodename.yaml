@@ -1,0 +1,12 @@
+name: combined -sn prints kernel and nodename
+args:
+  - -sn
+replace:
+  - pattern: (?m)^Linux [^ ]+$
+    with: Linux HOST
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "Linux HOST"
+  stderr: ""

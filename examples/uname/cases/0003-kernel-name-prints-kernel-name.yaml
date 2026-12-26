@@ -1,0 +1,10 @@
+name: --kernel-name prints kernel name
+args:
+  - --kernel-name
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Linux
+  stderr: ""

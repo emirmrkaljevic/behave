@@ -1,0 +1,13 @@
+name: -v prints kernel version
+args:
+  - -v
+replace:
+  - pattern: (?m)^#.+$
+    with: VERSION
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    VERSION
+  stderr: ""

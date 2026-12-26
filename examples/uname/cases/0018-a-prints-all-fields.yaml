@@ -1,0 +1,13 @@
+name: -a prints all fields
+args:
+  - -a
+replace:
+  - pattern: '(?m)^Linux [^ ]+ [0-9]+\.[0-9]+[^ ]* #.+ (x86_64|aarch64|arm64)( (x86_64|aarch64|arm64|unknown))* GNU/Linux$'
+    with: Linux HOST RELEASE VERSION ARCH GNU/Linux
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Linux HOST RELEASE VERSION ARCH GNU/Linux
+  stderr: ""

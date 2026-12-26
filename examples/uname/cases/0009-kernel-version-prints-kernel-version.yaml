@@ -1,0 +1,13 @@
+name: --kernel-version prints kernel version
+args:
+  - --kernel-version
+replace:
+  - pattern: (?m)^#.+$
+    with: VERSION
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    VERSION
+  stderr: ""

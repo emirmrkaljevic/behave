@@ -1,0 +1,13 @@
+name: -n prints nodename
+args:
+  - -n
+replace:
+  - pattern: (?m)^.+$
+    with: HOST
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    HOST
+  stderr: ""

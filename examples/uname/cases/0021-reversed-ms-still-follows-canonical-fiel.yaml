@@ -1,0 +1,13 @@
+name: reversed -ms still follows canonical field order
+args:
+  - -ms
+replace:
+  - pattern: (?m)^Linux (x86_64|aarch64|arm64)$
+    with: Linux ARCH
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Linux ARCH
+  stderr: ""
