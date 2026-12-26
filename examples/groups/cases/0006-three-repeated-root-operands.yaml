@@ -1,0 +1,14 @@
+name: three repeated root operands
+args:
+  - root
+  - root
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    root : root
+    root : root
+    root : root
+  stderr: ""

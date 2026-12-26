@@ -1,0 +1,12 @@
+name: repeated user root root
+args:
+  - root
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    root : root
+    root : root
+  stderr: ""

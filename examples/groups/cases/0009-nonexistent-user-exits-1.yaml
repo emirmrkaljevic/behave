@@ -1,0 +1,10 @@
+name: nonexistent user exits 1
+args:
+  - nosuchuser_behave_test
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: 'nosuchuser_behave_test': no such user

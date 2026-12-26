@@ -1,0 +1,11 @@
+name: double dash then empty operand
+args:
+  - --
+  - ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: '': no such user

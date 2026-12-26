@@ -1,0 +1,10 @@
+name: single dash treated as username
+args:
+  - '-'
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: '-': no such user

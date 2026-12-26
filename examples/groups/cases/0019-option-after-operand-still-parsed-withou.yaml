@@ -1,0 +1,12 @@
+name: option after operand still parsed without POSIXLY_CORRECT
+args:
+  - root
+  - -Z
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'Z'
+    Try '$CMD --help' for more information.

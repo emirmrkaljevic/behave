@@ -1948,3 +1948,22 @@ behave diff examples/uname --impl ./coreutils-0.12.0/uname
 behave diff examples/uname --impl ./coreutils-0.12.0/uname --ignore-stderr
 # 30/31: remaining miss is repeated -s -s
 ```
+
+## `groups/`: 22 recorded cases for GNU `groups`
+
+Current user groups (no args and `--`), single and repeated user operands (`root`), nonexistent users mixed with valid users, empty string and `-` usernames, numeric `0` treated as username rather than UID, `--` before dash-prefixed operands, unknown options, and `POSIXLY_CORRECT` option parsing after operands. Per-case `replace` rules mask the current user's group list.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/groups
+# groups vs groups: 22/22 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/groups --impl ./coreutils-0.12.0/groups
+# 17/22: three stderr-only option errors, plus numeric UID lookup (groups 0) and POSIXLY_CORRECT
+behave diff examples/groups --impl ./coreutils-0.12.0/groups --ignore-stderr
+# 20/22: uutils accepts numeric UID 0 (exits 0) and parses -Z as a flag under POSIXLY_CORRECT
+```

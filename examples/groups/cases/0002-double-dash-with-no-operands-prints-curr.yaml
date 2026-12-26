@@ -1,0 +1,13 @@
+name: double dash with no operands prints current user groups
+args:
+  - --
+replace:
+  - pattern: (?m)^.+$
+    with: GROUPS
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    GROUPS
+  stderr: ""

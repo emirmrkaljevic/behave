@@ -1,0 +1,11 @@
+name: double dash treats dash-prefixed operand as username
+args:
+  - --
+  - -x
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: '-x': no such user

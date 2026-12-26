@@ -1,0 +1,10 @@
+name: empty string username exits 1
+args:
+  - ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: '': no such user

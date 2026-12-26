@@ -1,0 +1,11 @@
+name: double dash treats --help as username
+args:
+  - --
+  - --help
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: '--help': no such user

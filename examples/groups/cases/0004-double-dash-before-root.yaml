@@ -1,0 +1,11 @@
+name: double dash before root
+args:
+  - --
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    root : root
+  stderr: ""

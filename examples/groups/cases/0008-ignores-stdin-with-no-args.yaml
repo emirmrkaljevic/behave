@@ -1,0 +1,14 @@
+name: ignores stdin with no args
+args: []
+stdin: |
+  hello
+replace:
+  - pattern: (?m)^.+$
+    with: GROUPS
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    GROUPS
+  stderr: ""

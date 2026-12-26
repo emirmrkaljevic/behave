@@ -1,0 +1,14 @@
+name: option after operand treated as username with POSIXLY_CORRECT
+args:
+  - root
+  - -Z
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    root : root
+  stderr: |
+    $CMD: '-Z': no such user

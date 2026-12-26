@@ -1,0 +1,12 @@
+name: nonexistent user then valid user prints valid and exits 1
+args:
+  - nosuchuser_behave_test
+  - root
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    root : root
+  stderr: |
+    $CMD: 'nosuchuser_behave_test': no such user

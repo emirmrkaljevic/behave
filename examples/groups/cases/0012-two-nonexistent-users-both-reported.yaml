@@ -1,0 +1,12 @@
+name: two nonexistent users both reported
+args:
+  - nosuch1_behave
+  - nosuch2_behave
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: 'nosuch1_behave': no such user
+    $CMD: 'nosuch2_behave': no such user
