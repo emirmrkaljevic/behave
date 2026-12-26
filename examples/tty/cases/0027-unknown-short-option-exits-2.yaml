@@ -1,0 +1,11 @@
+name: unknown short option exits 2
+args:
+  - -z
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'z'
+    Try '$CMD --help' for more information.

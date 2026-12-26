@@ -1,0 +1,11 @@
+name: ignores stdin content
+args: []
+stdin: |
+  hello world
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    not a $CMD
+  stderr: ""

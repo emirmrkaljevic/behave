@@ -1,0 +1,11 @@
+name: --silent with unexpected argument exits 2
+args:
+  - --silent=1
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: option '--silent' doesn't allow an argument
+    Try '$CMD --help' for more information.

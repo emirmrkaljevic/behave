@@ -1,0 +1,10 @@
+name: -s before double dash with no operands
+args:
+  - -s
+  - --
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,9 @@
+name: unambiguous single-letter long prefix --q
+args:
+  - --q
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

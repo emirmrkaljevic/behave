@@ -1,0 +1,11 @@
+name: works under POSIXLY_CORRECT with no args
+args: []
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    not a $CMD
+  stderr: ""

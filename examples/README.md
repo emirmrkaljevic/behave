@@ -1998,10 +1998,21 @@ behave run examples/whoami
 ```
 
 Against uutils 0.12.0:
+## `tty/`: 32 recorded cases for GNU `tty`
+
+Non-tty default output and exit status 1, `--`, `-s`/`--silent`/`--quiet` (including repeated `-s -s`, clustered `-ss`, combined flags, and unambiguous long prefixes), ignoring stdin and `cwd`, `POSIXLY_CORRECT` option parsing after operands, extra operands (single, multiple, empty, `-`, after `-s`, and after `--`), and unknown or argument-bearing options exiting 2.
+Recorded with GNU coreutils 9.7.
 
 ```sh
-behave diff examples/whoami --impl ./coreutils-0.12.0/whoami
-# 8/20: all twelve failures are stderr wording on extra operands and unknown options
-behave diff examples/whoami --impl ./coreutils-0.12.0/whoami --ignore-stderr
-# 20/20
+behave run examples/tty
+# tty vs tty: 32/32 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/tty --impl ./coreutils-0.12.0/tty
+# 15/32: fourteen stderr-only error wording differences, plus repeated -s/--silent/--quiet
+behave diff examples/tty --impl ./coreutils-0.12.0/tty --ignore-stderr
+# 29/32: uutils rejects repeated -s -s, clustered -ss, and combined -s --silent --quiet (exit 2)
 ```

@@ -1,0 +1,9 @@
+name: --quiet prints nothing and exits 1
+args:
+  - --quiet
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

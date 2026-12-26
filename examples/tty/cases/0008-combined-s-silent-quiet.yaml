@@ -1,0 +1,11 @@
+name: combined -s --silent --quiet
+args:
+  - -s
+  - --silent
+  - --quiet
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

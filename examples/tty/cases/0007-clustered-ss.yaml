@@ -1,0 +1,9 @@
+name: clustered -ss
+args:
+  - -ss
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

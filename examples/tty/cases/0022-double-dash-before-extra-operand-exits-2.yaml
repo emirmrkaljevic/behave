@@ -1,0 +1,12 @@
+name: double dash before extra operand exits 2
+args:
+  - --
+  - extra
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'extra'
+    Try '$CMD --help' for more information.

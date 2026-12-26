@@ -1,0 +1,9 @@
+name: unambiguous long prefix --qui
+args:
+  - --qui
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

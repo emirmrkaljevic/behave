@@ -1,0 +1,9 @@
+name: unambiguous long prefix --sil
+args:
+  - --sil
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,11 @@
+name: works under POSIXLY_CORRECT with -s
+args:
+  - -s
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

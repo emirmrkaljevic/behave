@@ -1,0 +1,9 @@
+name: -s prints nothing and exits 1
+args:
+  - -s
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

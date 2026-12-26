@@ -1,0 +1,9 @@
+name: no arguments prints not a tty and exits 1
+args: []
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    not a $CMD
+  stderr: ""

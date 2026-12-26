@@ -1,0 +1,12 @@
+name: -s with extra operand still exits 2
+args:
+  - -s
+  - extra
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'extra'
+    Try '$CMD --help' for more information.

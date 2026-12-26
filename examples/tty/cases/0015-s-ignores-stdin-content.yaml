@@ -1,0 +1,11 @@
+name: -s ignores stdin content
+args:
+  - -s
+stdin: |
+  hello world
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

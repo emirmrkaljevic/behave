@@ -1,0 +1,10 @@
+name: repeated -s -s
+args:
+  - -s
+  - -s
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

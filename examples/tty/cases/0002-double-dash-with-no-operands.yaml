@@ -1,0 +1,10 @@
+name: double dash with no operands
+args:
+  - --
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    not a $CMD
+  stderr: ""
