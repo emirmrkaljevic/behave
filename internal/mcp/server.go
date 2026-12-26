@@ -14,6 +14,7 @@ import (
 
 	"github.com/emirmrkaljevic/behave/internal/diff"
 	"github.com/emirmrkaljevic/behave/internal/engine"
+	"github.com/emirmrkaljevic/behave/internal/normalize"
 	"github.com/emirmrkaljevic/behave/internal/probe"
 	"github.com/emirmrkaljevic/behave/internal/runner"
 	"github.com/emirmrkaljevic/behave/internal/spec"
@@ -149,6 +150,11 @@ func probeTool(version string) mcp.ToolHandlerFor[ProbeIn, ProbeOut] {
 	}
 }
 
+type ReplaceRule struct {
+	Pattern string `json:"pattern" jsonschema:"regular expression pattern"`
+	With    string `json:"with" jsonschema:"replacement text"`
+}
+
 type AddIn struct {
 	Dir      string            `json:"dir" jsonschema:"spec directory"`
 	Name     string            `json:"name,omitempty" jsonschema:"short description of the case"`
@@ -159,8 +165,10 @@ type AddIn struct {
 	Files    map[string]string `json:"files,omitempty" jsonschema:"input files, name to content"`
 	Modes    map[string]string `json:"modes,omitempty" jsonschema:"initial octal modes for input files or directories, path to octal"`
 	Mtimes   map[string]string `json:"mtimes,omitempty" jsonschema:"initial modification times for input files or directories, path to RFC3339 timestamp"`
-	Cwd      string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
-	Tags     []string          `json:"tags,omitempty" jsonschema:"extra tags to attach to the case (manual is always included)"`
+	Cwd       string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
+	Normalize []string          `json:"normalize,omitempty" jsonschema:"extra built-in normalizers for this case"`
+	Replace   []ReplaceRule     `json:"replace,omitempty" jsonschema:"extra regex replacements for this case"`
+	Tags      []string          `json:"tags,omitempty" jsonschema:"extra tags to attach to the case (manual is always included)"`
 	Runs     *int              `json:"runs,omitempty" jsonschema:"run the case this many times while recording, 1 to 50 (default 3); any difference marks it flaky, 1 turns the check off"`
 }
 
@@ -189,7 +197,7 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 	if err != nil {
 		return nil, CaseOut{}, err
 	}
-	c := &spec.Case{Name: in.Name, Args: append([]string{}, in.Args...), Env: in.Env, UnsetEnv: in.UnsetEnv, Files: in.Files, Modes: in.Modes, Mtimes: in.Mtimes, Cwd: in.Cwd, Tags: []string{"manual"}}
+	c := &spec.Case{Name: in.Name, Args: append([]string{}, in.Args...), Env: in.Env, UnsetEnv: in.UnsetEnv, Files: in.Files, Modes: in.Modes, Mtimes: in.Mtimes, Cwd: in.Cwd, Normalize: in.Normalize, Tags: []string{"manual"}}
 	for _, t := range in.Tags {
 		if t != "" && !has(c.Tags, t) {
 			c.Tags = append(c.Tags, t)
@@ -205,6 +213,15 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 		if k == "" || strings.Contains(k, "=") {
 			return nil, CaseOut{}, fmt.Errorf("unset_env: invalid variable name %q", k)
 		}
+	}
+	for _, r := range in.Replace {
+		if r.Pattern == "" {
+			return nil, CaseOut{}, errors.New("replace: pattern is required")
+		}
+		c.Replace = append(c.Replace, spec.Rule{Pattern: r.Pattern, With: r.With})
+	}
+	if _, err := normalize.New(c.Normalize, c.Replace); err != nil {
+		return nil, CaseOut{}, err
 	}
 	if err := s.SaveCase(c); err != nil {
 		return nil, CaseOut{}, err

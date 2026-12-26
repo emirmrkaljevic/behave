@@ -381,3 +381,53 @@ func TestCmdAddUnsetEnv(t *testing.T) {
 		t.Fatalf("unset_env %v exit %d", c.UnsetEnv, c.Expect.Exit)
 	}
 }
+
+func TestCmdAddNormalizeAndReplace(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "spec")
+	s := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "printf", TimeoutMS: 5000}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	for _, args := range [][]string{
+		{dir, "--normalize", "nosuch", "--", "hi"},
+		{dir, "--replace", "noarrow", "--", "hi"},
+		{dir, "--replace", "=>val", "--", "hi"},
+		{dir, "--replace", "[unclosed=>x", "--", "hi"},
+	} {
+		if err := cmdAdd(args); err == nil {
+			t.Fatalf("cmdAdd(%v) should fail", args)
+		}
+	}
+	if loaded, err := spec.Load(dir); err != nil || len(loaded.Cases) != 0 {
+		t.Fatalf("invalid add wrote cases: %d, err=%v", len(loaded.Cases), err)
+	}
+
+	if _, err := captureStdout(t, func() error {
+		return cmdAdd([]string{
+			dir,
+			"--name", "norm replace",
+			"--normalize", "trailspace",
+			"--replace", "id=[0-9]+=>id=N",
+			"--", "id=42   \n",
+		})
+	}); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := spec.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(loaded.Cases) != 1 {
+		t.Fatalf("got %d cases, want 1", len(loaded.Cases))
+	}
+	c := loaded.Cases[0]
+	if !reflect.DeepEqual(c.Normalize, []string{"trailspace"}) {
+		t.Fatalf("normalize = %v", c.Normalize)
+	}
+	if !reflect.DeepEqual(c.Replace, []spec.Rule{{Pattern: "id=[0-9]+", With: "id=N"}}) {
+		t.Fatalf("replace = %+v", c.Replace)
+	}
+	if got := string(c.Expect.Stdout.Bytes()); got != "id=N\n" {
+		t.Fatalf("stdout = %q, want %q", got, "id=N\n")
+	}
+}

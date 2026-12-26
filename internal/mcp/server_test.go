@@ -305,3 +305,48 @@ func TestDiffTagsNormalizerFixesAndListFilters(t *testing.T) {
 		t.Fatalf("diff normalizer_fixes: %+v", uuidDiff)
 	}
 }
+
+func TestAddCaseNormalizeAndReplace(t *testing.T) {
+	ctx := context.Background()
+	st, ct := mcp.NewInMemoryTransports()
+	if _, err := NewServer("test").Connect(ctx, st, nil); err != nil {
+		t.Fatal(err)
+	}
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "t", Version: "0"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cs.Close()
+
+	dir := t.TempDir()
+	sp := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "printf", TimeoutMS: 5000}}
+	if err := sp.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, bad := range []map[string]any{
+		{"dir": dir, "args": []string{"hi"}, "normalize": []string{"nosuch"}},
+		{"dir": dir, "args": []string{"hi"}, "replace": []map[string]string{{"pattern": "", "with": "x"}}},
+		{"dir": dir, "args": []string{"hi"}, "replace": []map[string]string{{"pattern": "[bad", "with": "x"}}},
+	} {
+		res, err := cs.CallTool(ctx, &mcp.CallToolParams{Name: "behave_add_case", Arguments: bad})
+		if err == nil && !res.IsError {
+			t.Fatalf("expected error for %v", bad)
+		}
+	}
+	if loaded, err := spec.Load(dir); err != nil || len(loaded.Cases) != 0 {
+		t.Fatalf("invalid add wrote cases: %d, err=%v", len(loaded.Cases), err)
+	}
+
+	var added CaseOut
+	call(t, cs, "behave_add_case", map[string]any{
+		"dir":       dir,
+		"name":      "norm replace",
+		"args":      []string{"v=123   \n"},
+		"normalize": []string{"trailspace"},
+		"replace":   []map[string]string{{"pattern": "v=[0-9]+", "with": "v=N"}},
+	}, &added)
+	if added.Exit != 0 || added.Stdout != "v=N\n" {
+		t.Fatalf("add with normalize/replace: %+v", added)
+	}
+}
