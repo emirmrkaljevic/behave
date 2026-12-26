@@ -1,0 +1,11 @@
+name: short -f on nonexistent file
+args:
+  - -f
+  - missing.txt
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: error opening 'missing.txt': No such file or directory

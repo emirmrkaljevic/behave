@@ -1,0 +1,13 @@
+name: long --file-system on regular file
+args:
+  - --file-system
+  - a.txt
+files:
+  a.txt: |
+    fs
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

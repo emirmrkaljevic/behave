@@ -1,0 +1,13 @@
+name: symlink to file
+args:
+  - link
+files:
+  a.txt: |
+    hello
+  link: '[symlink -> a.txt]'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

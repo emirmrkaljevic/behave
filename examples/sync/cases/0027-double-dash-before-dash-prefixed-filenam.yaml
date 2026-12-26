@@ -1,0 +1,13 @@
+name: double dash before dash-prefixed filename
+args:
+  - --
+  - -d
+files:
+  -d: |
+    dash
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

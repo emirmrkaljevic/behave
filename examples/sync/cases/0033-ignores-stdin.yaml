@@ -1,0 +1,14 @@
+name: ignores stdin
+args:
+  - a.txt
+stdin: |
+  unused input
+files:
+  a.txt: |
+    ok
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

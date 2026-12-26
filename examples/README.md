@@ -1967,3 +1967,22 @@ behave diff examples/groups --impl ./coreutils-0.12.0/groups
 behave diff examples/groups --impl ./coreutils-0.12.0/groups --ignore-stderr
 # 20/22: uutils accepts numeric UID 0 (exits 0) and parses -Z as a flag under POSIXLY_CORRECT
 ```
+
+## `sync/`: 33 recorded cases for GNU `sync`
+
+Regular and empty files, multiple operands, directories, symlinks, broken symlinks, nonexistent and empty paths, mixed valid and missing operands, `-d`/`--data` (including missing operand error and directory sync), `-f`/`--file-system`, conflicting `-d -f` / `-df`, repeated `-d -d` and `-f -f`, `--` before dash-prefixed names, `cwd`, read-only files, unknown options, and `POSIXLY_CORRECT` option parsing after operands.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/sync
+# sync vs sync: 33/33 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/sync --impl ./coreutils-0.12.0/sync
+# 26/33: four stderr-only option errors, plus repeated -d/-f and POSIXLY_CORRECT
+behave diff examples/sync --impl ./coreutils-0.12.0/sync --ignore-stderr
+# 30/33: uutils rejects repeated -d -d and -f -f (exit 1) and parses -d after an operand under POSIXLY_CORRECT
+```

@@ -1,0 +1,10 @@
+name: empty path exits 1
+args:
+  - ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: error opening '': No such file or directory

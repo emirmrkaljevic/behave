@@ -1,0 +1,13 @@
+name: short -f on regular file
+args:
+  - -f
+  - a.txt
+files:
+  a.txt: |
+    fs
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

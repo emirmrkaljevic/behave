@@ -1,0 +1,14 @@
+name: repeated -f -f on file
+args:
+  - -f
+  - -f
+  - a.txt
+files:
+  a.txt: |
+    x
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

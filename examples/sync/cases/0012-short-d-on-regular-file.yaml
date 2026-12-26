@@ -1,0 +1,13 @@
+name: short -d on regular file
+args:
+  - -d
+  - a.txt
+files:
+  a.txt: |
+    data
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

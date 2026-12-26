@@ -1,0 +1,11 @@
+name: directory operand
+args:
+  - sub
+files:
+  sub/: '[dir]'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

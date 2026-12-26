@@ -1,0 +1,16 @@
+name: read-only file succeeds
+args:
+  - ro.txt
+files:
+  ro.txt: |
+    readonly
+modes:
+  ro.txt: "0444"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
+  modes:
+    ro.txt: "0444"

@@ -1,0 +1,16 @@
+name: POSIXLY_CORRECT treats -d after operand as filename
+args:
+  - a.txt
+  - -d
+env:
+  POSIXLY_CORRECT: "1"
+files:
+  a.txt: |
+    ok
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: error opening '-d': No such file or directory

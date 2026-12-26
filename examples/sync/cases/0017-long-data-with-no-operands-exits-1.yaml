@@ -1,0 +1,10 @@
+name: long --data with no operands exits 1
+args:
+  - --data
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: --data needs at least one argument

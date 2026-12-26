@@ -1,0 +1,12 @@
+name: short -d on directory
+args:
+  - -d
+  - sub
+files:
+  sub/: '[dir]'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

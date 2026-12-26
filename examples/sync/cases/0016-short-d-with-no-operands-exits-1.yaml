@@ -1,0 +1,10 @@
+name: short -d with no operands exits 1
+args:
+  - -d
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: --data needs at least one argument

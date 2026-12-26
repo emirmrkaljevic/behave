@@ -1,0 +1,14 @@
+name: file in subdirectory with cwd
+args:
+  - -d
+  - a.txt
+files:
+  sub/a.txt: |
+    hi
+cwd: sub
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

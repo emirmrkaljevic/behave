@@ -1,0 +1,13 @@
+name: long --data on regular file
+args:
+  - --data
+  - a.txt
+files:
+  a.txt: |
+    data
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

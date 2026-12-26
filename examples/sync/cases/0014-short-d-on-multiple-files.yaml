@@ -1,0 +1,16 @@
+name: short -d on multiple files
+args:
+  - -d
+  - a.txt
+  - b.txt
+files:
+  a.txt: |
+    1
+  b.txt: |
+    2
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

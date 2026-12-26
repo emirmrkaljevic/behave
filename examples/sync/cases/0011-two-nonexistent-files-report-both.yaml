@@ -1,0 +1,12 @@
+name: two nonexistent files report both
+args:
+  - miss1
+  - miss2
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: error opening 'miss1': No such file or directory
+    $CMD: error opening 'miss2': No such file or directory

@@ -1,0 +1,15 @@
+name: both -d and -f exits 1
+args:
+  - -d
+  - -f
+  - a.txt
+files:
+  a.txt: |
+    x
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot specify both --data and --file-system

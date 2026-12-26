@@ -1,0 +1,14 @@
+name: valid file then nonexistent file
+args:
+  - a.txt
+  - missing.txt
+files:
+  a.txt: |
+    ok
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: error opening 'missing.txt': No such file or directory
