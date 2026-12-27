@@ -1,0 +1,10 @@
+name: numeric operands are ignored
+args:
+  - "0"
+  - "1"
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

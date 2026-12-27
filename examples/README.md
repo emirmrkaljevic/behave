@@ -2081,3 +2081,22 @@ behave diff examples/false --impl ./coreutils-0.12.0/false
 behave diff examples/false --impl ./coreutils-0.12.0/false --ignore-stderr
 # 20/20
 ```
+
+## `true/`: 20 recorded cases for GNU `true`
+
+Exit status 0 with no output for no arguments, `--`, stdin, `cwd`, and any operands, including dash-prefixed, empty, `-`, numeric, and `--help`/`--version` after `--`. `--h`, `--help` with an extra operand, and `--help` after an operand are ignored as well and print nothing. The cases mirror `false/` so the two can be compared side by side.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/true
+# true vs true: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/true --impl ./coreutils-0.12.0/true
+# 20/20
+behave diff examples/true --impl ./coreutils-0.12.0/true --ignore-stderr
+# 20/20
+```

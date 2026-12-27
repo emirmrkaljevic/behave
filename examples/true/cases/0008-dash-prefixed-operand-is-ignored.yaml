@@ -1,0 +1,9 @@
+name: dash-prefixed operand is ignored
+args:
+  - -x
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

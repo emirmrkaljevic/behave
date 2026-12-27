@@ -1,0 +1,11 @@
+name: ignores cwd and exits 0
+args: []
+files:
+  sub/: '[dir]'
+cwd: sub
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

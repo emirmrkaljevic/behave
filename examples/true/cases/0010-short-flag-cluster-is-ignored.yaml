@@ -1,0 +1,9 @@
+name: short flag cluster is ignored
+args:
+  - -ab
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

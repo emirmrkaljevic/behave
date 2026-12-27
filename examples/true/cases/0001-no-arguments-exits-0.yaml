@@ -1,0 +1,8 @@
+name: no arguments exits 0
+args: []
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

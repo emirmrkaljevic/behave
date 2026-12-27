@@ -1,0 +1,9 @@
+name: empty string operand is ignored
+args:
+  - ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

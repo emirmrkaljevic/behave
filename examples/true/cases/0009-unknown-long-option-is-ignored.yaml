@@ -1,0 +1,9 @@
+name: unknown long option is ignored
+args:
+  - --no-such-flag
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
