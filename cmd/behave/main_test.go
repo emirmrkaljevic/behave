@@ -500,3 +500,60 @@ func TestCmdProbeEnvAndUnsetEnv(t *testing.T) {
 		t.Fatalf("expected at least one case observing FOO=bar TZ=<unset>")
 	}
 }
+
+func TestCmdProbeNormalizeAndReplace(t *testing.T) {
+	dir := t.TempDir()
+	bin := filepath.Join(dir, "ids")
+	body := "#!/bin/sh\nif [ \"$1\" = \"--help\" ]; then echo 'usage: ids'; exit 0; fi\nprintf 'id=42   \\n'\n"
+	if err := os.WriteFile(bin, []byte(body), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	specDir := filepath.Join(dir, "spec")
+	for _, bad := range [][]string{
+		{bin, "--out", specDir, "--normalize", "nosuch", "--runs", "1"},
+		{bin, "--out", specDir, "--replace", "noarrow", "--runs", "1"},
+		{bin, "--out", specDir, "--replace", "=>x", "--runs", "1"},
+		{bin, "--out", specDir, "--replace", "[unclosed=>x", "--runs", "1"},
+	} {
+		if err := cmdProbe(bad); err == nil {
+			t.Fatalf("cmdProbe(%v) should fail", bad)
+		}
+	}
+	if _, err := os.Stat(specDir); !os.IsNotExist(err) {
+		t.Fatalf("invalid probe wrote a spec: err=%v", err)
+	}
+	if _, err := captureStdout(t, func() error {
+		return cmdProbe([]string{bin, "--out", specDir, "--normalize", "trailspace", "--replace", "id=[0-9]+=>id=N", "--no-file-input", "--max", "2", "--runs", "1"})
+	}); err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := spec.Load(specDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !contains(loaded.Meta.Normalize, "trailspace") || !contains(loaded.Meta.Normalize, "timestamp") {
+		t.Fatalf("normalize = %v", loaded.Meta.Normalize)
+	}
+	if !reflect.DeepEqual(loaded.Meta.Replace, []spec.Rule{{Pattern: "id=[0-9]+", With: "id=N"}}) {
+		t.Fatalf("replace = %+v", loaded.Meta.Replace)
+	}
+	if len(loaded.Cases) == 0 {
+		t.Fatal("no cases recorded")
+	}
+	found := false
+	for _, c := range loaded.Cases {
+		if c.Expect == nil {
+			continue
+		}
+		got := string(c.Expect.Stdout.Bytes())
+		if strings.Contains(got, "id=42") {
+			t.Fatalf("case %s stdout = %q, replace rule was not applied", c.Name, got)
+		}
+		if got == "id=N\n" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("expected a case recorded as id=N")
+	}
+}

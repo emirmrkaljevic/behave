@@ -94,14 +94,16 @@ func execTool(_ context.Context, _ *mcp.CallToolRequest, in ExecIn) (*mcp.CallTo
 }
 
 type ProbeIn struct {
-	Command   string   `json:"command" jsonschema:"program to probe"`
-	Dir       string   `json:"dir" jsonschema:"spec directory to create"`
-	Args      []string `json:"args,omitempty" jsonschema:"positional argument samples, e.g. jq filters"`
-	Inputs    string   `json:"inputs,omitempty" jsonschema:"stdin samples: text, json, both or auto (default)"`
-	SkipFlags []string `json:"skip_flags,omitempty" jsonschema:"flags never to use"`
-	Max       int      `json:"max,omitempty" jsonschema:"maximum number of cases (default 500)"`
+	Command   string            `json:"command" jsonschema:"program to probe"`
+	Dir       string            `json:"dir" jsonschema:"spec directory to create"`
+	Args      []string          `json:"args,omitempty" jsonschema:"positional argument samples, e.g. jq filters"`
+	Inputs    string            `json:"inputs,omitempty" jsonschema:"stdin samples: text, json, both or auto (default)"`
+	SkipFlags []string          `json:"skip_flags,omitempty" jsonschema:"flags never to use"`
+	Max       int               `json:"max,omitempty" jsonschema:"maximum number of cases (default 500)"`
 	Env       map[string]string `json:"env,omitempty" jsonschema:"spec-wide environment variables for every case, name to value"`
 	UnsetEnv  []string          `json:"unset_env,omitempty" jsonschema:"default environment variables to remove for every case, e.g. TZ or HOME"`
+	Normalize []string          `json:"normalize,omitempty" jsonschema:"extra spec-wide built-in normalizers added to the default set, e.g. quotes or sortlines"`
+	Replace   []ReplaceRule     `json:"replace,omitempty" jsonschema:"spec-wide regex replacements applied to stdout and stderr"`
 	Sample    string            `json:"sample_files,omitempty" jsonschema:"create a small sample directory tree in each work dir: auto (default; on when help mentions the current directory or recursion), on, off"`
 	Runs      *int              `json:"runs,omitempty" jsonschema:"run each case this many times while recording, 1 to 50 (default 3); any difference marks the case flaky, 1 turns the check off"`
 }
@@ -140,11 +142,20 @@ func probeTool(version string) mcp.ToolHandlerFor[ProbeIn, ProbeOut] {
 			opts.SampleFiles = probe.SampleDir
 		}
 		cases := probe.Generate(flags, opts)
+		var rules []spec.Rule
+		for _, r := range in.Replace {
+			if r.Pattern == "" {
+				return nil, ProbeOut{}, errors.New("replace: pattern is required")
+			}
+			rules = append(rules, spec.Rule{Pattern: r.Pattern, With: r.With})
+		}
 		sp, st, err := engine.Create(in.Dir, in.Command, cases, engine.CreateOptions{
 			TimeoutMS:  5000,
 			RecordedBy: "behave " + version,
 			Env:        in.Env,
 			UnsetEnv:   in.UnsetEnv,
+			Normalize:  in.Normalize,
+			Replace:    rules,
 			Runs:       runs,
 		})
 		if err != nil {
@@ -164,15 +175,15 @@ type ReplaceRule struct {
 }
 
 type AddIn struct {
-	Dir      string            `json:"dir" jsonschema:"spec directory"`
-	Name     string            `json:"name,omitempty" jsonschema:"short description of the case"`
-	Args     []string          `json:"args" jsonschema:"arguments"`
-	Stdin    string            `json:"stdin,omitempty" jsonschema:"standard input"`
-	Env      map[string]string `json:"env,omitempty" jsonschema:"environment variables, name to value"`
-	UnsetEnv []string          `json:"unset_env,omitempty" jsonschema:"default environment variables to remove, e.g. TZ or HOME"`
-	Files    map[string]string `json:"files,omitempty" jsonschema:"input files, name to content"`
-	Modes    map[string]string `json:"modes,omitempty" jsonschema:"initial octal modes for input files or directories, path to octal"`
-	Mtimes   map[string]string `json:"mtimes,omitempty" jsonschema:"initial modification times for input files or directories, path to RFC3339 timestamp"`
+	Dir       string            `json:"dir" jsonschema:"spec directory"`
+	Name      string            `json:"name,omitempty" jsonschema:"short description of the case"`
+	Args      []string          `json:"args" jsonschema:"arguments"`
+	Stdin     string            `json:"stdin,omitempty" jsonschema:"standard input"`
+	Env       map[string]string `json:"env,omitempty" jsonschema:"environment variables, name to value"`
+	UnsetEnv  []string          `json:"unset_env,omitempty" jsonschema:"default environment variables to remove, e.g. TZ or HOME"`
+	Files     map[string]string `json:"files,omitempty" jsonschema:"input files, name to content"`
+	Modes     map[string]string `json:"modes,omitempty" jsonschema:"initial octal modes for input files or directories, path to octal"`
+	Mtimes    map[string]string `json:"mtimes,omitempty" jsonschema:"initial modification times for input files or directories, path to RFC3339 timestamp"`
 	Cwd       string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
 	Normalize []string          `json:"normalize,omitempty" jsonschema:"extra built-in normalizers for this case"`
 	Replace   []ReplaceRule     `json:"replace,omitempty" jsonschema:"extra regex replacements for this case"`

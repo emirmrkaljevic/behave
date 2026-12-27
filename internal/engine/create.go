@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/emirmrkaljevic/behave/internal/normalize"
@@ -16,7 +17,11 @@ type CreateOptions struct {
 	RecordedBy string
 	Env        map[string]string
 	UnsetEnv   []string
-	Runs       int
+	// Normalize lists extra built-in normalizers added to the default set.
+	Normalize []string
+	// Replace lists spec-wide regex replacements.
+	Replace []spec.Rule
+	Runs    int
 }
 
 // Create writes a new spec directory with the given cases and records each
@@ -40,6 +45,20 @@ func Create(dir, command string, cases []*spec.Case, opts CreateOptions) (*spec.
 			return nil, RecordStats{}, fmt.Errorf("unset_env: invalid variable name %q", k)
 		}
 	}
+	norms := append([]string(nil), normalize.Default...)
+	for _, n := range opts.Normalize {
+		if !slices.Contains(norms, n) {
+			norms = append(norms, n)
+		}
+	}
+	for _, r := range opts.Replace {
+		if r.Pattern == "" {
+			return nil, RecordStats{}, fmt.Errorf("replace: pattern is required")
+		}
+	}
+	if _, err := normalize.New(norms, opts.Replace); err != nil {
+		return nil, RecordStats{}, err
+	}
 	if _, err := os.Stat(filepath.Join(dir, "behave.yaml")); err == nil {
 		return nil, RecordStats{}, fmt.Errorf("%s already contains a spec; use record or another directory", dir)
 	}
@@ -59,7 +78,8 @@ func Create(dir, command string, cases []*spec.Case, opts CreateOptions) (*spec.
 		TimeoutMS:  opts.TimeoutMS,
 		Env:        envCopy,
 		UnsetEnv:   unsetCopy,
-		Normalize:  normalize.Default,
+		Normalize:  norms,
+		Replace:    append([]spec.Rule(nil), opts.Replace...),
 		RecordedBy: opts.RecordedBy,
 	}}
 	if err := s.SaveMeta(); err != nil {

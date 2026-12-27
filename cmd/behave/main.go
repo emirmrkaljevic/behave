@@ -141,12 +141,14 @@ func splitDashDash(fs *flag.FlagSet, args []string) (before, rest []string) {
 func cmdProbe(args []string) error {
 	fs := flag.NewFlagSet("probe", flag.ContinueOnError)
 	out := fs.String("out", "", "spec directory to write (default: behave-<cmd>)")
-	var argSamples, skip, helpArgs, envs, unsetEnvs multi
+	var argSamples, skip, helpArgs, envs, unsetEnvs, norms, replaces multi
 	fs.Var(&argSamples, "arg", "positional argument sample, repeatable (e.g. a jq filter)")
 	fs.Var(&skip, "skip-flag", "never use this flag, repeatable")
 	fs.Var(&helpArgs, "help-arg", "argument that prints help (default --help, then -h)")
 	fs.Var(&envs, "env", "spec-wide environment variable KEY=VALUE, repeatable")
 	fs.Var(&unsetEnvs, "unset-env", "default environment variable to remove for every case, repeatable")
+	fs.Var(&norms, "normalize", "extra spec-wide built-in normalizer added to the default set, repeatable")
+	fs.Var(&replaces, "replace", "spec-wide regex replacement PATTERN=>WITH, repeatable")
 	inputs := fs.String("inputs", "auto", "stdin samples: text, json, both, auto")
 	max := fs.Int("max", 500, "maximum number of cases")
 	timeout := fs.Int("timeout", 5000, "per-case timeout in ms")
@@ -182,6 +184,17 @@ func cmdProbe(args []string) error {
 		if k == "" || strings.Contains(k, "=") {
 			return fmt.Errorf("--unset-env %q: want a variable name", k)
 		}
+	}
+	var rules []spec.Rule
+	for _, r := range replaces {
+		p, w, ok := strings.Cut(r, "=>")
+		if !ok || p == "" {
+			return fmt.Errorf("--replace %q: want PATTERN=>WITH", r)
+		}
+		rules = append(rules, spec.Rule{Pattern: p, With: w})
+	}
+	if _, err := normalize.New(norms, rules); err != nil {
+		return err
 	}
 	command := pos[0]
 	if _, err := engine.Resolve(command); err != nil {
@@ -230,6 +243,8 @@ func cmdProbe(args []string) error {
 		RecordedBy: "behave " + version,
 		Env:        envMap,
 		UnsetEnv:   unsetEnvs,
+		Normalize:  norms,
+		Replace:    rules,
 		Runs:       *runs,
 	})
 	if err != nil {

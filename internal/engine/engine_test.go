@@ -377,3 +377,44 @@ func TestCreateWithEnvAndUnsetEnv(t *testing.T) {
 		t.Fatalf("stdout = %q, want %q", got, "X=hi TZ=<unset>\n")
 	}
 }
+
+func TestCreateWithNormalizeAndReplace(t *testing.T) {
+	dir := t.TempDir()
+	cmd := script(t, dir, "ids", "printf 'id=42   \\n'\n")
+	badDir := filepath.Join(dir, "bad")
+	if _, _, err := Create(badDir, cmd, nil, CreateOptions{Normalize: []string{"nosuch"}, Runs: 1}); err == nil {
+		t.Fatal("expected error for unknown normalizer")
+	}
+	if _, _, err := Create(badDir, cmd, nil, CreateOptions{Replace: []spec.Rule{{Pattern: "[unclosed", With: "x"}}, Runs: 1}); err == nil {
+		t.Fatal("expected error for invalid replace pattern")
+	}
+	if _, err := os.Stat(badDir); !os.IsNotExist(err) {
+		t.Fatalf("invalid Create left directory behind: err=%v", err)
+	}
+	specDir := filepath.Join(dir, "spec")
+	cases := []*spec.Case{{Name: "default", Args: []string{}}}
+	sp, _, err := Create(specDir, cmd, cases, CreateOptions{
+		TimeoutMS:  2000,
+		RecordedBy: "test",
+		Normalize:  []string{"trailspace", "cmd"},
+		Replace:    []spec.Rule{{Pattern: "id=[0-9]+", With: "id=N"}},
+		Runs:       1,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := append(append([]string(nil), normalize.Default...), "trailspace")
+	if strings.Join(sp.Meta.Normalize, ",") != strings.Join(want, ",") {
+		t.Fatalf("normalize = %v, want %v", sp.Meta.Normalize, want)
+	}
+	loaded, err := spec.Load(specDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(loaded.Meta.Replace) != 1 || loaded.Meta.Replace[0].With != "id=N" {
+		t.Fatalf("replace = %+v", loaded.Meta.Replace)
+	}
+	if got := string(loaded.Cases[0].Expect.Stdout.Bytes()); got != "id=N\n" {
+		t.Fatalf("stdout = %q, want %q", got, "id=N\n")
+	}
+}

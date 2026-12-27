@@ -11,7 +11,7 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 
 | command | what it does |
 |---|---|
-| `behave probe <cmd>` | discover flags, generate and record cases (`--arg`, `--inputs text\|json\|both`, `--max`, `--skip-flag`, `--env`, `--unset-env`, `--sample-files`, `--runs`, `--dry-run`) |
+| `behave probe <cmd>` | discover flags, generate and record cases (`--arg`, `--inputs text\|json\|both`, `--max`, `--skip-flag`, `--env`, `--unset-env`, `--normalize`, `--replace`, `--sample-files`, `--runs`, `--dry-run`) |
 | `behave record <spec>` | re-record expectations from the original (`--missing`, `--runs`, `--tag`, `--skip-tag`, `--case regexp`) |
 | `behave add <spec> -- ARGS` | add one hand-written case (`--name`, `--stdin`, `--file`, `--mode`, `--mtime`, `--env`, `--unset-env`, `--cwd`, `--normalize`, `--replace`, `--tag`, `--timeout`, `--runs`) |
 | `behave run <spec>` | replay against the original (takes the same filters as `diff`) |

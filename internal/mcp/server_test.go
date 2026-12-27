@@ -451,3 +451,76 @@ func TestProbeEnvAndUnsetEnv(t *testing.T) {
 		t.Fatalf("expected at least one case observing FOO=bar TZ=<unset>")
 	}
 }
+
+func TestProbeNormalizeAndReplace(t *testing.T) {
+	ctx := context.Background()
+	st, ct := mcp.NewInMemoryTransports()
+	if _, err := NewServer("test").Connect(ctx, st, nil); err != nil {
+		t.Fatal(err)
+	}
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "t", Version: "0"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cs.Close()
+
+	dir := t.TempDir()
+	bin := filepath.Join(dir, "ids")
+	body := "#!/bin/sh\nif [ \"$1\" = \"--help\" ]; then echo 'usage: ids'; exit 0; fi\nprintf 'id=42   \\n'\n"
+	if err := os.WriteFile(bin, []byte(body), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	specDir := filepath.Join(dir, "spec")
+	for _, bad := range []map[string]any{
+		{"command": bin, "dir": specDir, "normalize": []string{"nosuch"}, "max": 2, "runs": 1},
+		{"command": bin, "dir": specDir, "replace": []map[string]string{{"pattern": "", "with": "x"}}, "max": 2, "runs": 1},
+		{"command": bin, "dir": specDir, "replace": []map[string]string{{"pattern": "[bad", "with": "x"}}, "max": 2, "runs": 1},
+	} {
+		res, err := cs.CallTool(ctx, &mcp.CallToolParams{Name: "behave_probe", Arguments: bad})
+		if err == nil && !res.IsError {
+			t.Fatalf("expected error for %v", bad)
+		}
+	}
+	if _, err := os.Stat(specDir); !os.IsNotExist(err) {
+		t.Fatalf("invalid probe wrote a spec: err=%v", err)
+	}
+
+	var out ProbeOut
+	call(t, cs, "behave_probe", map[string]any{
+		"command":   bin,
+		"dir":       specDir,
+		"normalize": []string{"trailspace"},
+		"replace":   []map[string]string{{"pattern": "id=[0-9]+", "with": "id=N"}},
+		"max":       2,
+		"runs":      1,
+	}, &out)
+	loaded, err := spec.Load(specDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(strings.Join(loaded.Meta.Normalize, ","), "trailspace") {
+		t.Fatalf("normalize = %v", loaded.Meta.Normalize)
+	}
+	if len(loaded.Meta.Replace) != 1 || loaded.Meta.Replace[0].Pattern != "id=[0-9]+" {
+		t.Fatalf("replace = %+v", loaded.Meta.Replace)
+	}
+	if len(loaded.Cases) == 0 {
+		t.Fatal("no cases recorded")
+	}
+	found := false
+	for _, c := range loaded.Cases {
+		if c.Expect == nil {
+			continue
+		}
+		got := string(c.Expect.Stdout.Bytes())
+		if strings.Contains(got, "id=42") {
+			t.Fatalf("case %s stdout = %q, replace rule was not applied", c.Name, got)
+		}
+		if got == "id=N\n" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("expected a case recorded as id=N")
+	}
+}
