@@ -1,0 +1,16 @@
+name: reference as separate argument
+args:
+  - --reference
+  - ref.txt
+  - a.txt
+files:
+  a.txt: |
+    hello
+  ref.txt: |
+    ref
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

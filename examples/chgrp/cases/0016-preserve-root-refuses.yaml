@@ -1,0 +1,17 @@
+name: preserve-root refuses /
+args:
+  - -R
+  - --preserve-root
+  - --reference=ref.txt
+  - /
+files:
+  ref.txt: |
+    ref
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: it is dangerous to operate recursively on '/'
+    $CMD: use --no-preserve-root to override this failsafe

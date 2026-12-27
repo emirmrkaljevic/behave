@@ -1,0 +1,14 @@
+name: unknown group name
+args:
+  - nosuchgroup_zz
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid group: 'nosuchgroup_zz'

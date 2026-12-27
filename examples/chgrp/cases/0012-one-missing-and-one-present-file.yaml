@@ -1,0 +1,17 @@
+name: one missing and one present file
+args:
+  - --reference=ref.txt
+  - missing.txt
+  - a.txt
+files:
+  a.txt: |
+    hello
+  ref.txt: |
+    ref
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: cannot access 'missing.txt': No such file or directory

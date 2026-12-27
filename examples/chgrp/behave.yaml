@@ -1,0 +1,9 @@
+command: chgrp
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - timestamp
+  - quotes
+recorded_from: chgrp (GNU coreutils) 9.7

@@ -2100,3 +2100,22 @@ behave diff examples/true --impl ./coreutils-0.12.0/true
 behave diff examples/true --impl ./coreutils-0.12.0/true --ignore-stderr
 # 20/20
 ```
+
+## `chgrp/`: 20 recorded cases for GNU `chgrp`
+
+Error and no-op paths that work without root: missing operands, an unknown group name, gid 0 on a file you own (Operation not permitted, exit 1, silent with `-f`), `--reference` in both spellings, a missing reference or target file, `-R`, `-H` and `-h`, `--preserve-root` refusing `/`, an empty group name and `--`.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/chgrp
+# chgrp vs chgrp: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/chgrp --impl ./coreutils-0.12.0/chgrp
+# 14/20: clap usage errors, and "cannot dereference" instead of "cannot access" for a missing file
+behave diff examples/chgrp --impl ./coreutils-0.12.0/chgrp --ignore-stderr
+# 20/20
+```

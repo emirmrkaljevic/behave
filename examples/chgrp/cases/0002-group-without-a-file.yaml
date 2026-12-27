@@ -1,0 +1,11 @@
+name: group without a file
+args:
+  - nosuchgroup
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after 'nosuchgroup'
+    Try '$CMD --help' for more information.

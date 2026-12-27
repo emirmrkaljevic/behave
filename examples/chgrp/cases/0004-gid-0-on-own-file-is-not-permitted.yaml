@@ -1,0 +1,14 @@
+name: gid 0 on own file is not permitted
+args:
+  - "0"
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: changing group of 'a.txt': Operation not permitted

@@ -1,0 +1,17 @@
+name: -R with -H and a reference
+args:
+  - -R
+  - -H
+  - --reference=ref.txt
+  - dir
+files:
+  dir/x.txt: |
+    x
+  ref.txt: |
+    ref
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
