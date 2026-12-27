@@ -1,0 +1,10 @@
+name: double dash before dash-prefixed operand
+args:
+  - --
+  - -x
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,10 @@
+name: double dash before --version operand
+args:
+  - --
+  - --version
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

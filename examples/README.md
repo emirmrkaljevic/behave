@@ -2062,3 +2062,22 @@ behave diff examples/hostid --impl ./coreutils-0.12.0/hostid
 behave diff examples/hostid --impl ./coreutils-0.12.0/hostid --ignore-stderr
 # 19/20: uutils treats -h as --help and exits 0
 ```
+
+## `false/`: 20 recorded cases for GNU `false`
+
+Exit status 1 with no output for no arguments, `--`, stdin, `cwd`, and any operands, including dash-prefixed, empty, `-`, numeric, and `--help`/`--version` after `--`. `--h`, `--help` with an extra operand, and `--help` after an operand are ignored as well and print nothing.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/false
+# false vs false: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/false --impl ./coreutils-0.12.0/false
+# 20/20
+behave diff examples/false --impl ./coreutils-0.12.0/false --ignore-stderr
+# 20/20
+```

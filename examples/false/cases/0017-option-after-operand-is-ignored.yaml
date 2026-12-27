@@ -1,0 +1,10 @@
+name: option after operand is ignored
+args:
+  - extra
+  - --help
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

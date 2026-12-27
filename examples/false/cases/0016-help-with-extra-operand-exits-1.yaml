@@ -1,0 +1,10 @@
+name: help with extra operand exits 1
+args:
+  - --help
+  - extra
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

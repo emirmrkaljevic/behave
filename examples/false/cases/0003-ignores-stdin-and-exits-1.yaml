@@ -1,0 +1,10 @@
+name: ignores stdin and exits 1
+args: []
+stdin: |
+  ignored
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

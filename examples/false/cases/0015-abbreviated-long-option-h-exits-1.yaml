@@ -1,0 +1,9 @@
+name: abbreviated long option --h exits 1
+args:
+  - --h
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

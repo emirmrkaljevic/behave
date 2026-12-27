@@ -1,0 +1,10 @@
+name: double dash before --help operand
+args:
+  - --
+  - --help
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

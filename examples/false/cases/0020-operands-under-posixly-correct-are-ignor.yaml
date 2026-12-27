@@ -1,0 +1,12 @@
+name: operands under POSIXLY_CORRECT are ignored
+args:
+  - -x
+  - extra
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

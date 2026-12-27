@@ -1,0 +1,9 @@
+name: operand is ignored
+args:
+  - extra
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""
