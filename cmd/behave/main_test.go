@@ -557,3 +557,27 @@ func TestCmdProbeNormalizeAndReplace(t *testing.T) {
 		t.Fatal("expected a case recorded as id=N")
 	}
 }
+
+func TestRunTimeoutOverride(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "spec")
+	s := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "sleep", TimeoutMS: 5000}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	if err := cmdAdd([]string{dir, "--name", "half second", "--", "0.5"}); err != nil {
+		t.Fatal(err)
+	}
+	if code, err := cmdRun([]string{dir, "--timeout", "-1"}, false); code != 2 || err == nil {
+		t.Fatalf("negative --timeout: code %d err %v", code, err)
+	}
+	if code, err := cmdRun([]string{dir}, false); code != 0 || err != nil {
+		t.Fatalf("default timeout: code %d err %v", code, err)
+	}
+	if code, _ := cmdRun([]string{dir, "--timeout", "50"}, false); code != 1 {
+		t.Fatalf("--timeout 50: code %d, want 1", code)
+	}
+	loaded, err := spec.Load(dir)
+	if err != nil || loaded.Meta.TimeoutMS != 5000 {
+		t.Fatalf("spec on disk changed: %+v, err=%v", loaded.Meta, err)
+	}
+}

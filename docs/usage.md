@@ -15,13 +15,13 @@ This page is the CLI reference for [behave](https://github.com/emirmrkaljevic/be
 | `behave record <spec>` | re-record expectations from the original (`--missing`, `--runs`, `--tag`, `--skip-tag`, `--case regexp`) |
 | `behave add <spec> -- ARGS` | add one hand-written case (`--name`, `--stdin`, `--file`, `--mode`, `--mtime`, `--env`, `--unset-env`, `--cwd`, `--normalize`, `--replace`, `--tag`, `--timeout`, `--runs`) |
 | `behave run <spec>` | replay against the original (takes the same filters as `diff`) |
-| `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--case regexp`, `--json`, `--junit file`, `--markdown file`, `-v`) |
+| `behave diff <spec> --impl <bin>` | replay against another implementation (`--ignore-stderr`, `--ignore-exit`, `--tag`, `--skip-tag`, `--case regexp`, `--timeout MS`, `--json`, `--junit file`, `--markdown file`, `-v`) |
 | `behave list <spec>` | list the cases in a spec without running them: file, recorded exit code, name, command line, flaky marker (`--tag`, `--skip-tag`, `--case regexp`, `--flaky`, `--unrecorded`, `--json`) |
 | `behave coverage <spec>` | which documented flags (from `--help`/man) and listed flag values the cases exercise (`--min PCT`, `--all`, `--help-arg`, `--json`) |
 | `behave normalizers` | list built-in normalizers |
 | `behave mcp` | serve the same features over stdio (see [MCP](mcp.md)) |
 
-`run` and `diff` exit with 1 when any case fails, so they drop straight into CI. Pass `--junit report.xml` to write a JUnit XML report for CI dashboards.
+`run` and `diff` exit with 1 when any case fails, so they drop straight into CI. Pass `--junit report.xml` to write a JUnit XML report for CI dashboards. `--timeout MS` gives every case the same timeout for one replay, which helps with a debug or sanitizer build of the rewrite that runs slower than the original. The spec files stay unchanged.
 
 `--markdown file` appends the summary and the failing cases (each in a collapsed block with its command and diff) as Markdown. On GitHub Actions, `--markdown "$GITHUB_STEP_SUMMARY"` puts it on the run's summary page. `--max-failures` limits how many cases it lists, `-v` lists all of them.
 

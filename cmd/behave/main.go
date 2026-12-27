@@ -478,12 +478,16 @@ func cmdRun(args []string, needImpl bool) (int, error) {
 	fs.Var(&skipTags, "skip-tag", "skip cases with this tag, repeatable (e.g. meta for --help/--version)")
 	caseRe := fs.String("case", "", "only run cases whose name or file name matches this regexp")
 	jobs := fs.Int("jobs", engine.Jobs, "parallel jobs")
+	timeout := fs.Int("timeout", 0, "per-case timeout in ms for this replay, replacing the spec and case timeouts (0 keeps them)")
 	pos, err := parse(fs, args)
 	if err != nil {
 		return 2, err
 	}
 	if len(pos) != 1 || (needImpl && *impl == "") {
 		return 2, errors.New(usage)
+	}
+	if *timeout < 0 {
+		return 2, fmt.Errorf("--timeout %d: must be >= 0", *timeout)
 	}
 	engine.Jobs = *jobs
 	s, err := spec.Load(pos[0])
@@ -497,6 +501,7 @@ func cmdRun(args []string, needImpl bool) (int, error) {
 			return 2, err
 		}
 	}
+	engine.OverrideTimeout(s, *timeout)
 	rep, err := engine.Replay(s, *impl, diff.Options{IgnoreStderr: *ignStderr, IgnoreExit: *ignExit})
 	if err != nil {
 		return 2, err

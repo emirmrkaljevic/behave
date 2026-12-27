@@ -524,3 +524,41 @@ func TestProbeNormalizeAndReplace(t *testing.T) {
 		t.Fatal("expected a case recorded as id=N")
 	}
 }
+
+func TestDiffTimeout(t *testing.T) {
+	ctx := context.Background()
+	st, ct := mcp.NewInMemoryTransports()
+	if _, err := NewServer("test").Connect(ctx, st, nil); err != nil {
+		t.Fatal(err)
+	}
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "t", Version: "0"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cs.Close()
+
+	dir := t.TempDir()
+	sp := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "sleep", TimeoutMS: 5000}}
+	if err := sp.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	var added CaseOut
+	call(t, cs, "behave_add_case", map[string]any{"dir": dir, "args": []string{"0.5"}, "runs": 1}, &added)
+
+	res, err := cs.CallTool(ctx, &mcp.CallToolParams{
+		Name:      "behave_diff",
+		Arguments: map[string]any{"dir": dir, "timeout_ms": -5},
+	})
+	if err == nil && !res.IsError {
+		t.Fatal("expected error for negative timeout_ms")
+	}
+	var out DiffOut
+	call(t, cs, "behave_diff", map[string]any{"dir": dir}, &out)
+	if out.Pass != 1 {
+		t.Fatalf("default timeout: %+v", out)
+	}
+	call(t, cs, "behave_diff", map[string]any{"dir": dir, "timeout_ms": 50}, &out)
+	if out.Pass != 0 || out.Fail+out.Errors != 1 {
+		t.Fatalf("timeout_ms 50: %+v", out)
+	}
+}

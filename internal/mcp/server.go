@@ -303,6 +303,7 @@ type DiffIn struct {
 	SkipTags     []string `json:"skip_tags,omitempty" jsonschema:"skip cases with these tags, e.g. meta"`
 	Case         string   `json:"case,omitempty" jsonschema:"only cases whose name or file name matches this regexp, e.g. ^0051-"`
 	MaxFailures  int      `json:"max_failures,omitempty" jsonschema:"failing cases to include in detail (default 10)"`
+	TimeoutMS    int      `json:"timeout_ms,omitempty" jsonschema:"per-case timeout in milliseconds for this replay, replacing the spec and case timeouts (0 keeps them)"`
 }
 
 type Failure struct {
@@ -346,6 +347,10 @@ func diffTool(_ context.Context, _ *mcp.CallToolRequest, in DiffIn) (*mcp.CallTo
 			return nil, DiffOut{}, err
 		}
 	}
+	if in.TimeoutMS < 0 {
+		return nil, DiffOut{}, fmt.Errorf("timeout_ms %d: must be >= 0", in.TimeoutMS)
+	}
+	engine.OverrideTimeout(s, in.TimeoutMS)
 	rep, err := engine.Replay(s, in.Impl, diff.Options{IgnoreStderr: in.IgnoreStderr, IgnoreExit: in.IgnoreExit})
 	if err != nil {
 		return nil, DiffOut{}, err
