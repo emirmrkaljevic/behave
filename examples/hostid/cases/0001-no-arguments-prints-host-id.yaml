@@ -1,0 +1,12 @@
+name: no arguments prints host id
+args: []
+replace:
+  - pattern: (?m)^[0-9a-f]+$
+    with: HOSTID
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    HOSTID
+  stderr: ""

@@ -1,0 +1,15 @@
+name: ignores cwd
+args: []
+files:
+  sub/: '[dir]'
+cwd: sub
+replace:
+  - pattern: (?m)^[0-9a-f]+$
+    with: HOSTID
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    HOSTID
+  stderr: ""

@@ -1,0 +1,11 @@
+name: single dash operand exits 1
+args:
+  - '-'
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand '-'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,14 @@
+name: HOSTTYPE environment variable is ignored
+args: []
+env:
+  HOSTTYPE: sparc
+replace:
+  - pattern: (?m)^[0-9a-f]+$
+    with: HOSTID
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    HOSTID
+  stderr: ""

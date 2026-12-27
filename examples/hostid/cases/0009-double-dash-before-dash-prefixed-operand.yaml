@@ -1,0 +1,12 @@
+name: double dash before dash-prefixed operand
+args:
+  - --
+  - -Z
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand '-Z'
+    Try '$CMD --help' for more information.
