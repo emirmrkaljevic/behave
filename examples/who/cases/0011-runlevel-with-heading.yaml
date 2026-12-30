@@ -1,0 +1,13 @@
+name: runlevel with heading
+args:
+  - -rH
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    NAME     LINE         TIME             IDLE          PID COMMENT
+  stderr: ""

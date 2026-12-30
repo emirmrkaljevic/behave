@@ -1,0 +1,13 @@
+name: short -s with heading
+args:
+  - -sH
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    NAME     LINE         TIME             COMMENT
+  stderr: ""

@@ -1,0 +1,13 @@
+name: dead processes with heading
+args:
+  - -dH
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    NAME     LINE         TIME             IDLE          PID COMMENT  EXIT
+  stderr: ""

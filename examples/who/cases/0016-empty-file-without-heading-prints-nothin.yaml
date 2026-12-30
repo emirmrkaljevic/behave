@@ -1,0 +1,11 @@
+name: empty file without heading prints nothing
+args:
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

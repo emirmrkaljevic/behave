@@ -1,0 +1,13 @@
+name: processes with heading
+args:
+  - -pH
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    NAME     LINE         TIME                    PID COMMENT
+  stderr: ""

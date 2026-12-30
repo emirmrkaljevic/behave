@@ -1,0 +1,14 @@
+name: am i form on an empty file
+args:
+  - -H
+  - utmp
+  - am
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    NAME     LINE         TIME             COMMENT
+  stderr: ""

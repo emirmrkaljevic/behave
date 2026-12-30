@@ -1,0 +1,13 @@
+name: count ignores other output options
+args:
+  - -q
+  - -u
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "\n# users=0\n"
+  stderr: ""

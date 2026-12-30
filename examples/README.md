@@ -2139,3 +2139,23 @@ behave diff examples/chown --impl ./coreutils-0.12.0/chown
 behave diff examples/chown --impl ./coreutils-0.12.0/chown --ignore-stderr
 # 20/20
 ```
+
+## `who/`: 20 recorded cases for GNU `who`
+
+Every case reads an empty utmp file passed as the operand, so the output does not depend on who is logged in on the machine running it. Covers the column headings for `-H` alone and with `-u`, `-a`, `-b`, `-d`, `-l`, `-p`, `-r`, `-t`, `-T` and `-s`, `-q` and `--count`, the shorter TIME column under `LC_ALL=C`, the two-operand `am i` form, a missing file, three operands and an unknown option.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/who
+# who vs who: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/who --impl ./coreutils-0.12.0/who
+# 5/20: the TIME heading is padded to 10 columns in both C and C.UTF-8, where GNU uses 12 and 16,
+# plus clap usage errors for the bad operand and option cases
+behave diff examples/who --impl ./coreutils-0.12.0/who --ignore-stderr
+# 7/20
+```

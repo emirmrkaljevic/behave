@@ -1,0 +1,12 @@
+name: count on an empty file
+args:
+  - -q
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "\n# users=0\n"
+  stderr: ""

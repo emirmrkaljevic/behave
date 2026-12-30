@@ -1,0 +1,13 @@
+name: heading on an empty utmp file
+args:
+  - -H
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    NAME     LINE         TIME             COMMENT
+  stderr: ""

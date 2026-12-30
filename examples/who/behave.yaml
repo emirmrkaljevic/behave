@@ -1,0 +1,9 @@
+command: who
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - timestamp
+  - quotes
+recorded_from: who (GNU coreutils) 9.7

@@ -1,0 +1,13 @@
+name: boot time with heading
+args:
+  - -bH
+  - utmp
+files:
+  utmp: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    NAME     LINE         TIME                    PID COMMENT
+  stderr: ""
