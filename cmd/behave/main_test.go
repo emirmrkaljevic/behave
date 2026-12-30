@@ -581,3 +581,40 @@ func TestRunTimeoutOverride(t *testing.T) {
 		t.Fatalf("spec on disk changed: %+v, err=%v", loaded.Meta, err)
 	}
 }
+
+// --file-from copies a file from disk into the case: text as is, binary
+// contents in the [base64: ...] notation the runner decodes back to bytes.
+func TestCmdAddFileFrom(t *testing.T) {
+	dir := t.TempDir()
+	sp := &spec.Spec{Dir: dir, Meta: spec.Meta{Command: "od"}}
+	if err := sp.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	src := t.TempDir()
+	bin := filepath.Join(src, "bin")
+	txt := filepath.Join(src, "txt")
+	os.WriteFile(bin, []byte{0, 1, 0xff, '\n'}, 0o644)
+	os.WriteFile(txt, []byte("plain\n"), 0o644)
+	_, err := captureStdout(t, func() error {
+		return cmdAdd([]string{dir, "--name", "bytes", "--file-from", "a=" + bin, "--file-from", "b=" + txt, "--", "-An", "-tx1", "a", "b"})
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	loaded, err := spec.Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := loaded.Cases[0]
+	if c.Files["a"] != "[base64: AAH/Cg==]" || c.Files["b"] != "plain\n" {
+		t.Fatalf("files = %q", c.Files)
+	}
+	if got := string(c.Expect.Stdout.Bytes()); !strings.Contains(got, "00 01 ff 0a") {
+		t.Fatalf("stdout = %q, want the decoded bytes", got)
+	}
+	for _, bad := range []string{"noequals", "x=", "x=" + filepath.Join(src, "missing")} {
+		if err := cmdAdd([]string{dir, "--file-from", bad, "--", "a"}); err == nil {
+			t.Errorf("--file-from %q: want an error", bad)
+		}
+	}
+}

@@ -3,7 +3,9 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -13,6 +15,7 @@ import (
 	"sort"
 	"strings"
 	"text/tabwriter"
+	"unicode/utf8"
 
 	"github.com/emirmrkaljevic/behave/internal/diff"
 	"github.com/emirmrkaljevic/behave/internal/engine"
@@ -320,8 +323,9 @@ func cmdAdd(args []string) error {
 	name := fs.String("name", "", "case name")
 	stdin := fs.String("stdin", "", "stdin content")
 	cwd := fs.String("cwd", "", "relative subdirectory inside the work dir to run in")
-	var files, modes, mtimes, envs, unsetEnvs, norms, replaces, tags multi
+	var files, fileFroms, modes, mtimes, envs, unsetEnvs, norms, replaces, tags multi
 	fs.Var(&files, "file", "input file NAME=CONTENT, repeatable")
+	fs.Var(&fileFroms, "file-from", "input file NAME=PATH, contents read from PATH (binary is stored as base64), repeatable")
 	fs.Var(&modes, "mode", "input file mode PATH=OCTAL, repeatable")
 	fs.Var(&mtimes, "mtime", "input file modification time PATH=RFC3339, repeatable")
 	fs.Var(&envs, "env", "environment variable KEY=VALUE, repeatable")
@@ -373,6 +377,24 @@ func cmdAdd(args []string) error {
 			c.Files = map[string]string{}
 		}
 		c.Files[k] = v
+	}
+	for _, f := range fileFroms {
+		k, path, ok := strings.Cut(f, "=")
+		if !ok || k == "" || path == "" {
+			return fmt.Errorf("--file-from %q: want NAME=PATH", f)
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return fmt.Errorf("--file-from %s: %w", k, err)
+		}
+		if c.Files == nil {
+			c.Files = map[string]string{}
+		}
+		if utf8.Valid(data) && !bytes.ContainsRune(data, 0) {
+			c.Files[k] = string(data)
+		} else {
+			c.Files[k] = "[base64: " + base64.StdEncoding.EncodeToString(data) + "]"
+		}
 	}
 	for _, m := range modes {
 		k, v, ok := strings.Cut(m, "=")

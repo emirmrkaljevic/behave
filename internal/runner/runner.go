@@ -364,8 +364,6 @@ func formatMode(m fs.FileMode) string {
 	return fmt.Sprintf("%04o", bits)
 }
 
-// isFIFOInput reports whether an input file value uses the "[fifo]" notation
-// (with an optional trailing newline).
 // base64Input reports whether an input file value uses the "[base64: ...]"
 // notation (with an optional trailing newline) for binary file contents and
 // decodes its standard base64 payload.
@@ -385,6 +383,8 @@ func base64Input(v string) ([]byte, bool, error) {
 	return nil, false, nil
 }
 
+// isFIFOInput reports whether an input file value uses the "[fifo]" notation
+// (with an optional trailing newline).
 func isFIFOInput(v string) bool {
 	return strings.TrimSuffix(v, "\n") == "[fifo]"
 }
