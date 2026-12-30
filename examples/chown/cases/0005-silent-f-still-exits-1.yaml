@@ -1,0 +1,14 @@
+name: silent -f still exits 1
+args:
+  - -f
+  - "0"
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

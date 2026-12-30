@@ -1,0 +1,14 @@
+name: unknown user name
+args:
+  - nosuchuser_zz
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid user: 'nosuchuser_zz'

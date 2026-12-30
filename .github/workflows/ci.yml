@@ -130,6 +130,7 @@ jobs:
           ./behave run examples/false
           ./behave run examples/true
           ./behave run examples/chgrp
+          ./behave run examples/chown
           # env shell-quotes values since GNU 9.12 and has -a since 9.5
           ./behave run examples/env --skip-tag gnu-9.12 --skip-tag gnu-9.5
           # the built-in dircolors database changes between releases

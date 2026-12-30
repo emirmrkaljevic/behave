@@ -2119,3 +2119,23 @@ behave diff examples/chgrp --impl ./coreutils-0.12.0/chgrp
 behave diff examples/chgrp --impl ./coreutils-0.12.0/chgrp --ignore-stderr
 # 20/20
 ```
+
+## `chown/`: 20 recorded cases for GNU `chown`
+
+Error and no-op paths that work without root: missing operands, an unknown user, an unknown group after `:`, the old `user.group` spelling with unknown names, uid 0 on a file you own (Operation not permitted, exit 1, silent with `-f` and `--silent`), `--reference` with a missing reference or target file, `-c` and `-R` with no change, `:` and an empty owner as no-ops, `--from` with an owner that does not match, and `--preserve-root` refusing `/`.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/chown
+# chown vs chown: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/chown --impl ./coreutils-0.12.0/chown
+# 13/20: clap usage errors, "cannot dereference" instead of "cannot access" for a missing file,
+# and an extra "'.' should be ':'" warning before the invalid user error
+behave diff examples/chown --impl ./coreutils-0.12.0/chown --ignore-stderr
+# 20/20
+```

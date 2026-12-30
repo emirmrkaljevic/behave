@@ -1,0 +1,14 @@
+name: long --silent still exits 1
+args:
+  - --silent
+  - "0"
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

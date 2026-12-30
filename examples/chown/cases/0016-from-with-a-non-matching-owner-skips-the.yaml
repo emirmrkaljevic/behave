@@ -1,0 +1,14 @@
+name: --from with a non-matching owner skips the file
+args:
+  - --from=0
+  - "0"
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

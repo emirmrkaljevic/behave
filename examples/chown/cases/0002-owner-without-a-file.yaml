@@ -1,0 +1,11 @@
+name: owner without a file
+args:
+  - nosuchuser
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after 'nosuchuser'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,14 @@
+name: dot as owner group separator
+args:
+  - nosuchuser_zz.nosuchgroup_zz
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid user: 'nosuchuser_zz.nosuchgroup_zz'
