@@ -2179,3 +2179,22 @@ behave diff examples/stty --impl ./coreutils-0.12.0/stty
 behave diff examples/stty --impl ./coreutils-0.12.0/stty --ignore-stderr
 # 20/20
 ```
+
+## `users/`: 11 recorded cases for GNU `users`
+
+The utmp files are real binary records (one boot record, three sessions for two users, one dead process), stored in the cases as base64 with `behave add --file-from`, so the output does not depend on who is logged in on the machine running it. Covers an empty and a missing file, one user, names sorted with one entry per session, a file with only boot and dead process records, a truncated last record, `--` before the file, a directory as the operand, an extra operand and unknown options.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/users
+# users vs users: 11/11 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/users --impl ./coreutils-0.12.0/users
+# 8/11: output and exit codes match, the three failures are clap usage errors
+behave diff examples/users --impl ./coreutils-0.12.0/users --ignore-stderr
+# 11/11
+```

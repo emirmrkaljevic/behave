@@ -1,0 +1,9 @@
+name: directory instead of a file
+args:
+  - .
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

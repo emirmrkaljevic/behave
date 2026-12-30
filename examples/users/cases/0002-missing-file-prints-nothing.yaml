@@ -1,0 +1,9 @@
+name: missing file prints nothing
+args:
+  - no-such-utmp
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
