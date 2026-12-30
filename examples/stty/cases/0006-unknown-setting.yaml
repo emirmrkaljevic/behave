@@ -1,0 +1,11 @@
+name: unknown setting
+args:
+  - foo
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid argument 'foo'
+    Try '$CMD --help' for more information.

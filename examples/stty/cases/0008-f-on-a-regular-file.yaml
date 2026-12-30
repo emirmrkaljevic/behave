@@ -1,0 +1,14 @@
+name: -F on a regular file
+args:
+  - -F
+  - a.txt
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: a.txt: Inappropriate ioctl for device

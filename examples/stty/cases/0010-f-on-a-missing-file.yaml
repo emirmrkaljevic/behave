@@ -1,0 +1,11 @@
+name: -F on a missing file
+args:
+  - -F
+  - nofile
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: nofile: No such file or directory

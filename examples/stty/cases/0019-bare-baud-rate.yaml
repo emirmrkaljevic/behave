@@ -1,0 +1,10 @@
+name: bare baud rate
+args:
+  - "9600"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: 'standard input': Inappropriate ioctl for device

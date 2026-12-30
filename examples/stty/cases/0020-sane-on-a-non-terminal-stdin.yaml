@@ -1,0 +1,10 @@
+name: sane on a non-terminal stdin
+args:
+  - sane
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: 'standard input': Inappropriate ioctl for device

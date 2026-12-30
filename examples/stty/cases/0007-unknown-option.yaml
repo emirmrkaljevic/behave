@@ -1,0 +1,11 @@
+name: unknown option
+args:
+  - -q
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid argument '-q'
+    Try '$CMD --help' for more information.

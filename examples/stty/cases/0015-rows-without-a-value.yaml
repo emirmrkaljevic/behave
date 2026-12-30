@@ -1,0 +1,11 @@
+name: rows without a value
+args:
+  - rows
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing argument to 'rows'
+    Try '$CMD --help' for more information.

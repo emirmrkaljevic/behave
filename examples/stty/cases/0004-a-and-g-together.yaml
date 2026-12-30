@@ -1,0 +1,12 @@
+name: -a and -g together
+args:
+  - -a
+  - -g
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: the options for verbose and $CMD-readable output styles are
+    mutually exclusive

@@ -2159,3 +2159,23 @@ behave diff examples/who --impl ./coreutils-0.12.0/who
 behave diff examples/who --impl ./coreutils-0.12.0/who --ignore-stderr
 # 7/20
 ```
+
+## `stty/`: 20 recorded cases for GNU `stty`
+
+Runs with stdin that is not a terminal, so every case is an error path and nothing on the machine's terminal changes: the "Inappropriate ioctl for device" error for no arguments, `-a`, `-g`, `size`, `speed`, `sane`, a baud rate and `rows 10`, `-a` with `-g`, an unknown setting and option, `-F` on a regular file, a missing file and with no device, settings that need a value (`ispeed`, `rows`, `line`), and `cols` with a non-number.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/stty
+# stty vs stty: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/stty --impl ./coreutils-0.12.0/stty
+# 7/20: the stdin error is not quoted, -a with -g is one line instead of two, -F on a missing file
+# leaves out the file name, and speed and cols x fail on the argument before touching stdin
+behave diff examples/stty --impl ./coreutils-0.12.0/stty --ignore-stderr
+# 20/20
+```

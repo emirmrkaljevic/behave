@@ -1,0 +1,12 @@
+name: long --all and --save together
+args:
+  - --all
+  - --save
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: the options for verbose and $CMD-readable output styles are
+    mutually exclusive

@@ -1,0 +1,11 @@
+name: -F without a device
+args:
+  - -F
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid argument '-F'
+    Try '$CMD --help' for more information.

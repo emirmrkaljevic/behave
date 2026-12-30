@@ -1,0 +1,11 @@
+name: ispeed without a value
+args:
+  - ispeed
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: missing argument to 'ispeed'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,14 @@
+name: long --file= on a regular file
+args:
+  - --file=a.txt
+  - -a
+files:
+  a.txt: |
+    hello
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: a.txt: Inappropriate ioctl for device
