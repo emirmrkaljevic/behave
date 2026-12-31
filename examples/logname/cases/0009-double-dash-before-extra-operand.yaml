@@ -1,0 +1,12 @@
+name: double dash before extra operand
+args:
+  - --
+  - root
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'root'
+    Try '$CMD --help' for more information.

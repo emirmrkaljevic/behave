@@ -1,0 +1,11 @@
+name: double dash with no operands
+args:
+  - --
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no login name

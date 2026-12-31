@@ -1,0 +1,12 @@
+name: ignores LOGNAME environment variable
+args: []
+env:
+  LOGNAME: root
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no login name

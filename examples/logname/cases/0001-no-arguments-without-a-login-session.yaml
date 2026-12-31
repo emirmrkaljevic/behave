@@ -1,0 +1,10 @@
+name: no arguments without a login session
+args: []
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no login name

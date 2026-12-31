@@ -1,0 +1,12 @@
+name: multiple extra operands report the first
+args:
+  - root
+  - daemon
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'root'
+    Try '$CMD --help' for more information.

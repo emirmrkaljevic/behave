@@ -1,0 +1,14 @@
+name: option after operand under POSIXLY_CORRECT
+args:
+  - root
+  - -x
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: extra operand 'root'
+    Try '$CMD --help' for more information.

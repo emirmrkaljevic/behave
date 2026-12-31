@@ -1,0 +1,12 @@
+name: no arguments under POSIXLY_CORRECT
+args: []
+env:
+  POSIXLY_CORRECT: "1"
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no login name

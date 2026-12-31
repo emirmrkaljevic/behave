@@ -1,0 +1,12 @@
+name: ignores USER environment variable
+args: []
+env:
+  USER: root
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no login name

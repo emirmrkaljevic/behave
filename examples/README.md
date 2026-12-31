@@ -2221,3 +2221,22 @@ behave diff examples/df --impl ./coreutils-0.12.0/df
 behave diff examples/df --impl ./coreutils-0.12.0/df --ignore-stderr
 # 21/21
 ```
+
+## `logname/`: 20 recorded cases for GNU `logname`
+
+No login session (exit 1, "no login name") with no arguments and `--`, ignoring stdin, `cwd`, `LOGNAME`/`USER` overrides and unsetting them, extra operands (single, multiple, empty, `-`, and after `--`), unknown short and long options, and `POSIXLY_CORRECT` option parsing after operands. The cases tagged `no-session` assume the process has no login name, as in a container or CI job; skip them with `--skip-tag no-session` from a terminal login.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/logname
+# logname vs logname: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/logname --impl ./coreutils-0.12.0/logname
+# 8/20: all twelve failures are stderr wording on extra operands and unknown options
+behave diff examples/logname --impl ./coreutils-0.12.0/logname --ignore-stderr
+# 20/20
+```

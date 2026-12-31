@@ -1,0 +1,13 @@
+name: works with LOGNAME and USER unset
+args: []
+unset_env:
+  - LOGNAME
+  - USER
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no login name

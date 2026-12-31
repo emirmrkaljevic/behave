@@ -1,0 +1,11 @@
+name: unknown long option
+args:
+  - --user
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--user'
+    Try '$CMD --help' for more information.

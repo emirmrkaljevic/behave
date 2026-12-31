@@ -1,0 +1,13 @@
+name: ignores cwd
+args: []
+files:
+  d/keep: x
+cwd: d
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no login name
