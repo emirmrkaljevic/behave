@@ -1,0 +1,10 @@
+name: short omit full name and remote host
+args:
+  - -i
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 0
+  stdout: "Login     TTY      Idle   When            \n"
+  stderr: ""

@@ -1,0 +1,11 @@
+name: long format unknown user
+args:
+  - -l
+  - no_such_user_x
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Login name: no_such_user_x              In real life:  ???
+  stderr: ""

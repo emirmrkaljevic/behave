@@ -1,0 +1,11 @@
+name: long format without a user
+args:
+  - -l
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no username specified; at least one must be specified when using -l
+    Try '$CMD --help' for more information.

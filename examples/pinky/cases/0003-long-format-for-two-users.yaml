@@ -1,0 +1,17 @@
+name: long format for two users
+args:
+  - -l
+  - root
+  - nobody
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |+
+    Login name: root                        In real life:  root
+    Directory: /root                        Shell:  /bin/bash
+
+    Login name: nobody                      In real life:  nobody
+    Directory: /nonexistent                 Shell:  /usr/sbin/nologin
+
+  stderr: ""

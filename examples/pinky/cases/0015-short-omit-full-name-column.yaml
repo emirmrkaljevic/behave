@@ -1,0 +1,11 @@
+name: short omit full name column
+args:
+  - -w
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 0
+  stdout: |
+    Login     TTY      Idle   When             Where
+  stderr: ""

@@ -1,0 +1,11 @@
+name: short heading with no sessions
+args:
+  - -s
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 0
+  stdout: |
+    Login    Name                 TTY      Idle   When             Where
+  stderr: ""

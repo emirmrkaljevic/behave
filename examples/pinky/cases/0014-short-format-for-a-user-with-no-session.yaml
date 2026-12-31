@@ -1,0 +1,11 @@
+name: short format for a user with no session
+args:
+  - no_such_user_x
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 0
+  stdout: |
+    Login    Name                 TTY      Idle   When             Where
+  stderr: ""

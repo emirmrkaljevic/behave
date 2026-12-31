@@ -2240,3 +2240,22 @@ behave diff examples/logname --impl ./coreutils-0.12.0/logname
 behave diff examples/logname --impl ./coreutils-0.12.0/logname --ignore-stderr
 # 20/20
 ```
+
+## `pinky/`: 20 recorded cases for GNU `pinky`
+
+Long format (`-l`) for `root` and `nobody`, two and repeated users, `-b`/`-h`/`-p` omissions alone and combined, unknown users before and after a real one, `-l` without a user, the short-format heading with `-s`, `-f`, `-w`, `-i`, `-q` and `--lookup`, and unknown short and long options. The cases tagged `no-session` assume nobody is logged in, as in a container or CI job.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/pinky
+# pinky vs pinky: 20/20 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/pinky --impl ./coreutils-0.12.0/pinky
+# 11/20: three stderr wording failures, six short-format headings
+behave diff examples/pinky --impl ./coreutils-0.12.0/pinky --ignore-stderr
+# 14/20: the heading pads Name to 19 columns and TTY to 9, GNU uses 20 and 8
+```

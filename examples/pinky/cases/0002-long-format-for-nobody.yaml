@@ -1,0 +1,13 @@
+name: long format for nobody
+args:
+  - -l
+  - nobody
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |+
+    Login name: nobody                      In real life:  nobody
+    Directory: /nonexistent                 Shell:  /usr/sbin/nologin
+
+  stderr: ""

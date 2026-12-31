@@ -1,0 +1,17 @@
+name: long format repeated user
+args:
+  - -l
+  - root
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |+
+    Login name: root                        In real life:  root
+    Directory: /root                        Shell:  /bin/bash
+
+    Login name: root                        In real life:  root
+    Directory: /root                        Shell:  /bin/bash
+
+  stderr: ""

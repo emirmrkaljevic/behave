@@ -1,0 +1,13 @@
+name: long format for root
+args:
+  - -l
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |+
+    Login name: root                        In real life:  root
+    Directory: /root                        Shell:  /bin/bash
+
+  stderr: ""

@@ -1,0 +1,12 @@
+name: long format with all omissions
+args:
+  - -lbhp
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |+
+    Login name: root                        In real life:  root
+
+  stderr: ""

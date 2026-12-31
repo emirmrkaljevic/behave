@@ -1,0 +1,8 @@
+command: pinky
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+recorded_from: pinky (GNU coreutils) 9.7

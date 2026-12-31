@@ -1,0 +1,11 @@
+name: unknown long option
+args:
+  - --long
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--long'
+    Try '$CMD --help' for more information.

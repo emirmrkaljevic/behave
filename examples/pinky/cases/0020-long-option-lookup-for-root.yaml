@@ -1,0 +1,12 @@
+name: lookup option with a user prints the short heading
+args:
+  - --lookup
+  - root
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 0
+  stdout: |
+    Login    Name                 TTY      Idle   When             Where
+  stderr: ""

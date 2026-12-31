@@ -1,0 +1,10 @@
+name: short format without heading and no sessions
+args:
+  - -f
+tags:
+  - manual
+  - no-session
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

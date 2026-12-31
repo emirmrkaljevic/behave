@@ -1,0 +1,15 @@
+name: long format unknown user then root
+args:
+  - -l
+  - no_such_user_x
+  - root
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |+
+    Login name: no_such_user_x              In real life:  ???
+    Login name: root                        In real life:  root
+    Directory: /root                        Shell:  /bin/bash
+
+  stderr: ""
