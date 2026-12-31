@@ -2144,7 +2144,7 @@ behave diff examples/chown --impl ./coreutils-0.12.0/chown --ignore-stderr
 
 Every case reads a utmp file passed as the operand, so the output does not depend on who is logged in on the machine running it. Twenty cases use an empty file: the column headings for `-H` alone and with `-u`, `-a`, `-b`, `-d`, `-l`, `-p`, `-r`, `-t`, `-T` and `-s`, `-q` and `--count`, the shorter TIME column under `LC_ALL=C`, the two-operand `am i` form, a missing file, three operands and an unknown option.
 
-The other fifteen use real binary records (boot, run level, a login process, three sessions for two users with one remote host, a dead process), stored as base64 with `behave add --file-from` and replayed with `TZ` and `LC_ALL` set: the default listing with the host comment, `-H`, `-b`, `-q`, `-u` and `-T` on ttys that do not exist, `-a` with and without headings, `-d`, `-l`, `-r`, `-t` with no clock change records, ISO times under `C.UTF-8`, times shifted by `TZ`, and a truncated last record.
+The other fifteen use real binary records (boot, run level, a login process, three sessions for two users with one remote host, a dead process), stored as base64 with `behave add --file-from` and replayed with `TZ` and `LC_ALL` set: the default listing with the host comment, `-H`, `-b`, `-q`, `-u` and `-T` on ttys that do not exist, `-a` with and without headings, `-d`, `-l`, `-r`, `-t` with no clock change records, ISO times under `C.UTF-8`, times shifted by `TZ`, and a truncated last record. The GNU `who` on the Ubuntu 26.04 CI runner prints no records from a file operand, so CI skips the cases tagged `utmp-records`.
 Recorded with GNU coreutils 9.7.
 
 ```sh

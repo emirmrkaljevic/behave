@@ -131,7 +131,8 @@ jobs:
           ./behave run examples/true
           ./behave run examples/chgrp
           ./behave run examples/chown
-          ./behave run examples/who
+          # Ubuntu 26.04 GNU who prints no records from a utmp file operand
+          ./behave run examples/who --skip-tag utmp-records
           ./behave run examples/stty
           ./behave run examples/users
           ./behave run examples/df
