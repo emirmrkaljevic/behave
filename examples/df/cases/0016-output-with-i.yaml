@@ -1,0 +1,15 @@
+name: --output with -i
+args:
+  - -i
+  - --output
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: options -i and --output are mutually exclusive
+    Try '$CMD --help' for more information.

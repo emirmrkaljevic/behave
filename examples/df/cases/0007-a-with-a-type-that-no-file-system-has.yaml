@@ -1,0 +1,14 @@
+name: -a with a type that no file system has
+args:
+  - -a
+  - -t
+  - nosuchfs
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: no file systems processed

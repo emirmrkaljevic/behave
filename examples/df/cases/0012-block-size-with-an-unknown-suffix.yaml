@@ -1,0 +1,13 @@
+name: --block-size with an unknown suffix
+args:
+  - --block-size=1Q
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid suffix in --block-size argument '1Q'

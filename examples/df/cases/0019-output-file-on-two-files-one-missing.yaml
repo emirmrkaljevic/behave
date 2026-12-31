@@ -1,0 +1,16 @@
+name: --output=file on two files, one missing
+args:
+  - --output=file
+  - a
+  - nofile
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    File
+    a
+  stderr: |
+    $CMD: nofile: No such file or directory

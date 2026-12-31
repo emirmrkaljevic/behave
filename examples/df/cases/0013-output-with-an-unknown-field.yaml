@@ -1,0 +1,14 @@
+name: --output with an unknown field
+args:
+  - --output=bogus
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: option --output: field 'bogus' unknown
+    Try '$CMD --help' for more information.

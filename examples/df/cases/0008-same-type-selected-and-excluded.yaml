@@ -1,0 +1,16 @@
+name: same type selected and excluded
+args:
+  - -t
+  - ext4
+  - -x
+  - ext4
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: file system type 'ext4' both selected and excluded

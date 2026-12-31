@@ -1,0 +1,14 @@
+name: missing file and an excluded type
+args:
+  - -x
+  - nosuchfs
+  - nofile
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: nofile: No such file or directory

@@ -1,0 +1,14 @@
+name: -B not a number
+args:
+  - -B
+  - x
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid -B argument 'x'

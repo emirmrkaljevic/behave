@@ -1,0 +1,14 @@
+name: --output=file on a regular file
+args:
+  - --output=file
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    File
+    a
+  stderr: ""

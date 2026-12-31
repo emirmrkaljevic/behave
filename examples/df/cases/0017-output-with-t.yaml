@@ -1,0 +1,15 @@
+name: --output with -T
+args:
+  - --output=target
+  - -T
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: options -T and --output are mutually exclusive
+    Try '$CMD --help' for more information.

@@ -1,0 +1,13 @@
+name: missing file with --total
+args:
+  - --total
+  - nofile
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: nofile: No such file or directory

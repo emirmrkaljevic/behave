@@ -1,0 +1,9 @@
+command: df
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - timestamp
+  - quotes
+recorded_from: df (GNU coreutils) 9.7

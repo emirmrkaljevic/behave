@@ -1,0 +1,14 @@
+name: --output with a field twice
+args:
+  - --output=size,size
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: option --output: field 'size' used more than once
+    Try '$CMD --help' for more information.

@@ -1,0 +1,14 @@
+name: -B negative
+args:
+  - -B
+  - "-1"
+  - a
+files:
+  a: ""
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid -B argument '-1'
