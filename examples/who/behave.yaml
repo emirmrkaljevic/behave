@@ -4,6 +4,5 @@ normalize:
   - ansi
   - workdir
   - cmd
-  - timestamp
   - quotes
 recorded_from: who (GNU coreutils) 9.7

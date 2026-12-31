@@ -2140,24 +2140,27 @@ behave diff examples/chown --impl ./coreutils-0.12.0/chown --ignore-stderr
 # 20/20
 ```
 
-## `who/`: 20 recorded cases for GNU `who`
+## `who/`: 35 recorded cases for GNU `who`
 
-Every case reads an empty utmp file passed as the operand, so the output does not depend on who is logged in on the machine running it. Covers the column headings for `-H` alone and with `-u`, `-a`, `-b`, `-d`, `-l`, `-p`, `-r`, `-t`, `-T` and `-s`, `-q` and `--count`, the shorter TIME column under `LC_ALL=C`, the two-operand `am i` form, a missing file, three operands and an unknown option.
+Every case reads a utmp file passed as the operand, so the output does not depend on who is logged in on the machine running it. Twenty cases use an empty file: the column headings for `-H` alone and with `-u`, `-a`, `-b`, `-d`, `-l`, `-p`, `-r`, `-t`, `-T` and `-s`, `-q` and `--count`, the shorter TIME column under `LC_ALL=C`, the two-operand `am i` form, a missing file, three operands and an unknown option.
+
+The other fifteen use real binary records (boot, run level, a login process, three sessions for two users with one remote host, a dead process), stored as base64 with `behave add --file-from` and replayed with `TZ` and `LC_ALL` set: the default listing with the host comment, `-H`, `-b`, `-q`, `-u` and `-T` on ttys that do not exist, `-a` with and without headings, `-d`, `-l`, `-r`, `-t` with no clock change records, ISO times under `C.UTF-8`, times shifted by `TZ`, and a truncated last record.
 Recorded with GNU coreutils 9.7.
 
 ```sh
 behave run examples/who
-# who vs who: 20/20 passed, 0 failed, 0 skipped
+# who vs who: 35/35 passed, 0 failed, 0 skipped
 ```
 
 Against uutils 0.12.0:
 
 ```sh
 behave diff examples/who --impl ./coreutils-0.12.0/who
-# 5/20: the TIME heading is padded to 10 columns in both C and C.UTF-8, where GNU uses 12 and 16,
-# plus clap usage errors for the bad operand and option cases
+# 18/35: every record is printed the same way; the TIME heading is padded to 10 columns
+# in both C and C.UTF-8, where GNU uses 12 and 16, plus clap usage errors for the bad
+# operand and option cases
 behave diff examples/who --impl ./coreutils-0.12.0/who --ignore-stderr
-# 7/20
+# 20/35
 ```
 
 ## `stty/`: 20 recorded cases for GNU `stty`
