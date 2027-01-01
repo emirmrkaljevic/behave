@@ -7,6 +7,7 @@ files:
   b: x
 tags:
   - manual
+  - gnu-3.12
 expect:
   exit: 1
   stdout: ""

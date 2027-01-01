@@ -2,6 +2,7 @@ name: no operands
 args: []
 tags:
   - manual
+  - gnu-3.12
 expect:
   exit: 2
   stdout: ""

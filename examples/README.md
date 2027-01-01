@@ -2299,7 +2299,7 @@ behave diff examples/bracket --impl ./coreutils-0.12.0/[ --ignore-stderr
 ## `cmp/`: 24 recorded cases for GNU `cmp`
 
 Identical and differing files, a difference on a later line, EOF on a shorter or empty file, `-s`, `-l`, `-b` and `-lb`, `-n` with a plain number and with a `KiB` suffix, `-i` with one and two skips, skip operands after the file names, `-` and a single operand reading stdin, a file compared with itself, a missing file, no operands, an unknown option and a bad `-n` value.
-Recorded with GNU diffutils 3.10.
+Recorded with GNU diffutils 3.10. Four cases are tagged `gnu-3.12`: from that release GNU quotes file names in EOF messages, so skip them with `--skip-tag gnu-3.12` on a newer GNU.
 
 ```sh
 behave run examples/cmp
@@ -2310,7 +2310,7 @@ Against uutils diffutils 0.6.0 (a symlink named `cmp` pointing at the multicall 
 
 ```sh
 behave diff examples/cmp --impl ./diffutils-0.6.0/cmp
-# 17/24: file names in EOF messages are quoted ('a' vs a), usage and unknown option errors are worded differently
+# 17/24: file names in EOF messages are quoted ('a' vs a, as GNU 3.12 also does), usage and unknown option errors are worded differently
 behave diff examples/cmp --impl ./diffutils-0.6.0/cmp --ignore-stderr
 # 23/24: "cmp -n 1KiB a b" exits 2 with "invalid --bytes value", GNU takes the suffix
 ```
