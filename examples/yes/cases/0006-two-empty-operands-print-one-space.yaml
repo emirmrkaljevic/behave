@@ -1,0 +1,11 @@
+name: two empty operands print one space
+args:
+  - ""
+  - ""
+stdout_limit: 6
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: " \n \n \n"
+  stderr: ""

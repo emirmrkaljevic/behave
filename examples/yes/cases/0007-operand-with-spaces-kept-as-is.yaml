@@ -1,0 +1,10 @@
+name: operand with spaces kept as is
+args:
+  - 'a  b '
+stdout_limit: 14
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: "a  b \na  b \na "
+  stderr: ""

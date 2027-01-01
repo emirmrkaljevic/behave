@@ -1,0 +1,12 @@
+name: unknown long option
+args:
+  - --foo
+stdout_limit: 100
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: unrecognized option '--foo'
+    Try '$CMD --help' for more information.

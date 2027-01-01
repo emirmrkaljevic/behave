@@ -1,0 +1,17 @@
+name: several words joined by spaces
+args:
+  - a
+  - b
+  - c
+stdout_limit: 30
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |
+    a b c
+    a b c
+    a b c
+    a b c
+    a b c
+  stderr: ""

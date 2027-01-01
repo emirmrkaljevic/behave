@@ -1,0 +1,12 @@
+name: cut mid line
+args: []
+stdout_limit: 5
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |-
+    y
+    y
+    y
+  stderr: ""

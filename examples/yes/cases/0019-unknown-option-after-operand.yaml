@@ -1,0 +1,13 @@
+name: unknown option after operand
+args:
+  - abc
+  - -x
+stdout_limit: 100
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'x'
+    Try '$CMD --help' for more information.

@@ -1,0 +1,12 @@
+name: negative number operand
+args:
+  - "-1"
+stdout_limit: 9
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- '1'
+    Try '$CMD --help' for more information.

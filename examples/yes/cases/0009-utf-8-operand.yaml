@@ -1,0 +1,11 @@
+name: utf-8 operand
+args:
+  - čšž ü
+stdout_limit: 21
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout:
+    base64: xI3FocW+IMO8CsSNxaHFviDDvArE
+  stderr: ""

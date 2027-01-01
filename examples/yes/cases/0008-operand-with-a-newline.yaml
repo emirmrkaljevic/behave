@@ -1,0 +1,20 @@
+name: operand with a newline
+args:
+  - |-
+    a
+    b
+stdout_limit: 16
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |
+    a
+    b
+    a
+    b
+    a
+    b
+    a
+    b
+  stderr: ""

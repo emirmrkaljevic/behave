@@ -1,0 +1,10 @@
+name: empty string operand prints empty lines
+args:
+  - ""
+stdout_limit: 4
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: "\n\n\n\n"
+  stderr: ""

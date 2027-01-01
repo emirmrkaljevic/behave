@@ -1,0 +1,13 @@
+name: double dash before option-like operand
+args:
+  - --
+  - --help
+stdout_limit: 14
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |
+    --help
+    --help
+  stderr: ""

@@ -1,0 +1,14 @@
+name: double dash twice
+args:
+  - --
+  - --
+stdout_limit: 9
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |
+    --
+    --
+    --
+  stderr: ""

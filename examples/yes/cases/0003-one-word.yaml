@@ -1,0 +1,13 @@
+name: one word
+args:
+  - abc
+stdout_limit: 12
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |
+    abc
+    abc
+    abc
+  stderr: ""

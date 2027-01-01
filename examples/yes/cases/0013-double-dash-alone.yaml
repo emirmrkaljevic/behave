@@ -1,0 +1,13 @@
+name: double dash alone
+args:
+  - --
+stdout_limit: 6
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |
+    y
+    y
+    y
+  stderr: ""

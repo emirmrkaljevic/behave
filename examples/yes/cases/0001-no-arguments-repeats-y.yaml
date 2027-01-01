@@ -1,0 +1,13 @@
+name: no arguments repeats y
+args: []
+stdout_limit: 8
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |
+    y
+    y
+    y
+    y
+  stderr: ""

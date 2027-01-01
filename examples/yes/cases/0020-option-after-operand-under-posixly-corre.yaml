@@ -1,0 +1,15 @@
+name: option after operand under POSIXLY_CORRECT
+args:
+  - abc
+  - -x
+env:
+  POSIXLY_CORRECT: "1"
+stdout_limit: 14
+tags:
+  - manual
+expect:
+  exit: 141
+  stdout: |
+    abc -x
+    abc -x
+  stderr: ""

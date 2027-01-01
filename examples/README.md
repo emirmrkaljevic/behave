@@ -2259,3 +2259,22 @@ behave diff examples/pinky --impl ./coreutils-0.12.0/pinky
 behave diff examples/pinky --impl ./coreutils-0.12.0/pinky --ignore-stderr
 # 14/20: the heading pads Name to 19 columns and TTY to 9, GNU uses 20 and 8
 ```
+
+## `yes/`: 21 recorded cases for GNU `yes`
+
+`yes` never stops on its own, so every case sets `stdout_limit`: behave keeps the first N bytes and closes the pipe, as `yes | head -c N` would, and the recorded exit is 141 (SIGPIPE). Covers the default `y`, a cut in the middle of a line, one and many operands joined by spaces, empty operands, spaces and a newline inside an operand, UTF-8, a 300-byte operand, `-` and `--` as operands, ignoring stdin, unknown short and long options before and after an operand, a negative number, and `POSIXLY_CORRECT` option parsing after an operand.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/yes
+# yes vs yes: 21/21 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0:
+
+```sh
+behave diff examples/yes --impl ./coreutils-0.12.0/yes
+# 16/21: four stderr wording failures on unknown options, plus the case below
+behave diff examples/yes --impl ./coreutils-0.12.0/yes --ignore-stderr
+# 20/21: with POSIXLY_CORRECT set, "yes abc -x" should repeat "abc -x", uutils rejects -x
+```
