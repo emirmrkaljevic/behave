@@ -1,0 +1,14 @@
+name: quiet long option
+args:
+  - --quiet
+  - a
+  - b
+files:
+  a: abc
+  b: abd
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

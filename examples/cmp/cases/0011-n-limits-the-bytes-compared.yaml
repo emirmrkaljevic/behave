@@ -1,0 +1,15 @@
+name: n limits the bytes compared
+args:
+  - -n
+  - "3"
+  - a
+  - b
+files:
+  a: abcX
+  b: abcY
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

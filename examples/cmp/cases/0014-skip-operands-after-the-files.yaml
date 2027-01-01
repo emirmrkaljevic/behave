@@ -1,0 +1,15 @@
+name: skip operands after the files
+args:
+  - a
+  - b
+  - "2"
+  - "1"
+files:
+  a: XXabc
+  b: Yabc
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

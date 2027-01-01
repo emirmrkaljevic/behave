@@ -1,0 +1,15 @@
+name: identical files
+args:
+  - a
+  - b
+files:
+  a: |
+    same
+  b: |
+    same
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

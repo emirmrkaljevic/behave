@@ -1,0 +1,14 @@
+name: EOF on shorter file
+args:
+  - a
+  - b
+files:
+  a: abc
+  b: abcdef
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: EOF on a after byte 3, in line 1

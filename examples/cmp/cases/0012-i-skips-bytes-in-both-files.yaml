@@ -1,0 +1,15 @@
+name: i skips bytes in both files
+args:
+  - -i
+  - "2"
+  - a
+  - b
+files:
+  a: XXabc
+  b: YYabc
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

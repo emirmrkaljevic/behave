@@ -1,0 +1,16 @@
+name: l and b together
+args:
+  - -lb
+  - a
+  - b
+files:
+  a: abcd
+  b: xbyd
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    1 141 a    170 x
+    3 143 c    171 y
+  stderr: ""

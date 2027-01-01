@@ -1,0 +1,12 @@
+name: file compared with itself
+args:
+  - a
+  - a
+files:
+  a: abc
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

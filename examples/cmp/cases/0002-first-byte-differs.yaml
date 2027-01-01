@@ -1,0 +1,16 @@
+name: first byte differs
+args:
+  - a
+  - b
+files:
+  a: |
+    abc
+  b: |
+    xbc
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    a b differ: byte 1, line 1
+  stderr: ""

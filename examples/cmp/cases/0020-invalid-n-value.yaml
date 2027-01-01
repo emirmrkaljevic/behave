@@ -1,0 +1,17 @@
+name: invalid n value
+args:
+  - -n
+  - abc
+  - a
+  - b
+files:
+  a: x
+  b: x
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: invalid --bytes value 'abc'
+    $CMD: Try '$CMD --help' for more information.

@@ -1,0 +1,15 @@
+name: i with two skips
+args:
+  - -i
+  - "2:1"
+  - a
+  - b
+files:
+  a: XXabc
+  b: Yabc
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

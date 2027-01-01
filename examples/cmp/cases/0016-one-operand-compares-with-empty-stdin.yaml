@@ -1,0 +1,12 @@
+name: one operand compares with empty stdin
+args:
+  - a
+files:
+  a: abc
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: EOF on - which is empty

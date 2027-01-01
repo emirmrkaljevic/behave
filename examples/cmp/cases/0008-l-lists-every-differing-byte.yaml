@@ -1,0 +1,16 @@
+name: l lists every differing byte
+args:
+  - -l
+  - a
+  - b
+files:
+  a: abcd
+  b: xbyd
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    1 141 170
+    3 143 171
+  stderr: ""

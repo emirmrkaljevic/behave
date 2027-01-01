@@ -1,0 +1,16 @@
+name: unknown option
+args:
+  - -Z
+  - a
+  - b
+files:
+  a: x
+  b: x
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: invalid option -- 'Z'
+    $CMD: Try '$CMD --help' for more information.

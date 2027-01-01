@@ -1,0 +1,8 @@
+command: cmp
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+recorded_from: "cmp (GNU diffutils) 3.10"

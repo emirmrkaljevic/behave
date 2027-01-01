@@ -1,0 +1,14 @@
+name: s is silent on difference
+args:
+  - -s
+  - a
+  - b
+files:
+  a: abc
+  b: abd
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,14 @@
+name: dash reads stdin
+args:
+  - a
+  - '-'
+stdin: "abd"
+files:
+  a: abc
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    a - differ: byte 3, line 1
+  stderr: ""

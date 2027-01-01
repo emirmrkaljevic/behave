@@ -1,0 +1,16 @@
+name: bytes suffix on n
+args:
+  - -n
+  - 1KiB
+  - a
+  - b
+files:
+  a: abcX
+  b: abcY
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    a b differ: byte 4, line 1
+  stderr: ""

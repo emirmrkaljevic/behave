@@ -1,0 +1,15 @@
+name: b prints the differing bytes
+args:
+  - -b
+  - a
+  - b
+files:
+  a: abc
+  b: abd
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    a b differ: byte 3, line 1 is 143 c 144 d
+  stderr: ""

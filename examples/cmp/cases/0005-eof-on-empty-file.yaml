@@ -1,0 +1,14 @@
+name: EOF on empty file
+args:
+  - a
+  - b
+files:
+  a: ""
+  b: x
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: |
+    $CMD: EOF on a which is empty
