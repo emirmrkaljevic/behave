@@ -1,0 +1,10 @@
+name: bang alone is a plain string
+args:
+  - '!'
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

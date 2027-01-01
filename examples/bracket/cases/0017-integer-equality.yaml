@@ -1,0 +1,12 @@
+name: integer equality
+args:
+  - "1"
+  - -eq
+  - "1"
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

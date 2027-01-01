@@ -1,0 +1,12 @@
+name: -o with one false side
+args:
+  - ""
+  - -o
+  - x
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,11 @@
+name: closing bracket not last
+args:
+  - ']'
+  - x
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    [: missing ']'

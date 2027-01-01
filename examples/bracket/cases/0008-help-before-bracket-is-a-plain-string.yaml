@@ -1,0 +1,10 @@
+name: --help before bracket is a plain string
+args:
+  - --help
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

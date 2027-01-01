@@ -1,0 +1,12 @@
+name: missing closing bracket
+args:
+  - "1"
+  - =
+  - "1"
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    [: missing ']'

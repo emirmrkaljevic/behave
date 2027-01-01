@@ -1,0 +1,12 @@
+name: equal strings
+args:
+  - "1"
+  - =
+  - "1"
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

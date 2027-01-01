@@ -1,0 +1,11 @@
+name: -f on a missing file
+args:
+  - -f
+  - missing
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

@@ -1,0 +1,11 @@
+name: -z on empty string
+args:
+  - -z
+  - ""
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

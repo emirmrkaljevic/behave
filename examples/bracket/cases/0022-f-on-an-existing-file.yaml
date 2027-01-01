@@ -1,0 +1,13 @@
+name: -f on an existing file
+args:
+  - -f
+  - data.txt
+  - ']'
+files:
+  data.txt: hello
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

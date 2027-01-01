@@ -1,0 +1,11 @@
+name: -d on the work dir
+args:
+  - -d
+  - .
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

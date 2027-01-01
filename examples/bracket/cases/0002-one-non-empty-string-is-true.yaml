@@ -1,0 +1,10 @@
+name: one non-empty string is true
+args:
+  - x
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

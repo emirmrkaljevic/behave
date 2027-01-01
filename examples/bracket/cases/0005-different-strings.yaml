@@ -1,0 +1,12 @@
+name: different strings
+args:
+  - "1"
+  - =
+  - "2"
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

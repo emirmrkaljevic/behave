@@ -1,0 +1,10 @@
+name: -n alone is a plain string
+args:
+  - -n
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

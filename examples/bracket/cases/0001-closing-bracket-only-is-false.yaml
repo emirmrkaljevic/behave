@@ -1,0 +1,9 @@
+name: closing bracket only is false
+args:
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: ""
+  stderr: ""

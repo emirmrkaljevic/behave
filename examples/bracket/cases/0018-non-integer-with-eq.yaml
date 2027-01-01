@@ -1,0 +1,13 @@
+name: non-integer with -eq
+args:
+  - a
+  - -eq
+  - "1"
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    [: invalid integer 'a'

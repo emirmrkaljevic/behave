@@ -1,0 +1,16 @@
+name: -a joins two comparisons
+args:
+  - "1"
+  - -lt
+  - "2"
+  - -a
+  - "2"
+  - -lt
+  - "3"
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

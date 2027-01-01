@@ -1,0 +1,9 @@
+name: no arguments at all
+args: []
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    [: missing ']'

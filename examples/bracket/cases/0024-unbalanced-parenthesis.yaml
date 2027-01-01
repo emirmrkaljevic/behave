@@ -1,0 +1,12 @@
+name: unbalanced parenthesis
+args:
+  - (
+  - x
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    [: missing argument after 'x'

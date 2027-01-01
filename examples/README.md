@@ -2278,3 +2278,21 @@ behave diff examples/yes --impl ./coreutils-0.12.0/yes
 behave diff examples/yes --impl ./coreutils-0.12.0/yes --ignore-stderr
 # 20/21: with POSIXLY_CORRECT set, "yes abc -x" should repeat "abc -x", uutils rejects -x
 ```
+## `bracket/`: 25 recorded cases for GNU `[`
+
+`[` is `test` that wants a closing `]` as its last argument. These cases stay on what is specific to that form: a missing or misplaced `]`, no arguments at all, `--help`, `--version`, `-n` and `!` read as plain strings when they come before `]`, `]` itself as an operand, empty and non-empty strings, string and integer comparisons, a non-integer with `-eq`, `-a` and `-o`, parentheses (balanced and not), an extra argument, and `-f` / `-d` on files in the work dir.
+Recorded with GNU coreutils 9.7.
+
+```sh
+behave run examples/bracket
+# [ vs [: 25/25 passed, 0 failed, 0 skipped
+```
+
+Against uutils 0.12.0 (a symlink named `[` pointing at the multicall binary):
+
+```sh
+behave diff examples/bracket --impl ./coreutils-0.12.0/[
+# 24/25: for "[ x y ]" GNU says "missing argument after 'y'", uutils says "extra argument 'y'"
+behave diff examples/bracket --impl ./coreutils-0.12.0/[ --ignore-stderr
+# 25/25
+```

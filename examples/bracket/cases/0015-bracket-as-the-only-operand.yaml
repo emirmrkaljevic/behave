@@ -1,0 +1,10 @@
+name: bracket as the only operand
+args:
+  - ']'
+  - ']'
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""
