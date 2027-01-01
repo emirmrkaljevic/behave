@@ -710,3 +710,26 @@ func TestRunUnsetEnvRejectsBadName(t *testing.T) {
 		}
 	}
 }
+
+func TestStdoutLimitEndsEndlessOutput(t *testing.T) {
+	c := &spec.Case{Args: []string{"-c", "while :; do echo y; done"}, StdoutLimit: 6}
+	o, err := Run("sh", c, 5*time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := o.Result
+	if r.TimedOut || string(r.Stdout.Bytes()) != "y\ny\ny\n" || r.Exit != 141 {
+		t.Fatalf("timed out %v, stdout %q, exit %d", r.TimedOut, r.Stdout.Bytes(), r.Exit)
+	}
+}
+
+func TestStdoutLimitAboveOutput(t *testing.T) {
+	c := &spec.Case{Args: []string{"-c", "echo short; exit 2"}, StdoutLimit: 100}
+	o, err := Run("sh", c, time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(o.Result.Stdout.Bytes()); got != "short\n" || o.Result.Exit != 2 {
+		t.Fatalf("%q %d", got, o.Result.Exit)
+	}
+}

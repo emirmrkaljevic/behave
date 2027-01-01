@@ -334,19 +334,23 @@ func cmdAdd(args []string) error {
 	fs.Var(&replaces, "replace", "extra regex replacement PATTERN=>WITH for this case, repeatable")
 	fs.Var(&tags, "tag", "tag to attach to the case, repeatable")
 	timeout := fs.Int("timeout", 0, "per-case timeout in ms (0 uses spec default)")
+	stdoutLimit := fs.Int("stdout-limit", 0, "close stdout after this many bytes, like piping into head -c (0 reads it all)")
 	runs := fs.Int("runs", engine.DefaultRuns, "run the case this many times; any difference marks it flaky")
 	rest, err := parse(fs, args)
 	if err != nil {
 		return err
 	}
 	if len(rest) < 1 || rest[0] == "--" {
-		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--mode P=OCTAL] [--mtime P=TIME] [--env K=V] [--unset-env K] [--cwd DIR] [--normalize N] [--replace P=>W] [--tag T] [--timeout MS] [--runs N] -- ARGS...")
+		return errors.New("usage: behave add <spec-dir> [--name N] [--stdin S] [--file N=C] [--mode P=OCTAL] [--mtime P=TIME] [--env K=V] [--unset-env K] [--cwd DIR] [--normalize N] [--replace P=>W] [--tag T] [--timeout MS] [--stdout-limit N] [--runs N] -- ARGS...")
 	}
 	if err := checkRuns(*runs); err != nil {
 		return err
 	}
 	if *timeout < 0 {
 		return fmt.Errorf("--timeout %d: must be >= 0", *timeout)
+	}
+	if *stdoutLimit < 0 {
+		return fmt.Errorf("--stdout-limit %d: must be >= 0", *stdoutLimit)
 	}
 	s, err := spec.Load(rest[0])
 	if err != nil {
@@ -356,7 +360,7 @@ func cmdAdd(args []string) error {
 	if len(cargs) > 0 && cargs[0] == "--" {
 		cargs = cargs[1:]
 	}
-	c := &spec.Case{Name: *name, Args: append([]string{}, cargs...), Cwd: *cwd, UnsetEnv: unsetEnvs, Normalize: norms, TimeoutMS: *timeout, Tags: []string{"manual"}}
+	c := &spec.Case{Name: *name, Args: append([]string{}, cargs...), Cwd: *cwd, UnsetEnv: unsetEnvs, Normalize: norms, TimeoutMS: *timeout, StdoutLimit: *stdoutLimit, Tags: []string{"manual"}}
 	for _, t := range tags {
 		if t != "" && !contains(c.Tags, t) {
 			c.Tags = append(c.Tags, t)

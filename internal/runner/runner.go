@@ -132,6 +132,9 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	cmd.Stdin = bytes.NewReader(c.Stdin.Bytes())
 	var so, se capBuf
 	cmd.Stdout, cmd.Stderr = &so, &se
+	if c.StdoutLimit > 0 {
+		cmd.Stdout = &limitBuf{buf: &so, left: c.StdoutLimit}
+	}
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	cmd.Cancel = func() error { return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL) }
 	cmd.WaitDelay = time.Second
@@ -146,7 +149,9 @@ func Run(command string, c *spec.Case, defTimeout time.Duration) (*Output, error
 	case ctx.Err() == context.DeadlineExceeded:
 		out.Result.TimedOut = true
 		out.Result.Exit = -1
-	case err == nil:
+	case err == nil, errors.Is(err, errStdoutLimit):
+		// The command exited 0 after its output was cut, which happens when
+		// it finished writing just as the limit was reached.
 	case errors.As(err, &ee):
 		out.Result.Exit = ee.ExitCode()
 		if ws, ok := ee.Sys().(syscall.WaitStatus); ok && ws.Signaled() {
@@ -798,4 +803,25 @@ func (c *capBuf) Write(p []byte) (int, error) {
 		}
 	}
 	return len(p), nil
+}
+
+var errStdoutLimit = errors.New("stdout limit reached")
+
+// limitBuf keeps the first left bytes of stdout and then fails the write, so
+// exec closes the read end of the pipe and the command's next write gets
+// EPIPE or SIGPIPE.
+type limitBuf struct {
+	buf  *capBuf
+	left int
+}
+
+func (l *limitBuf) Write(p []byte) (int, error) {
+	if len(p) < l.left {
+		l.left -= len(p)
+		return l.buf.Write(p)
+	}
+	n := l.left
+	l.left = 0
+	_, _ = l.buf.Write(p[:n])
+	return n, errStdoutLimit
 }

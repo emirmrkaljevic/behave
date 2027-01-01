@@ -51,16 +51,17 @@ func Run(ctx context.Context, version string) error {
 }
 
 type ExecIn struct {
-	Command   string            `json:"command" jsonschema:"program name or path"`
-	Args      []string          `json:"args,omitempty" jsonschema:"arguments"`
-	Stdin     string            `json:"stdin,omitempty" jsonschema:"standard input"`
-	Env       map[string]string `json:"env,omitempty" jsonschema:"environment variables, name to value"`
-	UnsetEnv  []string          `json:"unset_env,omitempty" jsonschema:"default environment variables to remove, e.g. TZ or HOME"`
-	Files     map[string]string `json:"files,omitempty" jsonschema:"files to create in the work dir, name to content"`
-	Modes     map[string]string `json:"modes,omitempty" jsonschema:"initial octal modes for input files or directories, path to octal"`
-	Mtimes    map[string]string `json:"mtimes,omitempty" jsonschema:"initial modification times for input files or directories, path to RFC3339 timestamp"`
-	Cwd       string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
-	TimeoutMS int               `json:"timeout_ms,omitempty" jsonschema:"timeout in milliseconds (default 5000)"`
+	Command     string            `json:"command" jsonschema:"program name or path"`
+	Args        []string          `json:"args,omitempty" jsonschema:"arguments"`
+	Stdin       string            `json:"stdin,omitempty" jsonschema:"standard input"`
+	Env         map[string]string `json:"env,omitempty" jsonschema:"environment variables, name to value"`
+	UnsetEnv    []string          `json:"unset_env,omitempty" jsonschema:"default environment variables to remove, e.g. TZ or HOME"`
+	Files       map[string]string `json:"files,omitempty" jsonschema:"files to create in the work dir, name to content"`
+	Modes       map[string]string `json:"modes,omitempty" jsonschema:"initial octal modes for input files or directories, path to octal"`
+	Mtimes      map[string]string `json:"mtimes,omitempty" jsonschema:"initial modification times for input files or directories, path to RFC3339 timestamp"`
+	Cwd         string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
+	TimeoutMS   int               `json:"timeout_ms,omitempty" jsonschema:"timeout in milliseconds (default 5000)"`
+	StdoutLimit int               `json:"stdout_limit,omitempty" jsonschema:"close stdout after this many bytes, like piping into head -c (for commands that never stop writing)"`
 }
 
 type ExecOut struct {
@@ -80,7 +81,7 @@ func execTool(_ context.Context, _ *mcp.CallToolRequest, in ExecIn) (*mcp.CallTo
 	if in.Command == "" {
 		return nil, ExecOut{}, errors.New("command is required")
 	}
-	c := &spec.Case{Args: in.Args, Env: in.Env, UnsetEnv: in.UnsetEnv, Files: in.Files, Modes: in.Modes, Mtimes: in.Mtimes, Cwd: in.Cwd, TimeoutMS: in.TimeoutMS}
+	c := &spec.Case{Args: in.Args, Env: in.Env, UnsetEnv: in.UnsetEnv, Files: in.Files, Modes: in.Modes, Mtimes: in.Mtimes, Cwd: in.Cwd, TimeoutMS: in.TimeoutMS, StdoutLimit: in.StdoutLimit}
 	if in.Stdin != "" {
 		c.Stdin = spec.NewBlob([]byte(in.Stdin))
 	}
@@ -175,21 +176,22 @@ type ReplaceRule struct {
 }
 
 type AddIn struct {
-	Dir       string            `json:"dir" jsonschema:"spec directory"`
-	Name      string            `json:"name,omitempty" jsonschema:"short description of the case"`
-	Args      []string          `json:"args" jsonschema:"arguments"`
-	Stdin     string            `json:"stdin,omitempty" jsonschema:"standard input"`
-	Env       map[string]string `json:"env,omitempty" jsonschema:"environment variables, name to value"`
-	UnsetEnv  []string          `json:"unset_env,omitempty" jsonschema:"default environment variables to remove, e.g. TZ or HOME"`
-	Files     map[string]string `json:"files,omitempty" jsonschema:"input files, name to content"`
-	Modes     map[string]string `json:"modes,omitempty" jsonschema:"initial octal modes for input files or directories, path to octal"`
-	Mtimes    map[string]string `json:"mtimes,omitempty" jsonschema:"initial modification times for input files or directories, path to RFC3339 timestamp"`
-	Cwd       string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
-	Normalize []string          `json:"normalize,omitempty" jsonschema:"extra built-in normalizers for this case"`
-	Replace   []ReplaceRule     `json:"replace,omitempty" jsonschema:"extra regex replacements for this case"`
-	TimeoutMS int               `json:"timeout_ms,omitempty" jsonschema:"per-case timeout in milliseconds (0 uses spec default)"`
-	Tags      []string          `json:"tags,omitempty" jsonschema:"extra tags to attach to the case (manual is always included)"`
-	Runs      *int              `json:"runs,omitempty" jsonschema:"run the case this many times while recording, 1 to 50 (default 3); any difference marks it flaky, 1 turns the check off"`
+	Dir         string            `json:"dir" jsonschema:"spec directory"`
+	Name        string            `json:"name,omitempty" jsonschema:"short description of the case"`
+	Args        []string          `json:"args" jsonschema:"arguments"`
+	Stdin       string            `json:"stdin,omitempty" jsonschema:"standard input"`
+	Env         map[string]string `json:"env,omitempty" jsonschema:"environment variables, name to value"`
+	UnsetEnv    []string          `json:"unset_env,omitempty" jsonschema:"default environment variables to remove, e.g. TZ or HOME"`
+	Files       map[string]string `json:"files,omitempty" jsonschema:"input files, name to content"`
+	Modes       map[string]string `json:"modes,omitempty" jsonschema:"initial octal modes for input files or directories, path to octal"`
+	Mtimes      map[string]string `json:"mtimes,omitempty" jsonschema:"initial modification times for input files or directories, path to RFC3339 timestamp"`
+	Cwd         string            `json:"cwd,omitempty" jsonschema:"relative subdirectory inside the work dir to run in"`
+	Normalize   []string          `json:"normalize,omitempty" jsonschema:"extra built-in normalizers for this case"`
+	Replace     []ReplaceRule     `json:"replace,omitempty" jsonschema:"extra regex replacements for this case"`
+	TimeoutMS   int               `json:"timeout_ms,omitempty" jsonschema:"per-case timeout in milliseconds (0 uses spec default)"`
+	StdoutLimit int               `json:"stdout_limit,omitempty" jsonschema:"close stdout after this many bytes, like piping into head -c (0 reads it all)"`
+	Tags        []string          `json:"tags,omitempty" jsonschema:"extra tags to attach to the case (manual is always included)"`
+	Runs        *int              `json:"runs,omitempty" jsonschema:"run the case this many times while recording, 1 to 50 (default 3); any difference marks it flaky, 1 turns the check off"`
 }
 
 type CaseOut struct {
@@ -217,11 +219,14 @@ func addTool(_ context.Context, _ *mcp.CallToolRequest, in AddIn) (*mcp.CallTool
 	if in.TimeoutMS < 0 {
 		return nil, CaseOut{}, fmt.Errorf("timeout_ms %d: must be >= 0", in.TimeoutMS)
 	}
+	if in.StdoutLimit < 0 {
+		return nil, CaseOut{}, fmt.Errorf("stdout_limit %d: must be >= 0", in.StdoutLimit)
+	}
 	s, err := spec.Load(in.Dir)
 	if err != nil {
 		return nil, CaseOut{}, err
 	}
-	c := &spec.Case{Name: in.Name, Args: append([]string{}, in.Args...), Env: in.Env, UnsetEnv: in.UnsetEnv, Files: in.Files, Modes: in.Modes, Mtimes: in.Mtimes, Cwd: in.Cwd, Normalize: in.Normalize, TimeoutMS: in.TimeoutMS, Tags: []string{"manual"}}
+	c := &spec.Case{Name: in.Name, Args: append([]string{}, in.Args...), Env: in.Env, UnsetEnv: in.UnsetEnv, Files: in.Files, Modes: in.Modes, Mtimes: in.Mtimes, Cwd: in.Cwd, Normalize: in.Normalize, TimeoutMS: in.TimeoutMS, StdoutLimit: in.StdoutLimit, Tags: []string{"manual"}}
 	for _, t := range in.Tags {
 		if t != "" && !has(c.Tags, t) {
 			c.Tags = append(c.Tags, t)

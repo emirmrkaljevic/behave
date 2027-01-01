@@ -16,13 +16,13 @@ import (
 
 // Meta is stored in <dir>/behave.yaml.
 type Meta struct {
-	Command    string   `yaml:"command"`              // program recorded from (name or path)
-	TimeoutMS  int      `yaml:"timeout_ms,omitempty"` // default per-case timeout
+	Command    string            `yaml:"command"`              // program recorded from (name or path)
+	TimeoutMS  int               `yaml:"timeout_ms,omitempty"` // default per-case timeout
 	Env        map[string]string `yaml:"env,omitempty"`        // default env vars for every case
 	UnsetEnv   []string          `yaml:"unset_env,omitempty"`  // default env vars removed for every case
 	Normalize  []string          `yaml:"normalize,omitempty"`  // built-in normalizers to apply
 	Replace    []Rule            `yaml:"replace,omitempty"`    // extra regex replacements
-	RecordedBy string   `yaml:"recorded_by,omitempty"`
+	RecordedBy string            `yaml:"recorded_by,omitempty"`
 	// RecordedFrom is the first line of `<command> --version` at record time,
 	// e.g. "tail (GNU coreutils) 9.7", so a reader knows which release the
 	// expectations describe.
@@ -49,9 +49,13 @@ type Case struct {
 	Normalize []string          `yaml:"normalize,omitempty"` // extra built-in normalizers for this case
 	Replace   []Rule            `yaml:"replace,omitempty"`   // extra regex replacements for this case
 	TimeoutMS int               `yaml:"timeout_ms,omitempty"`
-	Tags      []string          `yaml:"tags,omitempty"`
-	Flaky     bool              `yaml:"flaky,omitempty"` // non-deterministic; skipped by diff
-	Expect    *Result           `yaml:"expect,omitempty"`
+	// StdoutLimit stops reading stdout after this many bytes and closes the
+	// pipe, as "| head -c N" would, so a command that never stops writing
+	// (yes, seq with no end) ends on SIGPIPE instead of the timeout.
+	StdoutLimit int      `yaml:"stdout_limit,omitempty"`
+	Tags        []string `yaml:"tags,omitempty"`
+	Flaky       bool     `yaml:"flaky,omitempty"` // non-deterministic; skipped by diff
+	Expect      *Result  `yaml:"expect,omitempty"`
 
 	File string `yaml:"-"` // path on disk
 }
