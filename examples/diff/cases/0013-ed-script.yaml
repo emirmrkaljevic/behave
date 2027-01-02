@@ -1,0 +1,29 @@
+name: ed script
+args:
+  - -e
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+    TWO
+    three
+    four
+    five
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    4a
+    five
+    .
+    2c
+    TWO
+    .
+  stderr: ""

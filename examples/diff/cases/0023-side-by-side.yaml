@@ -1,0 +1,25 @@
+name: side by side
+args:
+  - -y
+  - -W
+  - "30"
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+    TWO
+    three
+    four
+    five
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: "one\t\tone\ntwo\t      |\tTWO\nthree\t\tthree\nfour\t\tfour\n\t      >\tfive\n"
+  stderr: ""

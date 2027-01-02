@@ -1,0 +1,29 @@
+name: unified no newline at end
+args:
+  - -u
+  - --label
+  - a
+  - --label
+  - b
+  - a
+  - b
+files:
+  a: |
+    x
+    y
+  b: |-
+    x
+    y
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    --- a
+    +++ b
+    @@ -1,2 +1,2 @@
+     x
+    -y
+    +y
+    \ No newline at end of file
+  stderr: ""

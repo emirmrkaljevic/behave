@@ -1,0 +1,16 @@
+name: strip trailing cr
+args:
+  - --strip-trailing-cr
+  - a
+  - b
+files:
+  a: "x\r\ny\r\n"
+  b: |
+    x
+    y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

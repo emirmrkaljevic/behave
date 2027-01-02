@@ -1,0 +1,16 @@
+name: ignore all space
+args:
+  - -w
+  - a
+  - b
+files:
+  a: |
+    a b c
+  b: |
+    abc
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

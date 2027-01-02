@@ -1,0 +1,22 @@
+name: lines deleted
+args:
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+    four
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    2,3d1
+    < two
+    < three
+  stderr: ""

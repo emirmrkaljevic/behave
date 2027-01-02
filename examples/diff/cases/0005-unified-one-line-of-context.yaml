@@ -1,0 +1,40 @@
+name: unified one line of context
+args:
+  - -U
+  - "1"
+  - --label
+  - a
+  - --label
+  - b
+  - a
+  - b
+files:
+  a: |
+    1
+    2
+    3
+    4
+    5
+    6
+    7
+  b: |
+    1
+    2
+    3
+    X
+    5
+    6
+    7
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    --- a
+    +++ b
+    @@ -3,3 +3,3 @@
+     3
+    -4
+    +X
+     5
+  stderr: ""

@@ -1,0 +1,36 @@
+name: unified with labels
+args:
+  - -u
+  - --label
+  - a
+  - --label
+  - b
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+    TWO
+    three
+    four
+    five
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    --- a
+    +++ b
+    @@ -1,4 +1,5 @@
+     one
+    -two
+    +TWO
+     three
+     four
+    +five
+  stderr: ""

@@ -1,0 +1,28 @@
+name: normal diff
+args:
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+    TWO
+    three
+    four
+    five
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    2c2
+    < two
+    ---
+    > TWO
+    4a5
+    > five
+  stderr: ""

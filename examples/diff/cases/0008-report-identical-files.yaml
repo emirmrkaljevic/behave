@@ -1,0 +1,23 @@
+name: report identical files
+args:
+  - -s
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    Files a and b are identical
+  stderr: ""

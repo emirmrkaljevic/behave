@@ -2314,3 +2314,25 @@ behave diff examples/cmp --impl ./diffutils-0.6.0/cmp
 behave diff examples/cmp --impl ./diffutils-0.6.0/cmp --ignore-stderr
 # 23/24: "cmp -n 1KiB a b" exits 2 with "invalid --bytes value", GNU takes the suffix
 ```
+
+## `diff/`: 26 recorded cases for GNU `diff`
+
+Identical and differing files in normal, unified, context, ed and RCS output, `--label`, `-U 1`, `-q` and `-s`, the whitespace and case options `-i`, `-w`, `-b` and `-B`, a missing newline at the end of a file, `-` reading stdin, `-y` with `-W 30`, `--strip-trailing-cr`, `-t`, a file with a NUL byte, a missing file, no operands, one operand and an unknown option.
+Recorded with GNU diffutils 3.10. `--label` keeps the file dates out of the unified and context headers.
+
+```sh
+behave run examples/diff
+# diff vs diff: 26/26 passed, 0 failed, 0 skipped
+```
+
+Against uutils diffutils 0.6.0 (a symlink named `diff` pointing at the multicall binary):
+
+```sh
+behave diff examples/diff --impl ./diffutils-0.6.0/diff
+# 7/26: --label, -i, -w, -b, -B and --strip-trailing-cr are unrecognized options (exit 2)
+behave diff examples/diff --impl ./diffutils-0.6.0/diff --ignore-stderr
+# 10/26: a one-line add is written as "4a5,5", -e writes hunks first to last,
+# a file with a NUL byte gets a text diff instead of "Binary files a and b differ"
+```
+
+The one-line range and the ed hunk order are already fixed on uutils diffutils main after 0.6.0.

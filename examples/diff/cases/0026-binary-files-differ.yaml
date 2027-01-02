@@ -1,0 +1,14 @@
+name: binary files differ
+args:
+  - a
+  - b
+files:
+  a: "abc\0def\n"
+  b: "abc\0xyz\n"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    Binary files a and b differ
+  stderr: ""

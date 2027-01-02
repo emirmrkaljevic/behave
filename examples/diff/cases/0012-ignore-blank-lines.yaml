@@ -1,0 +1,19 @@
+name: ignore blank lines
+args:
+  - -B
+  - a
+  - b
+files:
+  a: |
+    x
+    y
+  b: |
+    x
+
+    y
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

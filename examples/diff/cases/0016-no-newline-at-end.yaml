@@ -1,0 +1,22 @@
+name: no newline at end
+args:
+  - a
+  - b
+files:
+  a: |
+    x
+    y
+  b: |-
+    x
+    y
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    2c2
+    < y
+    ---
+    > y
+    \ No newline at end of file
+  stderr: ""

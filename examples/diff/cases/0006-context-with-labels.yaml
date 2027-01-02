@@ -1,0 +1,41 @@
+name: context with labels
+args:
+  - -c
+  - --label
+  - a
+  - --label
+  - b
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+    TWO
+    three
+    four
+    five
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    *** a
+    --- b
+    ***************
+    *** 1,4 ****
+      one
+    ! two
+      three
+      four
+    --- 1,5 ----
+      one
+    ! TWO
+      three
+      four
+    + five
+  stderr: ""
