@@ -1,0 +1,23 @@
+name: two operands
+args:
+  - mine
+  - older
+files:
+  mine: |
+    one
+    two
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after 'older'
+    $CMD: Try '$CMD --help' for more information.

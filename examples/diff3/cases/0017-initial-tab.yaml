@@ -1,0 +1,28 @@
+name: initial tab
+args:
+  - -T
+  - mine
+  - older
+  - yours
+files:
+  mine: |
+    one
+    TWO
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    deux
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "====\n1:2c\n\tTWO\n2:2c\n\ttwo\n3:2c\n\tdeux\n"
+  stderr: ""

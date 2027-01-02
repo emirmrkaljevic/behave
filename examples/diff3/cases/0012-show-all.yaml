@@ -1,0 +1,38 @@
+name: show all
+args:
+  - -A
+  - mine
+  - older
+  - yours
+files:
+  mine: |
+    one
+    TWO
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    deux
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    2a
+    ||||||| older
+    two
+    =======
+    deux
+    >>>>>>> yours
+    .
+    1a
+    <<<<<<< mine
+    .
+  stderr: ""

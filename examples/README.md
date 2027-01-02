@@ -2336,3 +2336,15 @@ behave diff examples/diff --impl ./diffutils-0.6.0/diff --ignore-stderr
 ```
 
 The one-line range and the ed hunk order are already fixed on uutils diffutils main after 0.6.0.
+
+## `diff3/`: 24 recorded cases for GNU `diff3`
+
+Three-way comparisons where nothing changed, only one side changed, both sides made the same change, and both sides changed the same line. Also `-e` with and without `-i`, `-m` with and without conflicts, `-L` labels on conflict markers, `-A`, `-E`, `-x`, `-X`, `-3` and `-T`, `-` reading the older file from stdin, a missing newline at the end, `--strip-trailing-cr`, a missing file, two operands, no operands and an unknown option.
+Recorded with GNU diffutils 3.10.
+
+```sh
+behave run examples/diff3
+# diff3 vs diff3: 24/24 passed, 0 failed, 0 skipped
+```
+
+uutils diffutils has no `diff3` yet (0.6.0 ships `cmp` and `diff`), so this spec is there for when it does. The no-operands case is tagged `gnu-3.12` like the one in `diff/`.

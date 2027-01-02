@@ -1,0 +1,31 @@
+name: overlap only
+args:
+  - -x
+  - mine
+  - older
+  - yours
+files:
+  mine: |
+    one
+    TWO
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    deux
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    2c
+    deux
+    .
+  stderr: ""

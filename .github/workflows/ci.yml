@@ -143,6 +143,7 @@ jobs:
           # GNU diffutils 3.12 quotes file names in EOF messages
           ./behave run examples/cmp --skip-tag gnu-3.12
           ./behave run examples/diff --skip-tag gnu-3.12
+          ./behave run examples/diff3 --skip-tag gnu-3.12
           # env shell-quotes values since GNU 9.12 and has -a since 9.5
           ./behave run examples/env --skip-tag gnu-9.12 --skip-tag gnu-9.5
           # the built-in dircolors database changes between releases

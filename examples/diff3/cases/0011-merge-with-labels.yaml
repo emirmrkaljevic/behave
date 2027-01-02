@@ -1,0 +1,44 @@
+name: merge with labels
+args:
+  - -m
+  - -L
+  - ours
+  - -L
+  - base
+  - -L
+  - theirs
+  - mine
+  - older
+  - yours
+files:
+  mine: |
+    one
+    TWO
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    deux
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    one
+    <<<<<<< ours
+    TWO
+    ||||||| base
+    two
+    =======
+    deux
+    >>>>>>> theirs
+    three
+    four
+  stderr: ""

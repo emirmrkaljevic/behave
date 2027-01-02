@@ -1,0 +1,38 @@
+name: merge with a conflict
+args:
+  - -m
+  - mine
+  - older
+  - yours
+files:
+  mine: |
+    one
+    TWO
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    deux
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    one
+    <<<<<<< mine
+    TWO
+    ||||||| older
+    two
+    =======
+    deux
+    >>>>>>> yours
+    three
+    four
+  stderr: ""

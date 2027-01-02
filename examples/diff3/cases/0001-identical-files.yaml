@@ -1,0 +1,27 @@
+name: identical files
+args:
+  - mine
+  - older
+  - yours
+files:
+  mine: |
+    one
+    two
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

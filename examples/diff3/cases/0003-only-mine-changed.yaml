@@ -1,0 +1,33 @@
+name: only mine changed
+args:
+  - mine
+  - older
+  - yours
+files:
+  mine: |
+    zero
+    one
+    two
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ====1
+    1:1c
+      zero
+    2:0a
+    3:0a
+  stderr: ""

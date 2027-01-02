@@ -1,0 +1,36 @@
+name: merge without conflicts
+args:
+  - -m
+  - mine
+  - older
+  - yours
+files:
+  mine: |
+    zero
+    one
+    two
+    three
+    four
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    two
+    three
+    four
+    five
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    zero
+    one
+    two
+    three
+    four
+    five
+  stderr: ""

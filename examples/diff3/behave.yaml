@@ -1,0 +1,8 @@
+command: diff3
+timeout_ms: 5000
+normalize:
+  - ansi
+  - workdir
+  - cmd
+  - quotes
+recorded_from: "diff3 (GNU diffutils) 3.10"

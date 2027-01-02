@@ -1,0 +1,24 @@
+name: strip trailing cr
+args:
+  - --strip-trailing-cr
+  - mine
+  - older
+  - yours
+files:
+  mine: "one\r\ntwo\r\nthree\r\nfour\r\n"
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: ""
+  stderr: ""

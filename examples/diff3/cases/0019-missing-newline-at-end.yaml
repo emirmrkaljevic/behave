@@ -1,0 +1,34 @@
+name: missing newline at end
+args:
+  - mine
+  - older
+  - yours
+files:
+  mine: |-
+    one
+    two
+  older: |
+    one
+    two
+    three
+    four
+  yours: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: |
+    ====1
+    1:2c
+      two
+    \ No newline at end of file
+    2:2,4c
+    3:2,4c
+      two
+      three
+      four
+  stderr: ""
