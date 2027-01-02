@@ -2318,7 +2318,7 @@ behave diff examples/cmp --impl ./diffutils-0.6.0/cmp --ignore-stderr
 ## `diff/`: 26 recorded cases for GNU `diff`
 
 Identical and differing files in normal, unified, context, ed and RCS output, `--label`, `-U 1`, `-q` and `-s`, the whitespace and case options `-i`, `-w`, `-b` and `-B`, a missing newline at the end of a file, `-` reading stdin, `-y` with `-W 30`, `--strip-trailing-cr`, `-t`, a file with a NUL byte, a missing file, no operands, one operand and an unknown option.
-Recorded with GNU diffutils 3.10. `--label` keeps the file dates out of the unified and context headers.
+Recorded with GNU diffutils 3.10. `--label` keeps the file dates out of the unified and context headers. The no-operands case is tagged `gnu-3.12`: from that release GNU names the program as `diff` in the missing operand message instead of the path it was run as, so skip it with `--skip-tag gnu-3.12` on a newer GNU.
 
 ```sh
 behave run examples/diff
