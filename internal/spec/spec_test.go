@@ -202,3 +202,41 @@ func TestMetaEnvRoundTrip(t *testing.T) {
 		t.Fatalf("Meta.UnsetEnv = %#v", got.Meta.UnsetEnv)
 	}
 }
+
+func TestLoadLiteralDirectory(t *testing.T) {
+	for _, name := range []string{"tests[1]", "tests*", "tests?", "tests[", "tests\\"} {
+		dir := filepath.Join(t.TempDir(), name)
+		s := &Spec{Dir: dir, Meta: Meta{Command: "cat"}}
+		if err := s.SaveMeta(); err != nil {
+			t.Fatal(err)
+		}
+		empty, err := Load(dir)
+		if err != nil || len(empty.Cases) != 0 {
+			t.Fatalf("%q without cases: %+v, %v", name, empty, err)
+		}
+		for _, n := range []string{"first", "second"} {
+			if err := s.SaveCase(&Case{Name: n}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := os.WriteFile(filepath.Join(dir, "cases", "notes.txt"), []byte("ignore"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		got, err := Load(dir)
+		if err != nil {
+			t.Fatalf("%q: %v", name, err)
+		}
+		if len(got.Cases) != 2 || got.Cases[0].Name != "first" || got.Cases[1].Name != "second" {
+			t.Fatalf("%q: unexpected cases %+v", name, got.Cases)
+		}
+	}
+
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "behave.yaml"), []byte("command: cat\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got, err := Load(dir)
+	if err != nil || len(got.Cases) != 0 {
+		t.Fatalf("missing cases dir: %+v, %v", got, err)
+	}
+}

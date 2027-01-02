@@ -4,6 +4,7 @@ package spec
 
 import (
 	"encoding/base64"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -167,8 +168,19 @@ func Load(dir string) (*Spec, error) {
 	if err := yaml.Unmarshal(raw, &s.Meta); err != nil {
 		return nil, fmt.Errorf("behave.yaml: %w", err)
 	}
-	files, _ := filepath.Glob(filepath.Join(dir, "cases", "*.yaml"))
-	sort.Strings(files)
+	// Read the directory directly: the spec path is literal, and may contain
+	// glob characters such as [ or *.
+	caseDir := filepath.Join(dir, "cases")
+	entries, err := os.ReadDir(caseDir)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
+	var files []string
+	for _, e := range entries {
+		if strings.HasSuffix(e.Name(), ".yaml") {
+			files = append(files, filepath.Join(caseDir, e.Name()))
+		}
+	}
 	for _, f := range files {
 		raw, err := os.ReadFile(f)
 		if err != nil {
