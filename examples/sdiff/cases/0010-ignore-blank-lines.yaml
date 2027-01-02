@@ -1,0 +1,23 @@
+name: ignore blank lines
+args:
+  - -B
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "one\t\t\t\t\t\t\t\tone\ntwo\nthree\t\t\t\t\t\t\t\ttwo\nfour\t\t\t\t\t\t\t\tthree\n\t\t\t\t\t\t\t      )\tfour\n"
+  stderr: ""

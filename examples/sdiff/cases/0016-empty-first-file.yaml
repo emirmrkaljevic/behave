@@ -1,0 +1,17 @@
+name: empty first file
+args:
+  - a
+  - b
+files:
+  a: ""
+  b: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: "\t\t\t\t\t\t\t      >\tone\n\t\t\t\t\t\t\t      >\ttwo\n\t\t\t\t\t\t\t      >\tthree\n\t\t\t\t\t\t\t      >\tfour\n"
+  stderr: ""

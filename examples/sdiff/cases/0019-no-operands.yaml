@@ -1,0 +1,11 @@
+name: no operands
+args: []
+tags:
+  - manual
+  - gnu-3.12
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after '$CMD'
+    $CMD: Try '$CMD --help' for more information.

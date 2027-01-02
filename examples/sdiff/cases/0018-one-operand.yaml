@@ -1,0 +1,17 @@
+name: one operand
+args:
+  - a
+files:
+  a: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    $CMD: missing operand after 'a'
+    $CMD: Try '$CMD --help' for more information.

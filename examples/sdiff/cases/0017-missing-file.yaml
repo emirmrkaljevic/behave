@@ -1,0 +1,17 @@
+name: missing file
+args:
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 2
+  stdout: ""
+  stderr: |
+    diff: b: No such file or directory

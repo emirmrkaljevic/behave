@@ -1,0 +1,22 @@
+name: ignore case
+args:
+  - -i
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    ONE
+    two
+    THREE
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "one\t\t\t\t\t\t\t\tONE\ntwo\t\t\t\t\t\t\t\ttwo\nthree\t\t\t\t\t\t\t\tTHREE\nfour\t\t\t\t\t\t\t\tfour\n"
+  stderr: ""

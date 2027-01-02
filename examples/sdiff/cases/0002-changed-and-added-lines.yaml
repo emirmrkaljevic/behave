@@ -1,0 +1,22 @@
+name: changed and added lines
+args:
+  - a
+  - b
+files:
+  a: |
+    one
+    two
+    three
+    four
+  b: |
+    one
+    TWO
+    three
+    four
+    five
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: "one\t\t\t\t\t\t\t\tone\ntwo\t\t\t\t\t\t\t      |\tTWO\nthree\t\t\t\t\t\t\t\tthree\nfour\t\t\t\t\t\t\t\tfour\n\t\t\t\t\t\t\t      >\tfive\n"
+  stderr: ""

@@ -1,0 +1,22 @@
+name: deleted line
+args:
+  - a
+  - b
+files:
+  a: |
+    one
+    TWO
+    three
+    four
+    five
+  b: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: "one\t\t\t\t\t\t\t\tone\nTWO\t\t\t\t\t\t\t      |\ttwo\nthree\t\t\t\t\t\t\t\tthree\nfour\t\t\t\t\t\t\t\tfour\nfive\t\t\t\t\t\t\t      <\n"
+  stderr: ""

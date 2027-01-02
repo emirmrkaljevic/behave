@@ -2348,3 +2348,15 @@ behave run examples/diff3
 ```
 
 uutils diffutils has no `diff3` yet (0.6.0 ships `cmp` and `diff`), so this spec is there for when it does. The no-operands case is tagged `gnu-3.12` like the one in `diff/`.
+
+## `sdiff/`: 20 recorded cases for GNU `sdiff`
+
+Side-by-side output for identical files, changed, added and deleted lines, and an empty first file. Also `-w 30`, `-l`, `-s`, the whitespace and case options `-i`, `-W`, `-b` and `-B`, tabs with and without `-t`, a missing newline at the end, `--strip-trailing-cr`, `-` reading stdin, a missing file, one operand, no operands and an unknown option. Only the non-interactive mode is covered; `-o` asks questions on the terminal.
+Recorded with GNU diffutils 3.10.
+
+```sh
+behave run examples/sdiff
+# sdiff vs sdiff: 20/20 passed, 0 failed, 0 skipped
+```
+
+uutils diffutils has no `sdiff` yet. The no-operands case is tagged `gnu-3.12`.

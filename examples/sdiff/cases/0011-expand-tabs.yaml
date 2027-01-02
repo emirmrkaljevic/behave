@@ -1,0 +1,15 @@
+name: expand tabs
+args:
+  - -t
+  - a
+  - b
+files:
+  a: "x\ty\n"
+  b: "x\tz\n"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: |
+    x       y                                                       |  x       z
+  stderr: ""

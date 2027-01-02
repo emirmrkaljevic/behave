@@ -1,0 +1,19 @@
+name: missing newline at end
+args:
+  - a
+  - b
+files:
+  a: |-
+    one
+    two
+  b: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: "one\t\t\t\t\t\t\t\tone\ntwo\t\t\t\t\t\t\t      \\\ttwo\n\t\t\t\t\t\t\t      >\tthree\n\t\t\t\t\t\t\t      >\tfour\n"
+  stderr: ""

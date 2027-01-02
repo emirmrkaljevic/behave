@@ -1,0 +1,13 @@
+name: tab in input without expand
+args:
+  - a
+  - b
+files:
+  a: "x\ty\n"
+  b: "x\tz\n"
+tags:
+  - manual
+expect:
+  exit: 1
+  stdout: "x\ty\t\t\t\t\t\t      |\tx\tz\n"
+  stderr: ""

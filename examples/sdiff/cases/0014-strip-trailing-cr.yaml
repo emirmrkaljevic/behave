@@ -1,0 +1,18 @@
+name: strip trailing cr
+args:
+  - --strip-trailing-cr
+  - a
+  - b
+files:
+  a: "one\r\ntwo\r\nthree\r\nfour\r\n"
+  b: |
+    one
+    two
+    three
+    four
+tags:
+  - manual
+expect:
+  exit: 0
+  stdout: "one\t\t\t\t\t\t\t\tone\ntwo\t\t\t\t\t\t\t\ttwo\nthree\t\t\t\t\t\t\t\tthree\nfour\t\t\t\t\t\t\t\tfour\n"
+  stderr: ""
