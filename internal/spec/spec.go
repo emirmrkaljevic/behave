@@ -3,9 +3,11 @@
 package spec
 
 import (
+	"bytes"
 	"encoding/base64"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
@@ -144,7 +146,11 @@ func (b *Blob) UnmarshalYAML(n *yaml.Node) error {
 		if err := n.Decode(&m); err != nil {
 			return err
 		}
-		d, err := base64.StdEncoding.DecodeString(m["base64"])
+		encoded, ok := m["base64"]
+		if !ok || len(m) != 1 {
+			return fmt.Errorf("line %d: binary data must be a mapping with only the key base64", n.Line)
+		}
+		d, err := base64.StdEncoding.DecodeString(encoded)
 		b.Data = d
 		return err
 	}
@@ -165,7 +171,7 @@ func Load(dir string) (*Spec, error) {
 	if err != nil {
 		return nil, fmt.Errorf("not a behave spec (%w)", err)
 	}
-	if err := yaml.Unmarshal(raw, &s.Meta); err != nil {
+	if err := readYAML(raw, &s.Meta); err != nil {
 		return nil, fmt.Errorf("behave.yaml: %w", err)
 	}
 	// Read the directory directly: the spec path is literal, and may contain
@@ -187,13 +193,24 @@ func Load(dir string) (*Spec, error) {
 			return nil, err
 		}
 		c := &Case{}
-		if err := yaml.Unmarshal(raw, c); err != nil {
+		if err := readYAML(raw, c); err != nil {
 			return nil, fmt.Errorf("%s: %w", f, err)
 		}
 		c.File = f
 		s.Cases = append(s.Cases, c)
 	}
 	return s, nil
+}
+
+// readYAML rejects unknown fields so a misspelled option does not get ignored,
+// and then dropped when the spec is recorded and written back.
+func readYAML(raw []byte, v any) error {
+	d := yaml.NewDecoder(bytes.NewReader(raw))
+	d.KnownFields(true)
+	if err := d.Decode(v); err != nil && !errors.Is(err, io.EOF) {
+		return err
+	}
+	return nil
 }
 
 func (s *Spec) SaveMeta() error {

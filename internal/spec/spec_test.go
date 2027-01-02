@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -238,5 +239,76 @@ func TestLoadLiteralDirectory(t *testing.T) {
 	got, err := Load(dir)
 	if err != nil || len(got.Cases) != 0 {
 		t.Fatalf("missing cases dir: %+v, %v", got, err)
+	}
+}
+
+func TestLoadRejectsUnknownFields(t *testing.T) {
+	tests := []struct {
+		name, meta, cas, file, want string
+	}{
+		{"meta", "command: cat\nnormalise: [ansi]\n", "name: a\n", "behave.yaml", "normalise"},
+		{"case", "command: cat\n", "name: a\ntimeout: 100\n", "0001-a.yaml", "timeout"},
+		{"expect", "command: cat\n", "name: a\nexpect:\n  exitt: 1\n", "0001-a.yaml", "exitt"},
+		{"replace", "command: cat\nreplace:\n  - patern: a\n    with: b\n", "name: a\n", "behave.yaml", "patern"},
+		{"binary", "command: cat\n", "name: a\nstdin:\n  base32: AA==\n", "0001-a.yaml", "base64"},
+		{"binary extra", "command: cat\n", "name: a\nexpect:\n  stdout: {base64: AA==, text: x}\n", "0001-a.yaml", "base64"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dir := t.TempDir()
+			if err := os.MkdirAll(filepath.Join(dir, "cases"), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(dir, "behave.yaml"), []byte(tt.meta), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(dir, "cases", "0001-a.yaml"), []byte(tt.cas), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			_, err := Load(dir)
+			if err == nil || !strings.Contains(err.Error(), tt.file) || !strings.Contains(err.Error(), tt.want) {
+				t.Fatalf("want error naming %s and %s, got %v", tt.file, tt.want, err)
+			}
+		})
+	}
+}
+
+func TestLoadCommentsAndEmptyFiles(t *testing.T) {
+	dir := t.TempDir()
+	s := &Spec{Dir: dir, Meta: Meta{Command: "cat"}}
+	if err := s.SaveMeta(); err != nil {
+		t.Fatal(err)
+	}
+	data := map[string]string{
+		"0001.yaml": "",
+		"0002.yaml": "# only a comment\n",
+		"0003.yaml": "---\n# user-defined names are fine\nname: a\nenv: {ANYTHING: x}\nfiles: {stdin: x}\nstdin: {base64: AA==}\n",
+	}
+	for name, body := range data {
+		if err := os.WriteFile(filepath.Join(dir, "cases", name), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Cases) != 3 || got.Cases[2].Env["ANYTHING"] != "x" || !bytes.Equal(got.Cases[2].Stdin.Bytes(), []byte{0}) {
+		t.Fatalf("unexpected cases: %+v", got.Cases)
+	}
+}
+
+func TestLoadCommittedExamples(t *testing.T) {
+	metas, err := filepath.Glob("../../examples/*/behave.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(metas) == 0 {
+		t.Fatal("no example specs found")
+	}
+	for _, m := range metas {
+		if _, err := Load(filepath.Dir(m)); err != nil {
+			t.Errorf("%s: %v", filepath.Dir(m), err)
+		}
 	}
 }
