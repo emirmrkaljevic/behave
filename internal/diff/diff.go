@@ -4,6 +4,7 @@ package diff
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -82,10 +83,37 @@ func compareFiles(want, got *spec.Result) []Mismatch {
 			ms = append(ms, Mismatch{"files", "file " + k + ":\n" + Lines(w, g)})
 		}
 	}
-	if w, g := strings.Join(want.Removed, " "), strings.Join(got.Removed, " "); w != g {
-		ms = append(ms, Mismatch{"files", fmt.Sprintf("removed: want [%s], got [%s]", w, g)})
+	if !slices.Equal(want.Removed, got.Removed) {
+		quoted := needsQuoting(append(append([]string(nil), want.Removed...), got.Removed...))
+		ms = append(ms, Mismatch{"files", fmt.Sprintf("removed: want [%s], got [%s]",
+			fileList(want.Removed, " ", quoted), fileList(got.Removed, " ", quoted))})
 	}
 	return ms
+}
+
+// needsQuoting reports whether file names contain whitespace or delimiters,
+// which would make a joined list ambiguous.
+func needsQuoting(names []string) bool {
+	for _, n := range names {
+		if n == "" {
+			return true
+		}
+		if strconv.Quote(n) != "\""+n+"\"" || strings.ContainsAny(n, " ,[]\\") {
+			return true
+		}
+	}
+	return false
+}
+
+func fileList(names []string, sep string, quoted bool) string {
+	if !quoted {
+		return strings.Join(names, sep)
+	}
+	out := make([]string, len(names))
+	for i, n := range names {
+		out[i] = strconv.Quote(n)
+	}
+	return strings.Join(out, sep)
 }
 
 func compareModes(want, got *spec.Result) []Mismatch {
@@ -147,35 +175,54 @@ func compareMtimes(want, got *spec.Result) []Mismatch {
 }
 
 func compareLinks(want, got *spec.Result) []Mismatch {
-	canon := func(groups [][]string) map[string]bool {
-		set := make(map[string]bool, len(groups))
+	quoted := false
+	for _, groups := range [][][]string{want.Links, got.Links} {
+		for _, g := range groups {
+			quoted = quoted || needsQuoting(g)
+		}
+	}
+	canon := func(groups [][]string) map[string]string {
+		set := make(map[string]string, len(groups))
 		for _, g := range groups {
 			cp := append([]string(nil), g...)
 			sort.Strings(cp)
-			set["["+strings.Join(cp, ", ")+"]"] = true
+			// Prefix each name with its length so different groups never
+			// share a key.
+			var key strings.Builder
+			for _, n := range cp {
+				fmt.Fprintf(&key, "%d:%s", len(n), n)
+			}
+			set[key.String()] = "[" + fileList(cp, ", ", quoted) + "]"
 		}
 		return set
 	}
 	wantSet, gotSet := canon(want.Links), canon(got.Links)
-	all := map[string]bool{}
-	for k := range wantSet {
-		all[k] = true
+	all := map[string]string{}
+	for k, g := range wantSet {
+		all[k] = g
 	}
-	for k := range gotSet {
-		all[k] = true
+	for k, g := range gotSet {
+		all[k] = g
 	}
 	keys := make([]string, 0, len(all))
 	for k := range all {
 		keys = append(keys, k)
 	}
-	sort.Strings(keys)
+	sort.Slice(keys, func(i, j int) bool {
+		if all[keys[i]] != all[keys[j]] {
+			return all[keys[i]] < all[keys[j]]
+		}
+		return keys[i] < keys[j]
+	})
 	var ms []Mismatch
 	for _, k := range keys {
+		_, inWant := wantSet[k]
+		_, inGot := gotSet[k]
 		switch {
-		case wantSet[k] && !gotSet[k]:
-			ms = append(ms, Mismatch{"links", fmt.Sprintf("hard link %s: missing", k)})
-		case !wantSet[k] && gotSet[k]:
-			ms = append(ms, Mismatch{"links", fmt.Sprintf("hard link %s: unexpected", k)})
+		case inWant && !inGot:
+			ms = append(ms, Mismatch{"links", fmt.Sprintf("hard link %s: missing", all[k])})
+		case !inWant && inGot:
+			ms = append(ms, Mismatch{"links", fmt.Sprintf("hard link %s: unexpected", all[k])})
 		}
 	}
 	return ms

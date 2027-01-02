@@ -100,3 +100,30 @@ func TestCompareMtimes(t *testing.T) {
 		t.Fatalf("%+v", ms)
 	}
 }
+
+func TestCompareFileListsWithDelimiters(t *testing.T) {
+	want, got := r(0, "", ""), r(0, "", "")
+	want.Removed = []string{"a b"}
+	got.Removed = []string{"a", "b"}
+	ms := Compare(want, got, Options{})
+	if len(ms) != 1 || ms[0].Field != "files" || ms[0].Text != "removed: want [\"a b\"], got [\"a\" \"b\"]" {
+		t.Fatalf("different removed files: %+v", ms)
+	}
+	want.Removed = []string{"a b", "c"}
+	got.Removed = []string{"a b", "c"}
+	if ms := Compare(want, got, Options{}); ms != nil {
+		t.Fatalf("same removed files: %+v", ms)
+	}
+
+	want, got = r(0, "", ""), r(0, "", "")
+	want.Links = [][]string{{"a, b", "c"}}
+	got.Links = [][]string{{"c", "b", "a"}}
+	ms = Compare(want, got, Options{})
+	if len(ms) != 2 || ms[0].Field != "links" || ms[1].Field != "links" {
+		t.Fatalf("different hard links: %+v", ms)
+	}
+	got.Links = [][]string{{"c", "a, b"}}
+	if ms := Compare(want, got, Options{}); ms != nil {
+		t.Fatalf("same hard links: %+v", ms)
+	}
+}
